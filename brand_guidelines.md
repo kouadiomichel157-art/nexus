@@ -48,3 +48,4 @@ Un seul accent. Les autres couleurs viennent des jaquettes.
 - Pas de barre fixe en bas au téléphone. Le logo, le panier et la recherche restent en haut.
 - Devise : FCFA, USD ou EUR, tout en haut à droite. Les prix restent en francs CFA dans les données, les taux sont dans `lib/devises.ts`.
 - Accueil : le carrousel et ses vignettes tiennent entiers dans le premier écran, juste sous l'en-tête. La phrase d'accueil vient dessous.
+- Vente flash : ruban d'alerte hachuré jaune et noir (`.hachures`), qui glisse vers la droite. Réservé à la vente flash, immobile si l'appareil demande moins d'animations.

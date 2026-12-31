@@ -34,7 +34,7 @@ export default function BuyPanel({ product, options, onOption, extras }: Props) 
     return (
         <>
             <div className="acheter">
-                {product.flashEnd && <div className="acheter-flash"><b>Vente flash</b><Countdown end={product.flashEnd} /></div>}
+                {product.flashEnd && <div className="acheter-flash"><i className="hachures" aria-hidden="true" /><b>Vente flash</b><Countdown end={product.flashEnd} /></div>}
                 {options && (
                     <fieldset className="choix" data-court={options.label !== 'Édition'}>
                         <legend>{options.label}</legend>

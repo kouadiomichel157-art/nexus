@@ -72,10 +72,28 @@
 @media (max-width: 1100px) { .marques { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: max-content; overflow-x: auto; scrollbar-width: none; margin-inline: calc(clamp(16px, 2.2vw, 32px) * -1) } .marques a { min-height: 66px; padding: 8px 18px } }
 @media (max-width: 800px) { .marques { margin-top: 18px } .marques svg { width: 24px; height: 24px } }
 
-/* Vente flash : deux tubes allumés sur le noir, et le titre en enseigne. */
-.flash { margin-top: clamp(40px, 4.4vw, 66px); padding: clamp(24px, 2.6vw, 38px) 0 clamp(26px, 2.8vw, 42px); border-block: 1px solid var(--jaune); box-shadow: 0 0 18px -4px rgb(255 220 0 / .4) }
-.flash h2 { font-size: clamp(30px, 3.5vw, 52px); letter-spacing: -.015em; color: var(--jaune); text-shadow: 0 0 18px rgb(255 220 0 / .3) }
-@media (max-width: 800px) { .flash .lien { margin-left: 0 } .flash .bloc-tete { justify-content: space-between } }
+/* Vente flash : un ruban d'alerte. Les hachures glissent vers la droite d'une période exacte, en transform seul. */
+.hachures { --pas-h: 56.5685px; position: relative; overflow: hidden; background: var(--page) }
+.hachures::before { content: ""; position: absolute; inset: 0 0 0 calc(var(--pas-h) * -1); background: repeating-linear-gradient(135deg, var(--jaune) 0 20px, var(--page) 20px 40px); animation: hachures 1.3s linear infinite }
+@keyframes hachures { to { transform: translateX(var(--pas-h)) } }
+@media (prefers-reduced-motion: reduce) { .hachures::before { animation: none } }
+.flash { margin-top: clamp(40px, 4.4vw, 66px) }
+.flash h2 { font-size: clamp(30px, 3.3vw, 48px); letter-spacing: -.015em; line-height: 1; white-space: nowrap; color: var(--jaune) }
+/* Les plaques noires sont coupées dans le sens des hachures : le décalage vaut leur hauteur. Au-dessus d'elles, le ruban court d'un bord à l'autre. */
+.alerte { --h: 88px; padding-top: 14px } .alerte > .cadre { position: relative; display: flex; justify-content: space-between; height: var(--h) }
+.alerte-titre, .alerte-lien { position: relative; display: flex; align-items: center; gap: 28px }
+.alerte-titre { padding-right: calc(var(--h) + 4px) } .alerte-lien { padding-left: calc(var(--h) + 4px) }
+.alerte-titre::before, .alerte-lien::before { content: ""; position: absolute; z-index: -1; inset: 0 0 0 -100vw; background: var(--page); clip-path: polygon(0 0, 100% 0, calc(100% - var(--h)) 100%, 0 100%) }
+.alerte-lien::before { inset: 0 -100vw 0 0; clip-path: polygon(var(--h) 0, 100% 0, 100% 100%, 0 100%) }
+.alerte > .cadre { z-index: 0 }
+.flash > .cadre { padding-top: 24px; padding-bottom: 30px }
+.alerte-fin, .acheter-flash > .hachures { height: 14px }
+.flash .carte-stock > i { height: 8px } .flash .carte-stock > i::before { right: auto; width: calc(var(--part) * 100%); transform: none; background: repeating-linear-gradient(135deg, var(--jaune) 0 5px, var(--second) 5px 10px) }
+@media (max-width: 800px) {
+  .alerte { padding: 14px 0 } .alerte-lien.seul-ordi { display: none } .alerte > .cadre { height: auto } .alerte-titre { flex: 1; flex-wrap: wrap; justify-content: space-between; gap: 8px 14px; padding: 14px 0 } .alerte-titre::before { inset: 0 -100vw; clip-path: none }
+  .flash h2 { font-size: 27px } .flash .rebours { gap: 8px } .flash .rebours b { min-width: 36px; font-size: 20px; padding: 6px 5px }
+  .flash > .cadre { padding-top: 18px; padding-bottom: 14px } .flash > .cadre > .lien.seul-tel { display: inline-flex; margin-left: 0; margin-top: 8px }
+}
 .rebours { display: flex; gap: 14px }
 .rebours > span { display: flex; align-items: baseline; gap: 5px; font-size: 15px; font-weight: 600; color: var(--gris) }
 .rebours b { min-width: 42px; padding: 6px 7px; border-radius: 3px; box-shadow: var(--filet); color: var(--jaune); font-family: var(--titre); font-stretch: var(--serre); font-size: 22px; font-weight: 700; line-height: 1.1; text-align: center; font-variant-numeric: tabular-nums }

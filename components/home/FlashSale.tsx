@@ -32,13 +32,16 @@ export function Countdown({ end }: { end: number }) {
 export default function FlashSale({ products }: { products: Product[] }) {
     if (!products.length) return null;
     return (
-        <section className="flash" aria-labelledby="titre-flash"><div className="cadre">
-            <div className="bloc-tete">
-                <h2 id="titre-flash">Vente flash</h2>
-                <Countdown end={products[0].flashEnd!} />
-                <Link href="/offres" className="lien">Toutes les promotions<ArrowRight aria-hidden="true" /></Link>
+        <section className="flash" aria-labelledby="titre-flash">
+            <div className="alerte hachures"><div className="cadre">
+                <div className="alerte-titre"><h2 id="titre-flash">Vente flash</h2><Countdown end={products[0].flashEnd!} /></div>
+                <div className="alerte-lien seul-ordi"><Link href="/offres" className="lien">Toutes les promotions<ArrowRight aria-hidden="true" /></Link></div>
+            </div></div>
+            <div className="cadre">
+                <Rail label="Produits en vente flash">{products.map(p => <ProductCard key={p.id} product={p} flash />)}</Rail>
+                <Link href="/offres" className="lien seul-tel">Toutes les promotions<ArrowRight aria-hidden="true" /></Link>
             </div>
-            <Rail label="Produits en vente flash">{products.map(p => <ProductCard key={p.id} product={p} flash />)}</Rail>
-        </div></section>
+            <div className="alerte-fin hachures" />
+        </section>
     );
 }
