@@ -13,12 +13,13 @@ import VBucks from '@/components/ui/VBucks';
 import Banner from './Cover';
 
 /**
- * Faux quand la personne économise ses données, réduit les animations ou a une connexion très lente.
+ * Faux quand la personne réduit les animations ou a une connexion très lente.
+ * L’économiseur de données ne coupe pas l’extrait à l’écran (1 à 2 Mo) : beaucoup de téléphones l’ont toujours actif. Il coupe le préchargement.
  * « 3g » ne compte pas : le navigateur l’annonce dès 270 ms de délai, même sur une bonne connexion loin des serveurs.
  */
 export const canPlay = () => {
     const link = (navigator as any).connection;
-    return !matchMedia('(prefers-reduced-motion: reduce)').matches && !link?.saveData && !/2g/.test(link?.effectiveType ?? '');
+    return !matchMedia('(prefers-reduced-motion: reduce)').matches && !/2g/.test(link?.effectiveType ?? '');
 };
 
 /** `flash` : montre ce qui reste du lot. `square` : la jaquette carrée du pack au lieu de la bannière. */

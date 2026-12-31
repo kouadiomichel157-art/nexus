@@ -59,4 +59,5 @@ Un seul accent. Les autres couleurs viennent des jaquettes.
 
 ## Vidéos du carrousel
 - L’extrait ne part que si le débit suffit pour aller au bout sans se figer. Il passe une fois, puis rend la place à l’image. Jamais de boucle, de fondu ni de coupure sèche : le passage se fait par des lames en diagonale, noires à filet jaune (0,84 s), dans les deux sens.
+- Au téléphone aussi, la vidéo part seule : MP4 d’abord sur Safari, WebM ailleurs, muette dans le HTML, et relancée au premier toucher si l’appareil la refuse (`lib/video.ts`).
 - Un extrait qui affiche un titre ou un « Jouez maintenant » est remplacé par un autre du même jeu.

@@ -12,6 +12,7 @@ import Stars from '@/components/ui/Stars';
 import VBucks from '@/components/ui/VBucks';
 import { optimised } from '@/components/shop/Cover';
 import { canPlay } from '@/components/shop/ProductCard';
+import { launch, mute, sources } from '@/lib/video';
 
 /**
  * Un extrait sans son, par-dessus l’image fixe. Il passe une seule fois : ces extraits durent
@@ -25,28 +26,32 @@ const nearEnd = (v: HTMLVideoElement) => v.duration - v.currentTime < 0.75;
 
 function Clip({ src, wide, play }: { src: string; wide?: boolean; play: boolean }) {
     const video = useRef<HTMLVideoElement>(null), born = useRef(0);
-    useEffect(() => { born.current = performance.now(); }, []);
+    useEffect(() => { born.current = performance.now(); mute(video.current!); }, []);
     useEffect(() => {
         const v = video.current!;
         if (!play) return;
         /* Le navigateur annonce « prêt » trop tôt et la vidéo se figeait en route. Elle part quand tout est là, ou quand le débit mesuré
-           garantit que le reste arrivera à temps. S’il ne charge plus rien de lui-même (iPhone), on lance : c’est la lecture qui charge. */
+           garantit que le reste arrivera à temps. Un iPhone ne charge rien avant la lecture : si rien n’est venu, on lance quand même.
+           Et jamais plus de 4,5 s d’attente : l’affiche n’en dure que 10. */
+        const asked = performance.now();
+        let stop = () => { /* pas encore lancée */ };
         const go = () => {
             const total = v.duration, got = v.buffered.length ? v.buffered.end(0) : 0, rate = got / (performance.now() - born.current) * 1000;
             const safe = got >= total - 0.2 || (got >= 1.5 && (total - got) / rate < total * 0.6) || (v.networkState === 1 && v.readyState > 0);
-            if (!safe) return;
+            const waited = performance.now() - asked;
+            if (!safe && waited < (got ? 4500 : 1500)) return;
             clearInterval(look);
-            v.play().catch(() => { /* lecture refusée par le navigateur : l’image fixe reste */ });
+            stop = launch(v);
         };
         const look = setInterval(go, 120);
         if (v.currentTime) v.currentTime = 0;
         go();
-        return () => { clearInterval(look); leave(v); setTimeout(() => { if (!v.dataset.pret) v.pause(); }, 520); };
+        return () => { clearInterval(look); stop(); leave(v); setTimeout(() => { if (!v.dataset.pret) v.pause(); }, 520); };
     }, [play]);
     return (<>
         <video ref={video} data-large={wide} muted playsInline preload="auto" tabIndex={-1} aria-hidden="true"
             onPlaying={e => { const v = e.currentTarget; if (play && !nearEnd(v)) { delete v.dataset.fin; v.dataset.pret = 'true'; } }} onTimeUpdate={e => { if (nearEnd(e.currentTarget)) leave(e.currentTarget); }}>
-            <source src={src} type="video/webm" /><source src={src.replace(/\.webm$/, '.mp4')} type="video/mp4" />
+            {sources(src).map(s => <source key={s.type} {...s} />)}
         </video>
         <span className="hachures-video" aria-hidden="true">{BLADES.map(i => <i key={i} style={{ animationDelay: `${i * 20}ms` }} />)}</span>
     </>);
@@ -72,7 +77,7 @@ export default function HeroCarousel({ games }: { games: Product[] }) {
     const [auto, setAuto] = useState(false);
     const [visible, setVisible] = useState(false);
     const [clip, setClip] = useState(-1);
-    /** La vidéo suivante se charge d’avance, bien après le changement d’affiche pour ne pas le ralentir. Pas sur un téléphone en connexion lente : les données coûtent cher. */
+    /** La vidéo suivante se charge d’avance, bien après le changement d’affiche pour ne pas le ralentir. Pas sur un téléphone en connexion lente ni en économie de données : elles coûtent cher. */
     const [ahead, setAhead] = useState(-1);
     const active = ((pos % n) + n) % n;
     /** L’affiche en cours et la précédente : la vidéo de celle qui s’en va reste le temps de s’effacer. */
@@ -98,7 +103,8 @@ export default function HeroCarousel({ games }: { games: Product[] }) {
 
     useEffect(() => {
         setAuto(!matchMedia('(prefers-reduced-motion: reduce)').matches);
-        const io = new IntersectionObserver(([e]) => setVisible(e.intersectionRatio >= 0.75), { threshold: 0.75 });
+        /* Les trois quarts de l’affiche. Téléphone couché, elle ne tient pas sous le menu : un tiers de l’écran suffit. */
+        const io = new IntersectionObserver(([e]) => setVisible(e.intersectionRatio >= 0.75 || (e.boundingClientRect.height > innerHeight * 0.75 && e.intersectionRect.height >= innerHeight / 3)), { threshold: [0.2, 0.3, 0.4, 0.5, 0.6, 0.75] });
         io.observe(scene.current!);
         return () => io.disconnect();
     }, []);
@@ -107,7 +113,8 @@ export default function HeroCarousel({ games }: { games: Product[] }) {
         setClip(-1);
         if (!visible || !canPlay()) return;
         const start = setTimeout(() => { setReady(true); setClip(active); }, 620);
-        const load = matchMedia('(hover: hover)').matches || (navigator as any).connection?.effectiveType === '4g' ? setTimeout(() => setAhead((active + 1) % n), 5500) : undefined;
+        const link = (navigator as any).connection;
+        const load = !link?.saveData && (matchMedia('(hover: hover)').matches || link?.effectiveType === '4g') ? setTimeout(() => setAhead((active + 1) % n), 5500) : undefined;
         return () => { clearTimeout(start); clearTimeout(load); };
     }, [active, visible, n]);
     useEffect(() => {
