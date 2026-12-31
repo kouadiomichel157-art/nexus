@@ -1,157 +1,138 @@
 "use client";
-
-import { useState, useEffect } from 'react';
+import { KeyboardEvent, PointerEvent, useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { createClient } from '@/utils/supabase/client';
-import { Database } from '@/utils/supabase/types';
-import { ChevronRight, Plus } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { useCart } from '@/context/CartContext';
+import { discount, money, stars, type Product } from '@/lib/catalogue';
+import BrandLogo from '@/components/ui/BrandLogo';
+import Stars from '@/components/ui/Stars';
+import { optimised } from '@/components/shop/Cover';
+import { canPlay } from '@/components/shop/ProductCard';
 
-type Product = Database['public']['Tables']['products']['Row'];
+const at = (pos: number, dx = 0) => `translate3d(calc(var(--pas) * ${-pos} + ${dx}px), 0, 0)`;
 
-// Mock data for initial display if DB is empty
-const MOCK_OFFERS = [
-    {
-        id: 'mock-1',
-        title: 'EA Sports FC 24',
-        slug: 'fc-24',
-        cover_url: 'https://placehold.co/1920x1080/1a1a1a/FFF?text=FC+24+Banner',
-        image_url: 'https://placehold.co/600x900/1a1a1a/FFF?text=FC+24',
-        description: 'Le jeu de football le plus réaliste au monde.',
-        price: 15000 // Mock price
-    },
-    {
-        id: 'mock-2',
-        title: 'Call of Duty: MW3',
-        slug: 'cod-mw3',
-        cover_url: 'https://placehold.co/1920x1080/2a2a2a/FFF?text=MW3+Banner',
-        image_url: 'https://placehold.co/600x900/2a2a2a/FFF?text=MW3',
-        description: 'La guerre moderne est de retour.',
-        price: 45000
-    },
-    {
-        id: 'mock-3',
-        title: 'Minecraft Java & Bedrock',
-        slug: 'minecraft',
-        cover_url: 'https://placehold.co/1920x1080/3a3a3a/FFF?text=Minecraft+Banner',
-        image_url: 'https://placehold.co/600x900/3a3a3a/FFF?text=Minecraft',
-        description: 'Créez, explorez et survivez.',
-        price: 12500
-    }
-];
+/**
+ * Le carrousel d'accueil. Un seul élément bouge, la piste, par une transition que la carte graphique calcule seule.
+ * Il avance seul toutes les 5 secondes quand les trois quarts de l'affiche sont à l'écran, et attend tant que la souris ou le clavier est dessus.
+ * `pos` grandit sans fin : chaque affiche se replace d'elle-même du côté où la piste va, hors de la vue.
+ */
+export default function HeroCarousel({ games }: { games: Product[] }) {
+    const router = useRouter(), { ensureInCart } = useCart();
+    const n = games.length;
+    const scene = useRef<HTMLDivElement>(null), track = useRef<HTMLDivElement>(null), thumbs = useRef<HTMLDivElement>(null);
+    const drag = useRef({ on: false, moved: false, x: 0, dx: 0, v: 0, t: 0 });
+    const [pos, setPos] = useState(0);
+    const [auto, setAuto] = useState(false);
+    const [held, setHeld] = useState(false);
+    const [visible, setVisible] = useState(false);
+    const [clip, setClip] = useState(-1);
+    const active = ((pos % n) + n) % n;
 
-export default function HeroCarousel() {
-    const [offers, setOffers] = useState<any[]>(MOCK_OFFERS);
-    const [currentIndex, setCurrentIndex] = useState(0);
-    const supabase = createClient();
-
-    useEffect(() => {
-        const fetchOffers = async () => {
-            try {
-                const { data, error } = await supabase
-                    .from('products')
-                    .select('*')
-                    .eq('is_weekly_offer', true)
-                    .limit(5);
-
-                if (error || !data || data.length === 0) {
-                    console.warn("Using mock data due to empty/error DB response.", error);
-                    return;
-                }
-
-                setOffers(data);
-            } catch (err) {
-                console.error("Critical error fetching offers:", err);
-            }
-        };
-        fetchOffers();
+    const place = useCallback((p: number) => {
+        if (track.current) { track.current.style.transition = ''; track.current.style.transform = at(p); }
+        setPos(p);
     }, []);
+    const step = (way: number) => place(pos + way);
+    /** Le chemin le plus court vers une affiche. */
+    const show = (i: number) => { const d = (((i - active) % n) + n) % n; place(pos + (d > n / 2 ? d - n : d)); };
 
-    const handleNext = () => {
-        setCurrentIndex((prev) => (prev + 1) % offers.length);
-    };
-
-    const handleSelect = (index: number) => {
-        setCurrentIndex(index);
-    };
-
-    // Auto-scroll
     useEffect(() => {
-        const timer = setInterval(handleNext, 5000);
-        return () => clearInterval(timer);
-    }, [offers]);
+        setAuto(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+        const io = new IntersectionObserver(([e]) => setVisible(e.intersectionRatio >= 0.75), { threshold: 0.75 });
+        io.observe(scene.current!);
+        return () => io.disconnect();
+    }, []);
+    /** La bande-annonce part si la souris reste sur l'affiche. Elle s'arrête dès que le carrousel bouge. */
+    useEffect(() => {
+        setClip(-1);
+        if (!held || !visible || !matchMedia('(hover: hover)').matches || !canPlay()) return;
+        const t = setTimeout(() => setClip(active), 1100);
+        return () => clearTimeout(t);
+    }, [active, held, visible]);
+    useEffect(() => {
+        const row = thumbs.current, el = row?.children[active] as HTMLElement | undefined;
+        if (!row || !el) return;
+        const id = requestAnimationFrame(() => { if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: el.offsetLeft - (row.clientWidth - el.clientWidth) / 2, behavior: 'smooth' }); });
+        return () => cancelAnimationFrame(id);
+    }, [active]);
 
-    if (!offers.length) return null;
-
-    const currentOffer = offers[currentIndex];
-
+    const down = (e: PointerEvent) => { if (!e.button && !drag.current.on) drag.current = { on: true, moved: false, x: e.clientX, dx: 0, v: 0, t: e.timeStamp }; };
+    const move = (e: PointerEvent) => {
+        const d = drag.current;
+        if (!d.on) return;
+        const dx = e.clientX - d.x;
+        if (!d.moved) {
+            if (Math.abs(dx) < 8) return;
+            d.moved = true;
+            scene.current!.setPointerCapture(e.pointerId);
+            track.current!.style.transition = 'none';
+            setClip(-1);
+        }
+        d.v = 0.6 * d.v + 0.4 * ((dx - d.dx) / Math.max(1, e.timeStamp - d.t));
+        d.dx = dx;
+        d.t = e.timeStamp;
+        track.current!.style.transform = at(pos, dx);
+    };
+    const up = (e: PointerEvent) => {
+        const d = drag.current;
+        if (!d.on) return;
+        d.on = false;
+        if (!d.moved) {
+            const r = scene.current!.querySelector('.affiche[data-active=true]')!.getBoundingClientRect();
+            if (e.type === 'pointerup' && (e.clientX < r.left || e.clientX > r.right) && !(e.target as Element).closest('button')) step(e.clientX < r.left ? -1 : 1);
+            return;
+        }
+        const width = scene.current!.querySelector<HTMLElement>('.affiche')!.offsetWidth, speed = e.timeStamp - d.t < 80 ? d.v : 0;
+        const way = Math.abs(speed) > 0.35 ? -Math.sign(speed) : Math.abs(d.dx) > width * 0.22 ? -Math.sign(d.dx) : 0;
+        track.current!.getBoundingClientRect();
+        place(pos + way);
+        setTimeout(() => { d.moved = false; }, 0);
+    };
+    const onKey = (e: KeyboardEvent) => {
+        const way = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (way) { e.preventDefault(); step(way); }
+    };
     return (
-        <section className="relative h-[500px] w-full overflow-hidden mb-8 rounded-2xl bg-surface border border-white/5">
-            {/* Background Image with Gradient Overlay */}
-            <div className="absolute inset-0">
-                <Image
-                    src={currentOffer.cover_url || '/placeholder_banner.jpg'}
-                    alt={currentOffer.title}
-                    fill
-                    className="object-cover transition-opacity duration-700"
-                    priority
-                    unoptimized
-                />
-                <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a0a] via-[#0a0a0a]/80 to-transparent" />
-            </div>
-
-            <div className="relative z-10 h-full max-w-[1600px] mx-auto flex">
-                {/* Content (Left) */}
-                <div className="flex-1 flex flex-col justify-center px-12 max-w-2xl">
-                    <span className="inline-block px-3 py-1 mb-4 text-xs font-bold uppercase tracking-wider text-white bg-primary rounded w-fit">
-                        Offre de la semaine
-                    </span>
-                    <h1 className="text-5xl font-black text-white mb-4 leading-tight">
-                        {currentOffer.title}
-                    </h1>
-                    <p className="text-lg text-text-muted mb-8 line-clamp-3">
-                        {currentOffer.description || "Découvrez ce jeu incroyable au meilleur prix sur Nexus."}
-                    </p>
-                    <div className="flex gap-4">
-                        <Link
-                            href={`/products/${currentOffer.slug}`}
-                            className="bg-white text-black px-8 py-4 rounded font-bold uppercase hover:bg-gray-200 transition-colors flex items-center gap-2"
-                        >
-                            Acheter Maintenant
-                            {currentOffer.price && <span className="ml-2 opacity-50">| {currentOffer.price.toLocaleString()} F</span>}
-                        </Link>
-                        <button className="px-4 py-4 rounded border border-white/20 text-white hover:bg-white/10 transition-colors">
-                            <Plus className="h-6 w-6" />
-                        </button>
-                    </div>
+        <section className="carrousel" role="region" aria-roledescription="carrousel" aria-label="Jeux à la une" onKeyDown={onKey}
+            onPointerEnter={e => { if (e.pointerType === 'mouse') setHeld(true); }} onPointerLeave={e => { if (e.pointerType === 'mouse') setHeld(false); }}
+            onFocus={e => { if (e.target.matches(':focus-visible')) setHeld(true); }} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setHeld(false); }}>
+            <div ref={scene} className="scene" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onDragStart={e => e.preventDefault()}
+                onClickCapture={e => { if (drag.current.moved) { e.preventDefault(); e.stopPropagation(); } }}>
+                <div ref={track} className="piste" style={{ transform: at(pos) }}>
+                    {games.map((g, i) => {
+                        const v = i + n * Math.round((pos - i) / n), on = v === pos, off = discount(g);
+                        return (
+                            <div key={g.id} className="affiche" data-active={on} role="group" aria-roledescription="affiche" aria-label={`${i + 1} sur ${n}`} aria-hidden={!on} style={{ transform: `translateX(calc(var(--pas) * ${v}))` }} {...(on ? {} : { inert: '' } as object)}>
+                                <Image src={g.art!} alt="" fill priority={i === 0} loading={i === 0 ? undefined : i === 1 || i === n - 1 ? 'eager' : 'lazy'} sizes="(max-width: 800px) 100vw, 75vw" unoptimized={!optimised(g.art!)} style={{ objectPosition: g.focus }} draggable={false} />
+                                {clip === i && on && g.clip && <video src={g.clip} muted loop playsInline autoPlay onPlaying={e => { e.currentTarget.dataset.pret = 'true'; }} />}
+                                <div className="affiche-corps">
+                                    <h2 className="cache">{g.title}</h2>
+                                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                                    {g.logo ? <img className="affiche-logo" src={g.logo} alt="" draggable={false} loading={i < 2 ? 'eager' : 'lazy'} /> : <span className="affiche-titre" aria-hidden="true">{g.title}</span>}
+                                    <p className="affiche-faits"><span><BrandLogo name={g.platform} />{g.platform}</span><Stars value={stars(g)} sold={g.sold} source="avis des joueurs Steam" /></p>
+                                    <p className="affiche-texte">{g.description}</p>
+                                    <p className="affiche-prix"><b className="montant">{money(g.price)}<small>FCFA</small></b>{off > 0 && <><s className="prix"><span className="cache">Au lieu de </span>{money(g.oldPrice!)}</s><span className="remise">-{off}&nbsp;%</span></>}</p>
+                                    <div className="affiche-boutons">
+                                        <button type="button" className="btn" onClick={() => { ensureInCart(g); router.push('/checkout'); }}>Acheter</button>
+                                        <Link href={`/product/${g.slug}`} className="btn btn-calme">Voir la fiche</Link>
+                                    </div>
+                                </div>
+                            </div>
+                        );
+                    })}
                 </div>
-
-                {/* Navigation List (Right - Epic Style) */}
-                <div className="w-[300px] hidden lg:flex flex-col justify-center pr-8 gap-2 ml-auto">
-                    {offers.map((offer, index) => (
-                        <div
-                            key={offer.id}
-                            onClick={() => handleSelect(index)}
-                            className={`
-                                group cursor-pointer p-4 rounded-xl transition-all duration-300 flex items-center gap-4
-                                ${index === currentIndex ? 'bg-white/10' : 'hover:bg-white/5'}
-                            `}
-                        >
-                            <div className={`relative h-16 w-12 rounded overflow-hidden transition-all ${index === currentIndex ? 'scale-110 ring-2 ring-primary' : 'opacity-70 group-hover:opacity-100'}`}>
-                                <Image
-                                    src={offer.image_url || '/placeholder_cover.jpg'}
-                                    alt={offer.title}
-                                    fill
-                                    className="object-cover"
-                                    unoptimized
-                                />
-                            </div>
-                            <div className="flex-1">
-                                <h3 className={`text-sm font-bold transition-colors ${index === currentIndex ? 'text-white' : 'text-text-muted group-hover:text-white'}`}>
-                                    {offer.title}
-                                </h3>
-                            </div>
-                        </div>
+                <button type="button" className="fleche" aria-label="Jeu précédent" onClick={() => step(-1)}><ChevronLeft aria-hidden="true" /></button>
+                <button type="button" className="fleche" aria-label="Jeu suivant" onClick={() => step(1)}><ChevronRight aria-hidden="true" /></button>
+            </div>
+            <div className="commandes cadre">
+                <div className="vignettes" ref={thumbs}>
+                    {games.map((g, i) => (
+                        <button key={g.id} type="button" aria-label={`Montrer ${g.title}`} aria-current={i === active} onClick={() => show(i)}>
+                            <span><Image src={g.banner ?? g.art!} alt="" fill sizes="140px" unoptimized={!optimised(g.banner ?? g.art!)} /></span>
+                            <i data-plein={i === active && !auto}>{i === active && auto && <u key={pos} data-marche={!held && visible} onAnimationEnd={() => step(1)} />}</i>
+                        </button>
                     ))}
                 </div>
             </div>

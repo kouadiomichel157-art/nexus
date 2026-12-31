@@ -1,83 +1,74 @@
 "use client";
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { Product } from '@/lib/mock-data';
+import { PRODUCTS, type Product } from '@/lib/catalogue';
+import { withFlash } from '@/lib/flash';
 
-interface CartItem extends Product {
+export interface CartItem extends Product {
     quantity: number;
 }
 
 interface CartContextType {
     cart: CartItem[];
     addToCart: (product: Product) => void;
+    /** Pour « Glisser pour acheter » : met le produit au panier une fois, sans augmenter la quantité s'il y est déjà. */
+    ensureInCart: (product: Product) => void;
     decreaseQuantity: (productId: string) => void;
     removeFromCart: (productId: string) => void;
     clearCart: () => void;
     totalPrice: number;
     totalItems: number;
+    /** Le dernier produit ajouté, pour le confirmer à l'écran. `n` change à chaque ajout. */
+    lastAdded: { product: Product; n: number } | null;
+    /** Faux tant que le panier enregistré n'a pas été relu. */
+    ready: boolean;
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
+/** Un panier gardé d'une visite passée reprend le prix du jour. Une ligne illisible est ignorée. */
+function restore(saved: unknown): CartItem[] {
+    if (!Array.isArray(saved)) return [];
+    return saved.flatMap((item): CartItem[] => {
+        const quantity = Math.min(99, Math.max(1, Math.floor(Number(item?.quantity)) || 1));
+        const known = PRODUCTS.find(p => p.id === item?.id);
+        if (known) return [{ ...withFlash(known), quantity }];
+        return typeof item?.id === 'string' && typeof item.title === 'string' && typeof item.slug === 'string' && item.price > 0 && item.section ? [{ ...item, quantity }] : [];
+    });
+}
+
 export function CartProvider({ children }: { children: ReactNode }) {
     const [cart, setCart] = useState<CartItem[]>([]);
-    const [isInitialized, setIsInitialized] = useState(false);
+    const [ready, setReady] = useState(false);
+    const [lastAdded, setLastAdded] = useState<{ product: Product; n: number } | null>(null);
 
-    // Hydrate cart from localStorage on mount
     useEffect(() => {
-        const savedCart = localStorage.getItem('nexus_cart');
-        if (savedCart) {
-            try {
-                setCart(JSON.parse(savedCart));
-            } catch (e) {
-                console.error('Failed to parse cart', e);
-            }
-        }
-        setIsInitialized(true);
+        try {
+            setCart(restore(JSON.parse(localStorage.getItem('nexus_cart') ?? '[]')));
+        } catch { /* panier illisible : on repart de zéro */ }
+        setReady(true);
     }, []);
 
-    // Persist cart to localStorage
     useEffect(() => {
-        if (isInitialized) {
-            localStorage.setItem('nexus_cart', JSON.stringify(cart));
-        }
-    }, [cart, isInitialized]);
+        if (!ready) return;
+        try { localStorage.setItem('nexus_cart', JSON.stringify(cart)); } catch { /* stockage refusé */ }
+    }, [cart, ready]);
 
     const addToCart = (product: Product) => {
-        setCart(current => {
-            const existing = current.find(item => item.id === product.id);
-            if (existing) {
-                // Increment quantity (optional for keys, but standard practice)
-                return current.map(item =>
-                    item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
-                );
-            }
-            return [...current, { ...product, quantity: 1 }];
-        });
+        setCart(current => current.some(i => i.id === product.id)
+            ? current.map(i => (i.id === product.id ? { ...i, quantity: Math.min(99, i.quantity + 1) } : i))
+            : [...current, { ...product, quantity: 1 }]);
+        setLastAdded(last => ({ product, n: (last?.n ?? 0) + 1 }));
     };
-
-    const removeFromCart = (productId: string) => {
-        setCart(current => current.filter(item => item.id !== productId));
-    };
-
-    const decreaseQuantity = (productId: string) => {
-        setCart(current => {
-            const existing = current.find(item => item.id === productId);
-            if (existing && existing.quantity > 1) {
-                return current.map(item =>
-                    item.id === productId ? { ...item, quantity: item.quantity - 1 } : item
-                );
-            }
-            return current;
-        });
-    };
-
+    const ensureInCart = (product: Product) => setCart(current => (current.some(i => i.id === product.id) ? current : [...current, { ...product, quantity: 1 }]));
+    const removeFromCart = (productId: string) => setCart(current => current.filter(i => i.id !== productId));
+    const decreaseQuantity = (productId: string) => setCart(current => current.map(i => (i.id === productId && i.quantity > 1 ? { ...i, quantity: i.quantity - 1 } : i)));
     const clearCart = () => setCart([]);
 
-    const totalPrice = cart.reduce((acc, item) => acc + (item.price * item.quantity), 0);
-    const totalItems = cart.reduce((acc, item) => acc + item.quantity, 0);
+    const totalPrice = cart.reduce((sum, i) => sum + i.price * i.quantity, 0);
+    const totalItems = cart.reduce((sum, i) => sum + i.quantity, 0);
 
     return (
-        <CartContext.Provider value={{ cart, addToCart, decreaseQuantity, removeFromCart, clearCart, totalPrice, totalItems }}>
+        <CartContext.Provider value={{ cart, addToCart, ensureInCart, decreaseQuantity, removeFromCart, clearCart, totalPrice, totalItems, lastAdded, ready }}>
             {children}
         </CartContext.Provider>
     );

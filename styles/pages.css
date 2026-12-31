@@ -1,0 +1,173 @@
+/* Catalogue : filtres à gauche, produits à droite */
+.pastilles { display: flex; flex-wrap: wrap; gap: 4px }
+.pastilles button { min-height: 44px; padding: 0 14px; border-radius: 3px; font-weight: 650; color: var(--gris); transition: background-color var(--vif), color var(--vif), transform var(--vif) var(--ease) }
+.pastilles button:active { transform: scale(.95) }
+.pastilles [aria-pressed=true] { background: var(--choisi); color: var(--sur-choisi) }
+@media (hover: hover) { .pastilles [aria-pressed=false]:hover { background: var(--fond); color: var(--encre) } }
+.catalogue { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 26px; align-items: start }
+.catalogue .grille { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+.filtres { position: sticky; top: 134px; display: grid; gap: 20px; padding: 18px 12px; border-radius: var(--r-grand); background: var(--blanc) }
+.filtres h2 { margin: 0 8px 6px; font-size: 16px }
+.filtres [role=group] > div { display: grid }
+.filtres button { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 8px; border-radius: 3px; font-weight: 600; line-height: 1.2; text-align: left; color: var(--gris); transition: background-color var(--vif), color var(--vif), transform var(--vif) var(--ease) }
+.filtres button:active { transform: scale(.97) }
+.filtres small { margin-left: auto; font-size: 14px; font-variant-numeric: tabular-nums }
+.filtres [aria-pressed=true] { background: var(--choisi); color: var(--sur-choisi) }
+.puce-logo { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 3px; background: var(--creux); color: var(--encre); transition: transform var(--normal) var(--ease) } .puce-logo svg { width: 17px; height: 17px }
+.filtres .deux { grid-template-columns: 1fr 1fr; gap: 4px } .filtres .deux button { justify-content: center; background: var(--fond); font-variant-numeric: tabular-nums } .filtres .deux [aria-pressed=true] { background: var(--choisi) }
+.filtres .puces { display: flex; flex-wrap: wrap; gap: 4px } .filtres .puces button { padding: 0 12px; background: var(--fond); font-size: 15px } .filtres .puces [aria-pressed=true] { background: var(--choisi) }
+@media (hover: hover) { .filtres [aria-pressed=false]:hover { background: var(--creux); color: var(--encre) } }
+.tri { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 20px; min-height: 46px; margin-bottom: 14px }
+.tri > p { display: flex; align-items: center; gap: 6px; color: var(--gris) } .tri > p b { color: var(--encre); font-size: 19px } .tri .lien { margin-left: 12px; color: var(--encre) }
+.vide { display: grid; justify-items: start; gap: 22px; padding: clamp(28px, 4vw, 64px) 0 }
+@media (max-width: 1180px) { .catalogue .grille { grid-template-columns: repeat(3, minmax(0, 1fr)) } }
+@media (max-width: 900px) {
+  .catalogue { grid-template-columns: minmax(0, 1fr); gap: 14px }
+  .catalogue .filtres { position: static; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-inline: -16px; padding: 12px 0; border-radius: 0 }
+  .filtres h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .filtres [role=group] > div, .filtres .deux, .filtres .puces { display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; padding: 0 16px; scrollbar-width: none }
+  .filtres button { position: relative; flex: none; padding: 0 13px 0 9px; background: var(--fond); white-space: nowrap } .filtres small { margin-left: 0 }
+  .pastilles { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; max-width: 100vw } .pastilles button { flex: none; background: var(--fond) } .pastilles [aria-pressed=true] { background: var(--choisi) }
+  .tri { display: grid; grid-template-columns: minmax(0, 1fr) }
+}
+@media (max-width: 660px) { .catalogue .grille { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+
+/* Fiche produit */
+.fil { display: flex; align-items: center; gap: 4px; overflow: hidden; min-height: 52px; font-size: 15px; color: var(--gris); white-space: nowrap } .fil svg { flex: none; width: 16px; height: 16px } .fil a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px } .fil a:first-child { justify-content: flex-start } .fil a:hover { color: var(--encre) } .fil [aria-current] { overflow: hidden; text-overflow: ellipsis; color: var(--encre) }
+.fiche-haut { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 26px; align-items: start }
+.galerie { display: grid; gap: 10px; min-width: 0 }
+.galerie-grande { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--r-grand); background: var(--fond) }
+.galerie-grande > img { object-fit: cover; opacity: 0; transition: opacity .25s } .galerie-grande > img[data-vue=true] { opacity: 1 }
+.galerie-grande > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s } .galerie-grande > video[data-pret=true] { opacity: 1 }
+.galerie-grande > .fleche { position: absolute; left: 14px; bottom: 14px; background: rgb(17 17 17 / .82) } .galerie-grande > .coeur { position: absolute; right: 10px; top: 10px }
+.galerie-bon { aspect-ratio: 16 / 8.6 }
+.galerie-vignettes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px }
+.galerie-vignettes button { position: relative; aspect-ratio: 16 / 9; min-height: 44px; overflow: hidden; border-radius: 3px; opacity: .6; transition: opacity var(--vif), transform var(--normal) var(--ease) } .galerie-vignettes img { object-fit: cover } .galerie-vignettes svg { position: absolute; inset: 0; margin: auto; width: 24px; height: 24px; fill: currentColor }
+.galerie-vignettes [aria-current=true], .galerie-vignettes button:hover { opacity: 1 } .galerie-vignettes [aria-current=true] { box-shadow: 0 0 0 3px var(--jaune) }
+.fiche-achat { display: grid; gap: 16px }
+.fiche-titre { display: grid; justify-items: start; gap: 8px } .fiche-titre .puce-marque { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: -8px 0; font-weight: 600 } .puce-marque svg { width: 20px; height: 20px } .fiche-titre .etoiles { font-size: 16px } .fiche-titre .etoiles-ligne svg { width: 19px; height: 19px }
+.acheter { display: grid; gap: 15px; padding: 18px; border-radius: var(--r-grand); background: var(--blanc) }
+.acheter-flash { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: -18px -18px 0; padding: 12px 18px; border-radius: var(--r-grand) var(--r-grand) 0 0; background: var(--fond) }
+.acheter-prix { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px } .acheter-prix .montant { font-size: 38px } .acheter-prix s { color: var(--gris) }
+.acheter-frais { margin-top: 10px; font-size: 15px; color: var(--gris) } .acheter-frais b { color: var(--encre); white-space: nowrap }
+.acheter-boutons { display: grid; gap: 8px } .acheter-boutons .btn { min-height: 52px }
+.acheter-faits { display: grid; gap: 9px; padding-top: 15px; border-top: 1px solid var(--trait); font-size: 15px } .acheter-faits li { display: flex; align-items: center; gap: 10px } .acheter-faits svg { flex: none; width: 19px; height: 19px; color: var(--jaune) }
+.acheter-barre { display: none }
+.details { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px }
+.details > div { padding: 22px; border-radius: var(--r-grand); background: var(--blanc) } .details h2 { font-size: 21px; margin-bottom: 12px }
+.faits > div { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid var(--trait); line-height: 1.35 } .faits dt { color: var(--gris) } .faits dd { margin: 0; font-weight: 600; text-align: right }
+.details .faits { margin-top: 18px }
+.guide { counter-reset: g; margin-bottom: 8px }
+.guide li { counter-increment: g; display: flex; gap: 12px; padding: 11px 0 } .guide li::before { content: counter(g); flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 3px; background: var(--creux); font-weight: 650 }
+.note-steam .avis-note { display: flex; align-items: center; gap: 14px } .note-steam .avis-note .montant { font-size: 50px }
+.partage { height: 10px; margin: 18px 0 10px; overflow: hidden; border-radius: 3px; background: var(--second) } .partage i { display: block; height: 100%; background: var(--jaune); box-shadow: 3px 0 0 var(--blanc); transform: scaleX(var(--part)); transform-origin: 0 50% }
+.note-steam p { display: flex; justify-content: space-between; font-weight: 650 } .note-steam p + p { margin-top: 12px; font-weight: 400; font-size: 15px } .note-steam p span { display: inline-flex; align-items: center; gap: 7px } .note-steam p svg { width: 18px; height: 18px }
+.vendeurs li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 20px; padding: 14px 18px; border-radius: var(--r); background: var(--blanc) } .vendeurs { display: grid; gap: 8px }
+@media (max-width: 1000px) { .fiche-haut { grid-template-columns: minmax(0, 1fr); gap: 18px } .galerie { margin-inline: calc(clamp(16px, 2.2vw, 32px) * -1) } .galerie-grande { border-radius: 0 } .galerie-vignettes { display: flex; overflow-x: auto; scrollbar-width: none; padding: 3px 16px } .galerie-vignettes button { flex: none; width: 92px } }
+@media (max-width: 800px) {
+  .acheter-barre { position: fixed; z-index: 29; inset: auto 0 0; display: flex; align-items: center; gap: 8px; padding: 9px 12px max(9px, env(safe-area-inset-bottom)); background: var(--barre); border-top: 1px solid var(--trait) } .acheter-barre .montant { flex: 1; font-size: 23px } .acheter-barre .btn { min-height: 48px } .acheter-barre .btn-icone { width: 48px }
+}
+
+/* Panier et paiement */
+.achat { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 26px; align-items: start }
+.resume { position: sticky; top: 134px; display: grid; gap: 15px; padding: 20px; border-radius: var(--r-grand); background: var(--blanc) }
+.resume h2 { font-size: 20px }
+.resume .total { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-top: 16px; border-top: 1px solid var(--trait) }
+.resume .montant { font-size: 33px }
+.resume .faits > div:first-child { border-top: 0 }
+.petit { font-size: 15px; line-height: 1.45; color: var(--gris) }
+.lignes li { display: grid; grid-template-columns: 184px minmax(0, 1fr) auto; gap: 6px 18px; align-items: center; padding: 12px; border-radius: var(--r-grand); background: var(--blanc) }
+.lignes { display: grid; gap: 10px }
+.vignette { position: relative; display: block; overflow: hidden; width: 184px; aspect-ratio: 460 / 215; border-radius: var(--r-petit); background: var(--fond) }
+.vignette img { object-fit: cover }
+.lignes b { display: block; font-weight: 700; font-size: 18px; line-height: 1.25 }
+.lignes .prix { font-size: 19px; font-weight: 800; padding-right: 8px }
+.quantite { display: flex; align-items: center; gap: 2px; margin-top: 10px }
+.quantite button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 3px; background: var(--creux); transition: background-color var(--vif), transform var(--vif) var(--ease) }
+.quantite button:active { transform: scale(.92) }
+.quantite button:disabled { color: var(--second); cursor: default }
+.quantite button svg { width: 18px; height: 18px }
+.quantite output { min-width: 36px; text-align: center; font-weight: 550; font-variant-numeric: tabular-nums }
+.quantite .lien { width: auto; margin-left: 12px; background: none; border-radius: 4px }
+@media (hover: hover) { .quantite button:not(:disabled, .lien):hover { background: var(--trait) } }
+.formulaire { display: grid; gap: 14px }
+.formulaire section { display: grid; gap: 14px; padding: 20px; border-radius: var(--r-grand); background: var(--blanc) }
+.formulaire h2 { font-size: 20px }
+.moyens { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+.moyens label { position: relative; display: grid; gap: 2px; padding: 14px 16px; border-radius: var(--r); background: var(--fond); line-height: 1.35; cursor: pointer; transition: background-color var(--vif), color var(--vif) }
+.moyens input { position: absolute; inset: 0; opacity: 0; cursor: pointer }
+.moyens b { font-size: 17px; font-weight: 700 }
+.moyens span { font-size: 15px; color: var(--gris) }
+.moyens label:has(:checked) { background: var(--choisi); color: var(--sur-choisi) }
+.moyens label:has(:checked) span { color: #3A3A38 }
+.moyens label:has(:focus-visible) { outline: 2.5px solid var(--jaune); outline-offset: 3px }
+.code-promo { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end }
+.code-promo .btn { min-height: 50px; border-radius: var(--r-petit) }
+@media (max-width: 1000px) { .achat { grid-template-columns: minmax(0, 1fr) } .resume { position: static } }
+@media (max-width: 620px) {
+  .resume { padding: 18px 16px }
+  .lignes li { grid-template-columns: 112px minmax(0, 1fr); align-items: start; gap: 4px 12px }
+  .lignes .vignette { width: 112px } .lignes li > .prix { grid-column: 1 / -1; justify-self: end; margin-top: -40px; padding: 0 4px 6px } .quantite { margin-left: -124px } .quantite .lien { margin-left: 8px }
+  .moyens { grid-template-columns: 1fr }
+}
+
+/* Commande livrée */
+.tickets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 360px)); justify-content: center; gap: 20px }
+.tickets .recu { width: 100% }
+.livraison { padding: clamp(18px, 2.4vw, 34px); border-radius: var(--r-grand); background: var(--fond) }
+@media (max-width: 620px) { .livraison { margin-inline: -8px; padding: 14px } }
+
+/* Connexion */
+.connexion > .cadre { display: grid; grid-template-columns: minmax(0, 1fr) 420px; margin-top: 24px; align-items: stretch }
+.connexion > .cadre > .connexion-affiche { position: relative; display: flex; align-items: flex-end; min-height: 560px; padding: 30px; overflow: hidden; border-radius: 4px 0 0 4px; isolation: isolate }
+.connexion-affiche img { z-index: -1; object-fit: cover; }
+.connexion-affiche::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(transparent 40%, rgb(17 17 17 / .95)) }
+.connexion-affiche h1 { font-size: clamp(27px, 3.2vw, 46px) } .connexion-affiche h1 span:not([class]) { color: var(--encre) }
+.connexion-fiche { display: grid; align-content: center; gap: 18px; padding: 32px 30px; border-radius: 0 4px 4px 0; background: var(--blanc) } .connexion-fiche form { display: grid; gap: 16px }
+.connexion .bas { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px }
+.voir-mdp { position: relative } .voir-mdp input { padding-right: 56px }
+.voir-mdp button { position: absolute; right: 3px; bottom: 3px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 3px; color: var(--gris) } .voir-mdp button:hover { color: var(--encre) }
+@media (max-width: 900px) { .connexion > .cadre { grid-template-columns: minmax(0, 1fr); margin-top: 0; padding: 0 } .connexion > .cadre > .connexion-affiche { min-height: 210px; padding: 18px 16px; border-radius: 0 } .connexion-fiche { padding: 22px 16px; border-radius: 0 } }
+
+/* Compte */
+.compte-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: clamp(24px, 2.6vw, 38px) }
+.compte-nav nav { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: min(440px, 100%); padding: 4px; border-radius: 3px; background: var(--fond) }
+.compte-nav nav a { display: grid; place-items: center; min-height: 44px; border-radius: 3px; font-weight: 650; color: var(--gris) }
+.compte-nav nav a[aria-current] { background: var(--choisi); color: var(--sur-choisi) }
+.table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums }
+.table th { padding: 0 16px 12px 0; font-size: 15px; font-weight: 500; text-align: left; color: var(--gris) }
+.table td { padding: 20px 16px 20px 0; border-top: 1px solid var(--trait) }
+.table td:first-child { font-size: 17px; font-weight: 700 }
+.table :is(th, td):last-child { padding-right: 0; text-align: right }
+.etat { display: inline-flex; align-items: center; gap: 8px }
+.etat::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--baisse) }
+.etat[data-ton=creux]::before { background: none; box-shadow: inset 0 0 0 1.5px var(--second) }
+.profil { display: grid; gap: 18px; max-width: 620px }
+@media (max-width: 700px) {
+  .compte-nav { display: grid } .compte-nav .btn { justify-self: start }
+  .table thead { display: none }
+  .table tr { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 16px 0; border-top: 1px solid var(--trait) }
+  .table td, .table td:last-child { padding: 0; border: 0; text-align: left }
+  .table td:nth-child(even) { text-align: right }
+}
+
+/* Aide et textes */
+.aide { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px clamp(28px, 5vw, 84px) }
+.etapes-larges { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 20px; counter-reset: e }
+.etapes-larges li { counter-increment: e; display: flex; flex-direction: column; justify-content: space-between; gap: 26px; min-height: 160px; padding: 20px; border-radius: var(--r-grand); background: var(--blanc); font-size: 18px; line-height: 1.4 }
+.etapes-larges li::before { content: counter(e); font-size: 22px; font-weight: 700; line-height: 1; color: var(--jaune) }
+.questions > div { padding: 17px 0; border-top: 1px solid var(--trait) }
+.questions dt { font-size: 18px; font-weight: 700; line-height: 1.3 }
+.questions dd { margin: 6px 0 0; max-width: 62ch; color: var(--gris) }
+.ecrit > div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 8px clamp(28px, 5vw, 84px); padding: 20px 0; border-top: 1px solid var(--trait) }
+.ecrit h2 { font-size: 20px; line-height: 1.25 }
+.ecrit p { max-width: 62ch }
+@media (max-width: 900px) { .aide, .ecrit > div { grid-template-columns: minmax(0, 1fr) } .etapes-larges { grid-template-columns: minmax(0, 1fr); gap: 8px } .etapes-larges li { flex-direction: row; justify-content: flex-start; gap: 18px; min-height: 0; padding: 20px; border-radius: 3px } .etapes-larges li::before { font-size: 34px } }
+
+/* Le reçu qui garde la clé */
+.recu { position: relative; background: var(--page); border-radius: 3px; padding: 20px; -webkit-mask: radial-gradient(circle 12px at 0 var(--trou, 206px), transparent 97%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 12px at 100% var(--trou, 206px), transparent 97%, #000) 100% 0 / 51% 100% no-repeat; mask: radial-gradient(circle 12px at 0 var(--trou, 206px), transparent 97%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 12px at 100% var(--trou, 206px), transparent 97%, #000) 100% 0 / 51% 100% no-repeat }
+.recu-haut { height: 186px; display: flex; flex-direction: column; justify-content: space-between; padding-bottom: 14px }
+.recu-jeu { display: flex; gap: 14px; align-items: center; line-height: 1.3 } .recu-jeu > span:first-child { position: relative; flex: none; width: 116px; height: 55px; overflow: hidden; border-radius: 3px } .recu-jeu img { object-fit: cover } .recu-jeu b { display: block; font-weight: 700 } .recu-jeu .gris { font-size: 15px }
+.recu-bas { padding-top: 20px; border-top: 2px dashed var(--second); display: grid; gap: 12px }
+.code { display: flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 12px; border-radius: var(--r-petit); background: var(--fond); font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 19px; font-weight: 600; color: var(--jaune); white-space: nowrap } .code[data-cachee=true] { color: var(--gris) }
+.code-barres { height: 34px; background: repeating-linear-gradient(90deg, var(--second) 0 3px, transparent 3px 5px, var(--second) 5px 6px, transparent 6px 11px, var(--second) 11px 16px, transparent 16px 19px) }

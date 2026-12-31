@@ -1,0 +1,130 @@
+/* Bandeau et barre du haut */
+.bandeau { padding: 6px 16px; background: var(--fond); color: var(--gris); font-size: 14px; line-height: 1.4; text-align: center }
+.entete { position: sticky; top: 0; z-index: 30; background: var(--barre) }
+.entete-haut { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: clamp(16px, 2.6vw, 40px); height: 68px }
+.marque { display: inline-flex; align-items: center; min-height: 44px }
+.logo { display: block; width: auto; height: 38px } .embleme { width: 36px; height: 36px }
+.entete-droite { display: flex; align-items: center; gap: 4px }
+.entete-outil { position: relative; display: grid; justify-items: center; align-content: center; gap: 2px; min-width: 62px; height: 52px; padding: 0 8px; border-radius: 3px; font-size: 14px; font-weight: 600; line-height: 1.1; color: var(--gris); transition: color var(--vif), background-color var(--vif) }
+.entete-outil svg { width: 22px; height: 22px; color: var(--encre) }
+.entete-outil > b { position: absolute; top: 1px; left: calc(50% + 4px); display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 3px; background: var(--action); color: var(--sur-action); font-size: 14px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; animation: pop .2s var(--ease) }
+@keyframes pop { from { opacity: 0; transform: scale(.8) } }
+@media (hover: hover) { .entete-outil:hover { background: var(--fond); color: var(--encre) } }
+.champ-recherche { display: flex; align-items: center; gap: 12px; width: 100%; max-width: 680px; justify-self: center; height: 48px; padding: 0 6px 0 16px; border-radius: 3px; background: var(--fond); box-shadow: inset 0 0 0 1.5px var(--trait); color: var(--gris); text-align: left; transition: box-shadow var(--vif), background-color var(--vif) }
+.champ-recherche:hover { box-shadow: inset 0 0 0 1.5px var(--jaune) }
+.champ-recherche > svg { flex: none; width: 20px; height: 20px; color: var(--encre) }
+.champ-recherche > span { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+.champ-recherche kbd { flex: none; padding: 4px 9px; border-radius: 3px; background: var(--creux); color: var(--gris); font: 600 14px/1.4 var(--police) }
+@media (hover: none), (max-width: 800px) { .champ-recherche kbd { display: none } }
+/* Les rayons */
+.rayons { border-bottom: 1px solid var(--creux) }
+.rayons > .cadre { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 48px }
+.rayons ul { display: flex; align-items: center; gap: 2px } .rayons ul:first-child { margin-left: -13px }
+.rayons a { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 13px; font-weight: 600; color: var(--gris); transition: color var(--vif) }
+.rayons a svg { width: 18px; height: 18px }
+.rayons a::after { content: ""; position: absolute; left: 13px; right: 13px; bottom: 0; height: 3px; background: var(--jaune); transform: scaleX(0); transform-origin: 0 50%; transition: transform var(--normal) var(--ease) }
+.rayons a[aria-current] { color: var(--encre) }
+.rayons a[aria-current]::after { transform: none }
+@media (hover: hover) { .rayons a:hover { color: var(--encre) } }
+/* La barre du bas, au téléphone, comme dans une application */
+.tabbar { display: none }
+@media (max-width: 800px) {
+  .bandeau { font-size: 14px; padding: 6px 12px }
+  .entete-haut { grid-template-columns: minmax(0, 1fr) auto; gap: 0 8px; height: auto; padding-top: 6px; padding-bottom: 10px }
+  .entete-haut > .champ-recherche { grid-row: 2; grid-column: 1 / -1; height: 46px; max-width: none }
+  .logo { height: 30px }
+  .entete-outil { min-width: 46px; height: 46px; padding: 0 } .entete-outil > span { display: none }
+  .entete-outil.seul-ordi { display: none }
+  .rayons > .cadre { padding: 0; height: 46px }
+  .rayons ul, .rayons ul:first-child { margin-left: 0; overflow-x: auto; scrollbar-width: none; padding: 0 8px }
+  .rayons a { padding: 0 11px; white-space: nowrap } .rayons a::after { left: 11px; right: 11px }
+  /* En descendant, seuls les rayons et la recherche restent. */
+  .entete { top: -52px }
+  .tabbar { position: fixed; z-index: 29; inset: auto 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 4px 6px max(4px, env(safe-area-inset-bottom)); background: var(--barre); border-top: 1px solid var(--trait) }
+  .tabbar > * { position: relative; display: grid; justify-items: center; align-content: center; gap: 3px; min-height: 54px; font-size: 14px; font-weight: 600; line-height: 1; color: var(--gris) }
+  .tabbar svg { width: 23px; height: 23px; transition: transform var(--normal) var(--ease) }
+  .tabbar [aria-current] { color: var(--jaune) }
+  .tabbar b { position: absolute; top: 2px; left: calc(50% + 5px); display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 3px; background: var(--action); color: var(--sur-action); font-size: 14px; font-weight: 800; animation: pop .2s var(--ease) }
+  .tabbar[data-cache=true] { display: none }
+  .pied { padding-bottom: 92px !important }
+}
+@media (max-width: 350px) { .logo { height: 26px } .tabbar > * { font-size: 14px; letter-spacing: -.03em } }
+
+/* Navigation des espaces de gestion */
+.entete > .cadre.gestion-haut { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px; height: 68px }
+.nav-haut > i { display: none }
+.nav-haut > div { display: flex; gap: 2px }
+.nav-haut a { display: grid; place-items: center; min-height: 44px; padding: 0 14px; border-radius: 3px; font-weight: 600; color: var(--gris); transition: color var(--vif), background-color var(--vif) }
+.nav-haut a[aria-current] { background: var(--choisi); color: var(--sur-choisi) }
+.nav-haut a:not([aria-current]):hover { background: var(--fond); color: var(--encre) }
+.nav-ligne { display: none }
+@media (max-width: 900px) {
+  .entete > .cadre.gestion-haut { grid-template-columns: 1fr auto; height: 60px }
+  .nav-haut { display: none }
+  .nav-ligne { display: block; padding: 0 10px 8px }
+  .nav-ligne > div { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none }
+  .nav-ligne a { flex: 1 0 auto; display: grid; place-items: center; min-height: 44px; padding: 0 12px; border-radius: 3px; font-weight: 600; color: var(--gris); white-space: nowrap }
+  .nav-ligne a[aria-current] { background: var(--choisi); color: var(--sur-choisi) }
+}
+
+/* Choix côte à côte : le bloc choisi glisse */
+.onglet { position: relative; display: grid; grid-template-columns: var(--cols); padding: 4px; border-radius: 3px; background: var(--fond); box-shadow: inset 0 0 0 1px var(--trait) }
+.onglet > i { position: absolute; inset: 4px auto 4px 4px; width: calc((100% - 8px) * var(--part)); border-radius: 3px; background: var(--choisi); transform: translateX(calc(var(--i) * 100%)); transition: transform .24s var(--ease) }
+.onglet button { position: relative; min-height: 44px; padding: 0 8px; border-radius: 3px; font-weight: 650; color: var(--gris); white-space: nowrap; transition: color var(--vif) }
+.onglet [aria-checked=true] { color: var(--sur-choisi) }
+@media (max-width: 400px) { .onglet button { padding: 0 3px; font-size: 15px; letter-spacing: -.02em } }
+
+/* Glisser pour payer */
+.glisser { position: relative; display: block; width: 100%; height: 58px; border-radius: 3px; background: var(--action); color: var(--sur-action); font-weight: 700; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; overflow: hidden }
+.glisser:active { cursor: grabbing }
+.glisser:disabled { background: var(--creux); color: var(--gris); cursor: default }
+.glisser-texte { display: block; padding: 0 20px 0 62px; text-align: center }
+.glisser-rond { position: absolute; left: 5px; top: 5px; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 3px; background: var(--page); color: var(--jaune); transition: transform var(--normal) var(--ease) }
+.glisser-rond svg { width: 22px; height: 22px }
+.glisser[data-ok=true] .glisser-texte { padding: 0 62px 0 20px }
+
+/* Appui maintenu */
+.maintenir { position: relative; overflow: hidden; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none }
+.maintenir > i { position: absolute; inset: 0; background: var(--action); transform: translateX(-101%); transition: transform .25s var(--ease) }
+.maintenir > span { position: relative }
+.maintenir[data-tenu=true] > i { transform: none; transition: transform .9s linear }
+.maintenir[data-tenu=true] > span { color: var(--sur-action) }
+
+/* Cœur */
+.coeur { display: grid; place-items: center; width: 44px; height: 44px; color: var(--encre); transition: transform var(--vif) var(--ease) }
+.coeur svg { width: 34px; height: 34px; padding: 7px; border-radius: 3px; background: rgb(17 17 17 / .82); transition: transform var(--normal) var(--ease) }
+.coeur path { fill: transparent; transition: fill var(--normal) }
+.coeur[aria-pressed=true] svg { color: var(--jaune) }
+.coeur[aria-pressed=true] path { fill: var(--jaune) }
+
+/* Interrupteur */
+.bascule { position: relative; display: flex; align-items: center; gap: 12px; min-height: 48px; font-weight: 600; cursor: pointer }
+.bascule input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer }
+.bascule i { flex: none; width: 50px; height: 30px; border-radius: 3px; background: var(--second); transition: background-color var(--vif) }
+.bascule i::before { content: ""; display: block; width: 24px; height: 24px; margin: 3px; border-radius: 3px; background: var(--encre); transition: transform var(--normal) var(--ease), background-color var(--vif) }
+.bascule :checked + i { background: var(--action) }
+.bascule :checked + i::before { transform: translateX(20px); background: var(--sur-action) }
+.bascule input:focus-visible + i { outline: 2.5px solid var(--jaune); outline-offset: 3px }
+
+/* Chiffres qui roulent */
+.chiffres { position: relative; white-space: nowrap; font-variant-numeric: tabular-nums }
+.chiffres i { position: relative; display: inline-block; font-style: normal; line-height: 1; clip-path: inset(-.06em -.12em) }
+.chiffres i::before { content: "0"; visibility: hidden }
+.chiffres i::after { content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9"; position: absolute; left: 0; top: 0; white-space: pre; transform: translateY(calc(var(--d) * -10%)); transition: transform .3s var(--ease) }
+.chiffres u { text-decoration: none }
+.chiffres u::before { content: attr(data-c) }
+
+
+/* Confirmation d'ajout */
+.ajoute { position: fixed; z-index: 40; right: max(20px, calc((100vw - 1400px) / 2 + 32px)); top: 128px; display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; align-items: center; gap: 14px; width: min(430px, calc(100vw - 24px)); padding: 12px; border-radius: var(--r); background: var(--creux); box-shadow: 0 24px 60px -12px rgb(0 0 0 / .8), inset 0 0 0 1px var(--trait); animation: arrive .3s var(--ease) }
+.ajoute > span { position: relative; height: 48px; overflow: hidden; border-radius: 3px }
+.ajoute p { min-width: 0; line-height: 1.3 }
+.ajoute b { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+.ajoute p span { display: inline-flex; align-items: center; gap: 5px; font-size: 15px; font-weight: 600; color: var(--baisse) }
+.ajoute p svg { width: 16px; height: 16px }
+@keyframes arrive { from { opacity: 0; transform: translateY(-10px) } }
+@media (max-width: 800px) { .ajoute { top: auto; right: 12px; bottom: 78px } @keyframes arrive { from { opacity: 0; transform: translateY(14px) } } }
+
+.page-entre { animation: page-entre .24s var(--ease) }
+@keyframes page-entre { from { opacity: 0; transform: translateY(6px) } }
+main, .pied { position: relative; isolation: isolate }

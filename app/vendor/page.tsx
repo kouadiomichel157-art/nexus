@@ -1,78 +1,49 @@
 "use client";
-
 import { useEffect, useState } from 'react';
-import { createClient } from '@/utils/supabase/client';
-import { ShoppingBag, Tag, TrendingUp, Store } from 'lucide-react';
 import Link from 'next/link';
+import { createClient } from '@/utils/supabase/client';
+import { money } from '@/lib/catalogue';
+
+interface OfferRow { id: string; price: number; region: string; stock: number; products: { title: string; slug: string; image_url: string } | null; keys: { count: number }[] }
 
 export default function VendorDashboardPage() {
-    const supabase = createClient();
-    const [stats, setStats] = useState({
-        offers: 0,
-        sales: 0,
-        revenue: 0
-    });
-    const [loading, setLoading] = useState(true);
-
+    const [offers, setOffers] = useState<OfferRow[]>();
+    const [error, setError] = useState(false);
     useEffect(() => {
-        const fetchStats = async () => {
-            // Mock data for now, would be replaced by real queries filtered by vendor_id
-            setLoading(false);
-            setStats({
-                offers: 12,
-                sales: 45,
-                revenue: 450000
-            });
-        };
-        fetchStats();
+        (async () => {
+            const supabase = createClient();
+            const { data: { user } } = await supabase.auth.getUser();
+            if (!user) { setOffers([]); return setError(true); }
+            // Les clés comptées ici sont celles déjà vendues.
+            const { data, error } = await supabase.from('offers').select('*, products(title, slug, image_url), keys(count)').eq('vendor_id', user.id).eq('keys.is_sold', true);
+            setOffers((data as any) ?? []);
+            setError(!!error);
+        })();
     }, []);
-
-    const statCards = [
-        { name: 'Chiffre d\'affaires', value: `${(stats.revenue).toLocaleString()} F`, icon: TrendingUp, color: 'text-green-500', bg: 'bg-green-500/10' },
-        { name: 'Ventes', value: stats.sales, icon: ShoppingBag, color: 'text-blue-500', bg: 'bg-blue-500/10' },
-        { name: 'Offres Actives', value: stats.offers, icon: Tag, color: 'text-purple-500', bg: 'bg-purple-500/10' },
-    ];
-
+    const sold = (o: OfferRow) => o.keys?.[0]?.count ?? 0;
+    const sales = offers?.reduce((s, o) => s + sold(o), 0) ?? 0, revenue = offers?.reduce((s, o) => s + sold(o) * o.price, 0) ?? 0;
     return (
-        <div className="min-h-screen bg-[#060b10] p-8">
-            <div className="max-w-6xl mx-auto space-y-8">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                    <div>
-                        <h1 className="text-3xl font-black text-white tracking-tight mb-2 flex items-center gap-3">
-                            <Store className="h-8 w-8 text-sky-500" />
-                            Espace Partenaire
-                        </h1>
-                        <p className="text-sky-200/60">Gérez votre boutique et suivez vos performances.</p>
-                    </div>
-                    <Link
-                        href="/vendor/offers/new"
-                        className="bg-sky-600 hover:bg-sky-500 text-white font-bold py-3 px-6 rounded-xl transition-all flex items-center gap-2 shadow-lg shadow-sky-900/20"
-                    >
-                        <Tag className="h-5 w-5" />
-                        Nouvelle Offre
-                    </Link>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    {statCards.map((stat) => (
-                        <div key={stat.name} className="bg-[#0c1219] p-6 rounded-2xl border border-sky-900/20 hover:border-sky-500/30 transition-all">
-                            <div className="flex items-center justify-between mb-4">
-                                <div className={`p-3 rounded-xl ${stat.bg}`}>
-                                    <stat.icon className={`h-6 w-6 ${stat.color}`} />
-                                </div>
-                            </div>
-                            <div className="space-y-1">
-                                <h3 className="text-sky-200/50 text-sm font-bold uppercase tracking-wider">{stat.name}</h3>
-                                <p className="text-2xl font-black text-white">{loading ? "-" : stat.value}</p>
-                            </div>
-                        </div>
-                    ))}
-                </div>
-
-                <div className="bg-[#0c1219] rounded-2xl border border-sky-900/20 p-8 text-center py-12">
-                    <p className="text-sky-200/40">Aucune activité récente à afficher.</p>
-                </div>
+        <>
+            <h1>Vos ventes <span>{offers ? `${offers.length} offre${offers.length > 1 ? 's' : ''} en ligne.` : 'Chargement.'}</span></h1>
+            {error && <p className="avis erreur mb-8" role="alert">Vos offres n&apos;ont pas pu être lues. Rechargez la page dans un instant.</p>}
+            <dl className="mesures">
+                <div><dt>Ventes, au prix actuel</dt><dd>{offers ? money(revenue) : '…'} <small>FCFA</small></dd></div>
+                <div><dt>Clés vendues</dt><dd>{offers ? money(sales) : '…'}</dd></div>
+                <div><dt>Offres en ligne</dt><dd>{offers ? offers.length : '…'}</dd></div>
+            </dl>
+            <div className="bloc">
+                <div className="bloc-tete"><h2>Vos offres</h2><Link href="/vendor/offers/new" className="btn">Nouvelle offre</Link></div>
+                {offers?.length
+                    ? <ul className="rangs">{offers.map(o => (
+                        <li key={o.id}>
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <span className="vignette">{o.products?.image_url && <img src={o.products.image_url} alt="" loading="lazy" />}</span>
+                            <div><b>{o.products?.title ?? 'Produit retiré'}</b><span className="gris">{o.region}, {sold(o)} vendue{sold(o) > 1 ? 's' : ''}</span></div>
+                            <b className="prix">{money(o.price)} FCFA</b>
+                        </li>
+                    ))}</ul>
+                    : <p className="gris">{offers ? 'Aucune offre pour le moment.' : 'Chargement de vos offres.'}</p>}
             </div>
-        </div>
+        </>
     );
 }

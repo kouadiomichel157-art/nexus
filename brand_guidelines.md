@@ -1,1 +1,42 @@
-1. Philosophie Visuelle (Vibe)Thème : "Cyber-Commerce". Dark Mode par défaut (standard de l'industrie gaming).Mots-clés : Immersif, Rapide, Trust (Confiance), Neon.Référence : Un mélange de l'efficacité de Instant-Gaming et de l'esthétique de Discord.2. Palette de Couleurs (Tailwind CSS naming)Nous utiliserons des couleurs à fort contraste pour guider l'œil vers l'achat.RôleCouleur HexNom Tailwind (Suggéré)UsageBackground#0f172abg-slate-900Fond principal de la page.Surface#1e293bbg-slate-800Cartes produits, sidebar, header.Primary#6366f1text-indigo-500Boutons principaux, liens actifs, branding.Accent#8b5cf6text-violet-500Dégradés, bordures au survol.Success#10b981text-emerald-500Prix, Stock disponible, Confirmation.Danger#ef4444text-red-500Rupture de stock, Erreurs, Promotions expirées.Text Main#f8fafctext-slate-50Titres, informations principales.Text Muted#94a3b8text-slate-400Descriptions secondaires, meta-data.3. TypographieFont Family : Inter ou Roboto (Google Fonts). Sans-serif, ultra-lisible pour les chiffres et les codes.Hierarchy :H1 (Titre Page) : Bold, 2rem (32px), text-white.H2 (Section) : Semi-Bold, 1.5rem (24px), text-slate-200.H3 (Titre Produit) : Bold, 1.125rem (18px), text-white.Prix : Extra-Bold, text-emerald-400, taille augmentée.4. Composants UI (Interface)Boutons (CTA) :Primary (Acheter) : Fond Indigo-600, Hover Indigo-500, Texte Blanc, coins légèrement arrondis (rounded-lg), ombre légère (shadow-lg, shadow-indigo-500/50).Secondary (Voir détails) : Fond Transparent, Bordure Slate-600, Hover Slate-700.Cartes Produits (Cards) :Fond Slate-800.Image en haut (aspect ratio 16:9 ou couverture jeu).Badge "Type" (ex: "Key", "Gift Card") en haut à gauche.Effet de survol : scale-105 (léger zoom) + Bordure Indigo.Input Fields : Fond Slate-900, Bordure Slate-700, Focus Ring Indigo-500.5. Layout Structure (Grille)Container : max-w-7xl, centré.Grid Produits :Mobile : 1 colonne.Tablette : 2-3 colonnes.Desktop : 4-5 colonnes (densité d'information élevée).
+# Charte GhostMarket
+
+Boutique de clés de jeux, cartes cadeaux et abonnements, prix en francs CFA.
+Langage : e-sport et jaquettes, noir mat, un seul accent jaune, lettrage massif à coins coupés.
+Les valeurs font foi dans `styles/base.css` (`:root`).
+
+## Logo
+
+- Fichiers : `public/ghostmarket-logo.svg` (complet), `public/ghostmarket-symbole.svg` (tuile seule), `components/ui/Logo.tsx`.
+- « GH » et « ST » blancs, le « O » est une tuile jaune plus haute que les lettres, avec un fantôme anguleux. « MARKET » jaune, plus petit, sur la même ligne de base.
+- Hauteur minimale : 26 px pour le logo complet, 16 px pour la tuile seule.
+- Pas de dégradé, d'ombre ni d'autre couleur.
+
+## Couleurs
+
+| Jeton | Valeur | Emploi |
+| --- | --- | --- |
+| `--page` | `#111111` | fond de page |
+| `--blanc` | `#1A1A1A` | panneaux |
+| `--fond` | `#222222` | champs, boutons discrets |
+| `--creux` | `#2E2E2E` | pistes, survols |
+| `--trait` | `#3B3B3B` | filets |
+| `--encre` | `#F5F5F2` | texte, états choisis (texte noir dessus) |
+| `--gris` | `#B2B2AD` | texte secondaire |
+| `--jaune` | `#FFE800` | action, remise, étoiles, vente flash (texte noir dessus) |
+| `--baisse` | `#5FE08A` | réussite seulement |
+| `--alerte` | `#FF8A80` | erreur seulement |
+
+Un seul accent. Les autres couleurs viennent des jaquettes.
+
+## Texte et formes
+
+- Archivo. Titres : graisse 850, largeur 114 %. Rien sous 14 px.
+- Rayons 3 et 4 px. Les boutons ont le coin bas droit coupé (`--coupe`).
+- Cartes sans cadre : image, plateforme, note, ventes, prix.
+- Pas de point final dans les titres, pas d'emoji.
+
+## Mouvement
+
+- `transform` et `opacity` seulement, et rien d'autre que ce qui sert : carrousel, minuteur, ajout au panier, appui.
+- Carrousel : 75 % de la largeur sur ordinateur, démarrage quand 75 % est visible, 5 secondes par affiche, attente au survol, arrêt si l'appareil demande moins d'animations.
+- Cibles tactiles : 44 px au minimum. Contraste : 4,5 au minimum.

@@ -1,0 +1,73 @@
+/* GhostMarket. Seul fichier où une couleur s'écrit en hexadécimal, avec les logos des marques. */
+:root {
+  /* Noir mat, blanc cassé, et une seule couleur : le jaune électrique. Il achète, il solde, il signe. */
+  --page: #111111; --blanc: #1A1A1A; --fond: #222222; --creux: #2E2E2E; --trait: #3B3B3B;
+  --encre: #F5F5F2; --gris: #B2B2AD; --gris-nuit: #B2B2AD; --second: #6E6E6A;
+  --jaune: #FFE800; --jaune-fonce: #E6D100;
+  --choisi: #F5F5F2; --sur-choisi: #111111;
+  --action: var(--jaune); --action-fonce: var(--jaune-fonce); --sur-action: #111111;
+  /* Le vert et le rouge ne disent que réussi ou refusé. */
+  --baisse: #5FE08A; --etoile: var(--jaune); --alerte: #FF8A80; --alerte-clair: #3A1C1A;
+  --barre: #111111;
+  --police: var(--archivo), "Helvetica Neue", Arial, sans-serif;
+  --r-petit: 3px; --r: 4px; --r-grand: 4px; --coupe: 9px;
+  --ease: cubic-bezier(.23, 1, .32, 1); --vif: .15s; --normal: .24s;
+}
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 130px; color-scheme: dark }
+body { margin: 0; font: 400 16px/1.5 var(--police); color: var(--encre); background: var(--page); -webkit-font-smoothing: antialiased; overflow-x: clip }
+h1, h2, h3 { font-weight: 850; font-stretch: 114%; line-height: 1.08; letter-spacing: -.025em; text-wrap: balance }
+h1 { font-size: clamp(25px, 2.3vw, 34px) }
+h2 { font-size: clamp(23px, 2.1vw, 31px) }
+h3 { font-size: 17px; font-weight: 700; font-stretch: 102%; line-height: 1.3; letter-spacing: -.012em }
+h1 > span:not([class]), h2 > span:not([class]) { display: block; margin-top: 7px; font-size: max(16px, .5em); font-weight: 450; font-stretch: 100%; line-height: 1.4; letter-spacing: 0; color: var(--gris) }
+p { text-wrap: pretty }
+button { touch-action: manipulation }
+::selection { background: var(--jaune); color: #111 }
+:focus-visible { outline: 2.5px solid var(--jaune); outline-offset: 3px; border-radius: 3px }
+.cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.saut { position: fixed; left: 16px; top: -80px; z-index: 60; background: var(--action); color: var(--sur-action); font-weight: 650; padding: 12px 18px; border-radius: var(--r-petit) }
+.saut:focus { top: 16px }
+.cadre { width: 100%; max-width: 1400px; margin: 0 auto; padding: 0 clamp(16px, 2.2vw, 32px) }
+.prix { font-variant-numeric: tabular-nums; white-space: nowrap }
+.gris { color: var(--gris) }
+
+/* Boutons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; padding: 0 20px; border-radius: 3px; --b: var(--action); background: linear-gradient(-45deg, transparent var(--coupe), var(--b) calc(var(--coupe) + .6px)); color: var(--sur-action); font-weight: 750; letter-spacing: -.005em; text-align: center; white-space: nowrap; transition: transform var(--vif) var(--ease) }
+.btn:active { transform: scale(.97) }
+.btn:disabled { --b: var(--creux); color: var(--gris); cursor: default; transform: none }
+.btn-noir { --b: var(--creux); color: var(--encre) }
+.btn-calme { --b: var(--creux); color: var(--encre) }
+.btn svg { width: 19px; height: 19px; flex: none; transition: transform var(--normal) var(--ease) }
+.btn-rond > i { display: contents }
+.btn-icone { width: 46px; padding: 0 }
+.lien { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; text-decoration-color: var(--second); transition: text-decoration-color var(--vif) }
+.lien svg { width: 17px; height: 17px; transition: transform var(--normal) var(--ease) }
+@media (hover: hover) {
+  .btn:not(:disabled):hover { --b: var(--action-fonce) }
+  .btn-noir:not(:disabled):hover { --b: var(--trait) }
+  .btn-calme:not(:disabled):hover { --b: var(--trait) }
+  .lien:hover { text-decoration-color: currentColor }
+  .lien:hover svg { transform: translateX(3px) }
+}
+
+/* Champs */
+.champ { display: grid; gap: 7px; font-weight: 600 }
+.champ input, .champ textarea { width: 100%; min-width: 0; min-height: 50px; padding: 0 15px; border-radius: var(--r-petit); border: 1.5px solid var(--trait); background: var(--page); color: var(--encre); font-weight: 400; transition: border-color var(--vif) }
+.champ textarea { padding: 13px 15px; min-height: 120px }
+.champ input::placeholder, .champ textarea::placeholder { color: var(--gris); opacity: 1 }
+.champ :is(input, textarea):focus { border-color: var(--jaune); outline: 1.5px solid var(--jaune); outline-offset: 0; border-radius: var(--r-petit) }
+.champ [aria-invalid=true] { border-color: var(--alerte) }
+.champ small { font-size: 15px; font-weight: 400; color: var(--gris) }
+.erreur, .champ small.erreur { color: var(--alerte); font-weight: 600 }
+.avis { display: flex; gap: 10px; align-items: flex-start; padding: 14px 16px; border-radius: var(--r-petit); background: var(--fond); line-height: 1.4 }
+.avis.erreur { background: var(--alerte-clair) }
+.avis svg { flex: none; width: 20px; height: 20px; margin-top: 2px }
+.champ-double { display: grid; grid-template-columns: 1fr 1fr; gap: 14px }
+
+.montant { display: inline-flex; align-items: baseline; gap: .24em; font-weight: 850; font-stretch: 108%; line-height: 1; letter-spacing: -.035em; font-variant-numeric: tabular-nums; white-space: nowrap }
+.montant small { font-size: max(14px, .46em); font-weight: 600; font-stretch: 100%; letter-spacing: 0; color: var(--gris) }
+
+@media (max-width: 420px) { .champ-double { grid-template-columns: 1fr } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important }
+}

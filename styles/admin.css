@@ -1,0 +1,33 @@
+/* Administration et espace vendeur : les mêmes pièces que la boutique, plus trois formes. */
+.gestion { min-height: 100svh; padding-bottom: 72px }
+.gestion h1 { font-size: clamp(28px, 2.6vw, 38px); padding: clamp(18px, 2.4vw, 34px) 0 clamp(18px, 2.2vw, 30px) }
+.mesures { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 24px }
+.mesures > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 10px; padding-top: 18px; border-top: 1px solid var(--trait) }
+.mesures dt { color: var(--gris) }
+.mesures dd { font-size: clamp(30px, 2.6vw, 38px); font-weight: 700; line-height: 1; letter-spacing: -.055em; font-variant-numeric: tabular-nums; white-space: nowrap }
+.mesures small { font-size: .42em; letter-spacing: -.02em; color: var(--gris) }
+.chercher { width: min(420px, 100%); margin-bottom: 18px }
+.rangs li { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; align-items: center; gap: 8px 18px; padding: 14px 0; border-top: 1px solid var(--trait) }
+.rangs li:last-child { border-bottom: 1px solid var(--trait) }
+.rangs .vignette { width: 58px; height: 77px }
+.rangs .vignette img { width: 100%; height: 100% }
+.rangs b { display: block; font-weight: 550; line-height: 1.3; letter-spacing: -.02em; overflow-wrap: anywhere }
+.rangs-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px }
+.rangs-actions .btn { min-height: 44px; padding: 0 16px; font-size: 16px }
+.sous-rangs { grid-column: 2 / -1; display: grid }
+.sous-rangs > span { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid var(--trait); font-size: 16px }
+.fiche-gestion { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 32px clamp(28px, 5vw, 84px); align-items: start }
+.fiche-gestion form, .fiche-gestion > div { display: grid; gap: 20px }
+.apercu { position: relative; display: grid; place-items: center; overflow: hidden; border-radius: var(--r-grand); background: var(--fond); color: var(--gris) }
+.apercu img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+.choix { display: grid; gap: 6px; max-height: 330px; overflow-y: auto; margin: 0; padding: 3px; border: 0 }
+.choix label { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 52px; padding: 8px 16px; border-radius: var(--r-petit); background: var(--fond); font-weight: 500; line-height: 1.3; cursor: pointer }
+.choix input { position: absolute; inset: 0; opacity: 0; cursor: pointer }
+.choix label:has(:checked) { background: var(--choisi); color: var(--sur-choisi) }
+.choix label:has(:checked) .gris { color: #3A3A38 }
+.choix label:has(:focus-visible) { outline: 2px solid var(--encre); outline-offset: 2px }
+.groupe { display: grid; gap: 7px }
+.groupe > legend, .groupe > .titre { font-weight: 500 }
+.champ textarea.cles { min-height: 220px; font-variant-numeric: tabular-nums; letter-spacing: .02em }
+@media (max-width: 900px) { .fiche-gestion { grid-template-columns: minmax(0, 1fr) } }
+@media (max-width: 620px) { .rangs-actions { grid-column: 2 / -1; justify-content: flex-start } .rangs li { grid-template-columns: 58px minmax(0, 1fr) } }

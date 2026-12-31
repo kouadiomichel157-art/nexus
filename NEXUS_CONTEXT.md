@@ -10,32 +10,15 @@ You are the Lead Fullstack Developer for "NEXUS", a high-performance digital mar
 
 ## 2. TECH STACK & RESTRICTIONS
 - **Frontend:** Next.js 14 (App Router).
-- **Styling:** Tailwind CSS (No custom CSS files, use utility classes).
+- **Styling:** shared classes in `styles/*.css` built on the tokens of `styles/base.css`; Tailwind utilities for one-off layout.
 - **Icons:** `lucide-react` ONLY.
 - **Database:** Supabase (PostgreSQL).
 - **State Management:** URL search params for filtering (server-side), React Context for Cart/Auth.
 - **Images:** `next/image` is mandatory.
 
-## 3. DESIGN SYSTEM (Strict Implementation)
-You must adhere to this Tailwind configuration. Do not invent colors.
-
-### Color Palette (Tailwind Config)
-- `bg-background` -> #0f172a (Slate 900)
-- `bg-surface` -> #1e293b (Slate 800)
-- `text-primary` -> #6366f1 (Indigo 500) - Main Actions/Brand
-- `text-success` -> #10b981 (Emerald 500) - Prices/Stock
-- `text-danger` -> #ef4444 (Red 500) - Errors/No Stock
-- `text-accent` -> #8b5cf6 (Violet 500) - Hovers/Borders
-
-### Typography
-- Font: Inter (Google Fonts).
-- H1: Bold, 2rem, text-white.
-- Price: Extra-Bold, text-success.
-
-### UI Components Style
-- **Buttons:** Rounded-lg, shadow-lg, shadow-indigo-500/50 (for primary).
-- **Cards:** bg-surface, border border-slate-800, hover:border-primary/50.
-- **Inputs:** bg-slate-900, border-slate-700, focus:ring-primary.
+## 3. DESIGN SYSTEM
+The store is now called **GhostMarket**: matte black, one electric yellow accent, chamfered block lettering.
+Follow `brand_guidelines.md`. Tokens live in `styles/base.css`; use them, do not invent colors.
 
 ## 4. DATABASE SCHEMA (Supabase SQL)
 Use this schema for all backend logic and types generation.

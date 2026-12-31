@@ -9,6 +9,10 @@ const nextConfig = {
             },
             {
                 protocol: 'https',
+                hostname: 'shared.steamstatic.com', // Jaquettes et illustrations du catalogue
+            },
+            {
+                protocol: 'https',
                 hostname: 'cdn.akamai.steamstatic.com', // Autre serveur Steam fréquent
             },
             {
@@ -34,6 +38,14 @@ const nextConfig = {
                 hostname: 'mybnwwxabhwtbqpvxlfz.supabase.co',
             },
         ],
+    },
+    // Les anciennes adresses du site mènent aux nouvelles pages.
+    async redirects() {
+        return [
+            { source: '/catalog', destination: '/catalogue', permanent: true },
+            { source: '/products/:slug', destination: '/product/:slug', permanent: true },
+            { source: '/dashboard', destination: '/orders', permanent: false },
+        ];
     },
 };
 
