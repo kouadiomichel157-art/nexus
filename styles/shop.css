@@ -2,7 +2,7 @@
 main > section:first-of-type > .cadre > h1 { padding: clamp(20px, 2.4vw, 34px) 0 clamp(16px, 1.8vw, 26px) }
 .bloc { padding-top: clamp(40px, 4.4vw, 66px) }
 /* Les sections hors de l’écran ne sont pas peintes : le carrousel garde le processeur pour lui. */
-.bloc, .flash, .pied { content-visibility: auto; contain-intrinsic-size: auto 560px }
+.bloc, .pied { content-visibility: auto; contain-intrinsic-size: auto 560px }
 .bloc-tete { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin-bottom: 18px }
 .bloc-tete > .lien, .bloc-tete > .btn { margin-left: auto }
 
@@ -11,7 +11,11 @@ main > section:first-of-type > .cadre > h1 { padding: clamp(20px, 2.4vw, 34px) 0
 .carte { position: relative; min-width: 0 }
 .carte > article { position: relative; height: 100%; display: flex; flex-direction: column }
 .carte-image { position: relative; aspect-ratio: 460 / 215; overflow: hidden; border-radius: var(--r); background: var(--fond) }
+.carte-image[data-carree=true] { aspect-ratio: 1 }
 .carte-image > img { object-fit: cover }
+/* Le nombre de V-Bucks, avec la pièce du jeu */
+.vbucks { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; line-height: 1.2; white-space: nowrap; font-variant-numeric: tabular-nums } .vbucks b { font-family: var(--titre); font-stretch: var(--serre); font-weight: 700 } .vbucks img { flex: none; width: 1.5em; height: 1.5em } .vbucks small { font-size: 14px; font-weight: 500 }
+.carte-image > .vbucks { position: absolute; left: 0; bottom: 0; gap: 5px; max-width: 100%; min-height: 32px; padding: 3px 10px 3px 6px; border-top-right-radius: var(--r); background: rgb(0 0 0 / .86); font-size: 15px } .carte-image > .vbucks b { font-size: 18px }
 .carte-image > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .3s }
 .carte-image > video[data-pret=true] { opacity: 1 }
 .remise { padding: 2px 7px 2px 6px; background: linear-gradient(-45deg, transparent 4px, var(--jaune) 4.6px); color: var(--sur-action); font-size: 14px; font-weight: 800; line-height: 1.3; font-variant-numeric: tabular-nums; white-space: nowrap }
@@ -52,6 +56,7 @@ video[data-large=true] { transform: scale(1.34) }
 .bon { position: absolute; inset: 0; container-type: size; overflow: hidden; background: #101010 }
 .bon-fond { position: absolute; left: 15cqh; top: 13cqh; display: block } .bon-fond svg { width: max(20px, 27cqh); height: max(20px, 27cqh) }
 .bon::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4cqh; background: var(--jaune); }
+.bon[data-image=true]::before { z-index: 1 } .bon > img { object-fit: cover; object-position: 100% 50% }
 .bon b { position: absolute; left: 15cqh; bottom: 12cqh; font-size: min(33cqh, 16cqw); font-family: var(--titre); font-weight: 700; font-stretch: var(--serre); line-height: 1; letter-spacing: -.01em }
 .bon > span:last-child { display: none }
 .bon[data-long=true] b { font-size: min(21cqh, 10cqw) }

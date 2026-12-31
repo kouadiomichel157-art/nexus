@@ -1,0 +1,50 @@
+import type { Product } from './catalogue';
+
+/**
+ * Packs et objets Fortnite, choisis parmi ceux vendus moins de 10 € chez Eneba et G2A le 31 décembre 2026, toutes régions confondues.
+ * Les prix en francs sont des EXEMPLES calculés sur ces relevés. À remplacer par le vrai stock avant l’ouverture.
+ * Images : visuels des packs et rendus officiels d’Epic Games, rangés dans `public/fortnite`.
+ */
+const pack = (p: Omit<Product, 'section' | 'sample' | 'cover' | 'banner' | 'art' | 'focus' | 'publisher'>): Product => {
+    const image = `/fortnite/${p.id.slice(3)}`;
+    return { ...p, section: 'fortnite', sample: true, publisher: 'Epic Games', cover: `${image}-pack.webp`, banner: `${image}.webp`, art: `${image}-art.webp`, focus: '74% 30%' };
+};
+
+export const FORTNITE: Product[] = [
+    // Relevé le 31 décembre 2026 : 7,24 € chez Eneba.
+    pack({ id: 'fn-minty', slug: 'pack-fortnite-minty-legends', title: "Pack Minty Legends", detail: "3 tenues et 1 000 V-Bucks", platform: 'Xbox', price: 5600, region: 'Monde', vbucks: 1000, contents: ["Veinarde fraîche","Terreur fraîche","Oro frais","Masse fraîche","Tri-sceptre frais","Piolet frais","Sacoche fraîche","Cape fraîche","Multisac frais","Feu frais"], description: "1 000 V-Bucks à dépenser dans la boutique du jeu, en plus de trois tenues. Le code se saisit sur un compte Xbox de n’importe quel pays." }),
+    // Relevé le 31 décembre 2026 : 1,78 € chez Eneba, 2,73 € chez G2A.
+    pack({ id: 'fn-chill', slug: 'pack-fortnite-chill-vibez', title: "Pack Chill Vibez", detail: "1 tenue et 600 V-Bucks", platform: 'Xbox', price: 1400, region: 'Compte Argentine', vbucks: 600, contents: ["Rêverie","Bâton amourêve","Sac animonirique","Rêvasserie"], description: "600 V-Bucks à dépenser dans la boutique du jeu, en plus de la tenue. Le code se saisit sur un compte Xbox réglé sur l’Argentine. Un compte ivoirien ne l’accepte pas." }),
+    // Relevé le 31 décembre 2026 : 7,49 € chez Eneba.
+    pack({ id: 'fn-raptor', slug: 'pack-fortnite-raptor-royale', title: "Pack Raptor Royale", detail: "1 tenue et 600 V-Bucks", platform: 'Xbox', price: 5800, region: 'Compte Afrique du Sud', vbucks: 600, contents: ["Rapace éclaireur","Serre de Rapace","Baffles tactiques","Nouvel insigne Air Royale"], description: "600 V-Bucks à dépenser dans la boutique du jeu, en plus de la tenue. Le code se saisit sur un compte Xbox réglé sur l’Afrique du Sud. Un compte ivoirien ne l’accepte pas." }),
+    // Relevé le 31 décembre 2026 : 5,10 € chez Eneba.
+    pack({ id: 'fn-grumblings', slug: 'pack-fortnite-darkest-grumblings', title: "Pack Darkest Grumblings", detail: "1 tenue et 600 V-Bucks", platform: 'Xbox', price: 4000, region: 'Compte Afrique du Sud', vbucks: 600, contents: ["Cabot obscur","Lance-baballes brûlantes","Mallette à nonoss"], description: "600 V-Bucks à dépenser dans la boutique du jeu, en plus de la tenue. Le code se saisit sur un compte Xbox réglé sur l’Afrique du Sud. Un compte ivoirien ne l’accepte pas." }),
+    // Relevé le 31 décembre 2026 : 5,29 € chez Eneba.
+    pack({ id: 'fn-shaka', slug: 'pack-fortnite-shaka-surfin', title: "Pack Shaka Surfin’", detail: "1 tenue et 600 V-Bucks", platform: 'Xbox', price: 4100, region: 'Compte Afrique du Sud', vbucks: 600, contents: ["Malibu","Bâton de requin cool","Requin sauveteur"], description: "600 V-Bucks à dépenser dans la boutique du jeu, en plus de la tenue. Le code se saisit sur un compte Xbox réglé sur l’Afrique du Sud. Un compte ivoirien ne l’accepte pas." }),
+    // Relevé le 31 décembre 2026 : 5,29 € chez Eneba.
+    pack({ id: 'fn-bee', slug: 'pack-fortnite-bee-positive', title: "Pack Bee Positive", detail: "1 tenue et 600 V-Bucks", platform: 'Xbox', price: 4100, region: 'Compte Afrique du Sud', vbucks: 600, contents: ["Pollena","Sceptre mellifère","Fleur solaire"], description: "600 V-Bucks à dépenser dans la boutique du jeu, en plus de la tenue. Le code se saisit sur un compte Xbox réglé sur l’Afrique du Sud. Un compte ivoirien ne l’accepte pas." }),
+    // Relevé le 31 décembre 2026 : 5,79 € chez Eneba.
+    pack({ id: 'fn-ace', slug: 'pack-fortnite-the-ace', title: "Pack The Ace", detail: "1 tenue et 800 V-Bucks", platform: 'Xbox', price: 4500, region: 'Compte Afrique du Sud', vbucks: 800, contents: ["L'As","Sac de billets"], description: "800 V-Bucks à dépenser dans la boutique du jeu, en plus de la tenue. Le code se saisit sur un compte Xbox réglé sur l’Afrique du Sud. Un compte ivoirien ne l’accepte pas." }),
+    // Relevé le 31 décembre 2026 : 6,99 € chez Eneba.
+    pack({ id: 'fn-crimson', slug: 'pack-fortnite-crimson-warden', title: "Pack Crimson Warden", detail: "1 tenue et 600 V-Bucks", platform: 'Xbox', price: 5500, region: 'Compte Royaume-Uni', vbucks: 600, contents: ["Tatsuo","Saïs vermeils","Équipement de Tatsuo"], description: "600 V-Bucks à dépenser dans la boutique du jeu, en plus de la tenue. Le code se saisit sur un compte Xbox réglé sur le Royaume-Uni. Un compte ivoirien ne l’accepte pas." }),
+    // Relevé le 31 décembre 2026 : 7,40 € chez Eneba.
+    pack({ id: 'fn-heart', slug: 'pack-fortnite-heartbreak-royale', title: "Pack Heartbreak Royale", detail: "1 tenue et 600 V-Bucks", platform: 'Xbox', price: 5800, region: 'Compte Argentine', vbucks: 600, contents: ["Brûleur de cœurs","Massue brûle-cœurs","Fourreau magmatique"], description: "600 V-Bucks à dépenser dans la boutique du jeu, en plus de la tenue. Le code se saisit sur un compte Xbox réglé sur l’Argentine. Un compte ivoirien ne l’accepte pas." }),
+    // Relevé le 31 décembre 2026 : 7,49 € chez Eneba.
+    pack({ id: 'fn-alias', slug: 'pack-fortnite-rogue-alias', title: "Pack Rogue Alias", detail: "1 tenue et 600 V-Bucks", platform: 'Xbox', price: 5800, region: 'Compte Turquie', vbucks: 600, contents: ["Min-joon","Geoms tactiques","Cylindre alpha"], description: "600 V-Bucks à dépenser dans la boutique du jeu, en plus de la tenue. Le code se saisit sur un compte Xbox réglé sur la Turquie. Un compte ivoirien ne l’accepte pas." }),
+    // Relevé le 31 décembre 2026 : 7,99 € chez Eneba.
+    pack({ id: 'fn-graffiti', slug: 'pack-fortnite-graffiti-revolution', title: "Pack Graffiti Revolution", detail: "1 tenue et 600 V-Bucks", platform: 'Xbox', price: 6200, region: 'Compte Royaume-Uni', vbucks: 600, contents: ["Marika","Marteau à aérosols","Ensemble à graffitis"], description: "600 V-Bucks à dépenser dans la boutique du jeu, en plus de la tenue. Le code se saisit sur un compte Xbox réglé sur le Royaume-Uni. Un compte ivoirien ne l’accepte pas." }),
+    // Relevé le 31 décembre 2026 : 8,99 € chez Eneba.
+    pack({ id: 'fn-mainframe', slug: 'pack-fortnite-mainframe-break', title: "Pack Mainframe Break", detail: "1 tenue et 600 V-Bucks", platform: 'Xbox', price: 6600, region: 'Compte Royaume-Uni', vbucks: 600, contents: ["Zoé Clash","Bim et Bam","Sergent Shiba","Autocollants"], description: "600 V-Bucks à dépenser dans la boutique du jeu, en plus de la tenue. Le code se saisit sur un compte Xbox réglé sur le Royaume-Uni. Un compte ivoirien ne l’accepte pas." }),
+    // Relevé le 31 décembre 2026 : 3,49 € chez Eneba, 4,29 € chez G2A.
+    pack({ id: 'fn-voidlands', slug: 'pack-fortnite-voidlands-exile', title: "Pack Voidlands Exile", detail: "1 tenue, quêtes à 1 000 V-Bucks", platform: 'Xbox', price: 2700, region: 'Compte Argentine', vbucks: 1000, quest: true, contents: ["Absenz guerrier du vide","Rageuse du vide","Noyau du vide"], description: "Les 1 000 V-Bucks se gagnent en terminant les quêtes du pack. Le code se saisit sur un compte Xbox réglé sur l’Argentine. Un compte ivoirien ne l’accepte pas." }),
+    // Relevé le 31 décembre 2026 : 6,09 € chez G2A.
+    pack({ id: 'fn-scout', slug: 'pack-fortnite-rogue-scout', title: "Pack Rogue Scout", detail: "1 tenue, quêtes à 1 000 V-Bucks", platform: 'Xbox', price: 4800, region: 'Compte Argentine', vbucks: 1000, quest: true, contents: ["Dara","Daguépée de mercenaire","Fourreau de daguépée"], description: "Les 1 000 V-Bucks se gagnent en terminant les quêtes du pack. Le code se saisit sur un compte Xbox réglé sur l’Argentine. Un compte ivoirien ne l’accepte pas." }),
+    // Relevé le 31 décembre 2026 : 2,95 € chez Eneba, 4,96 € chez G2A.
+    pack({ id: 'fn-gilded', slug: 'pack-fortnite-gilded-elites', title: "Pack Gilded Elites", detail: "3 tenues et leurs accessoires", platform: 'Xbox', price: 2300, region: 'Compte Argentine', contents: ["Calamité flingueuse","Ambre aurique","Loriathan","Hache flingueuse","Coupeuse immaculée","Trancheuse à harpon","Diablovin biscornu","Ailes à pointes creuses","Coffre sous-marin"], description: "Trois tenues et leurs accessoires. Ce pack ne contient pas de V-Bucks. Le code se saisit sur un compte Xbox réglé sur l’Argentine. Un compte ivoirien ne l’accepte pas." }),
+    // Relevé le 31 décembre 2026 : 8,96 € chez Eneba.
+    pack({ id: 'fn-lava', slug: 'pack-fortnite-lava-legends', title: "Pack Lava Legends", detail: "2 tenues et leurs accessoires", platform: 'Xbox', price: 6600, region: 'Compte Argentine', contents: ["Molosse de guerre ardent","Valkyrie ardente","Cape à cimier ardente","Ailes de Valkyrie ardentes","Pyrodragon"], description: "Deux tenues et leurs accessoires. Ce pack ne contient pas de V-Bucks. Le code se saisit sur un compte Xbox réglé sur l’Argentine. Un compte ivoirien ne l’accepte pas." }),
+    // Relevé le 31 décembre 2026 : 1,38 € chez Eneba.
+    pack({ id: 'fn-forsworn', slug: 'tenue-fortnite-forsworn-trooper', title: 'Tenue Forsworn Trooper', detail: '1 tenue Star Wars', platform: 'Epic Games', price: 1100, region: 'Reste du monde', contents: ["Trooper parjure"], description: "Une tenue Star Wars pour Fortnite, à activer sur un compte Epic Games. Le code ne passe pas dans les pays qui ont leur propre version, comme la France ou le Brésil." }),
+    // Relevé le 31 décembre 2026 : 6,00 € chez Eneba.
+    pack({ id: 'fn-prickly', slug: 'pioche-fortnite-prickly-axe', title: 'Pioche Prickly Axe', detail: '1 pioche', platform: 'Epic Games', price: 4700, region: 'Monde', contents: ["Hache épineuse"], description: "Une pioche en cactus pour Fortnite, à activer sur un compte Epic Games." }),
+];

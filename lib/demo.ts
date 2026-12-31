@@ -11,13 +11,17 @@ const sold: Record<string, number> = {
     'carte-playstation-20': 2140, 'carte-playstation-50': 986, 'carte-steam-20': 1871, 'carte-xbox-25': 540, 'carte-nintendo-eshop-25': 318,
     'xbox-game-pass-ultimate-1-mois': 1426, 'playstation-plus-essential-12-mois': 803, 'nintendo-switch-online-12-mois': 227, 'ea-play-1-mois': 365,
     'windows-11-famille': 192, 'microsoft-365-personnel-12-mois': 148,
+    'pack-fortnite-minty-legends': 1180, 'pack-fortnite-chill-vibez': 1040, 'pack-fortnite-raptor-royale': 905, 'pack-fortnite-darkest-grumblings': 512, 'pack-fortnite-shaka-surfin': 486, 'pack-fortnite-bee-positive': 463, 'pack-fortnite-the-ace': 744, 'pack-fortnite-crimson-warden': 398, 'pack-fortnite-heartbreak-royale': 372, 'pack-fortnite-rogue-alias': 341, 'pack-fortnite-graffiti-revolution': 287, 'pack-fortnite-mainframe-break': 264, 'pack-fortnite-voidlands-exile': 256, 'pack-fortnite-rogue-scout': 243, 'pack-fortnite-gilded-elites': 231, 'pack-fortnite-lava-legends': 206,
+    'tenue-fortnite-forsworn-trooper': 198, 'pioche-fortnite-prickly-axe': 87,
 };
 export const SOLD: Record<string, number | undefined> = DEMO ? sold : {};
 
-/** Note d’exemple des produits que Steam ne note pas : cartes, abonnements, logiciels. */
+/** Note d’exemple des produits que Steam ne note pas : cartes, packs Fortnite, abonnements, logiciels. */
 const notes: Record<string, number> = {
     'minecraft-java-bedrock': 4.8, 'carte-playstation-20': 4.8, 'carte-playstation-50': 4.7, 'carte-steam-20': 4.9, 'carte-xbox-25': 4.6, 'carte-nintendo-eshop-25': 4.3,
     'xbox-game-pass-ultimate-1-mois': 4.7, 'playstation-plus-essential-12-mois': 4.6, 'nintendo-switch-online-12-mois': 4.4, 'ea-play-1-mois': 4.2, 'windows-11-famille': 4.5, 'microsoft-365-personnel-12-mois': 4.4,
+    'pack-fortnite-minty-legends': 4.8, 'pack-fortnite-chill-vibez': 4.7, 'pack-fortnite-raptor-royale': 4.8, 'pack-fortnite-darkest-grumblings': 4.5, 'pack-fortnite-shaka-surfin': 4.6, 'pack-fortnite-bee-positive': 4.5, 'pack-fortnite-the-ace': 4.7, 'pack-fortnite-crimson-warden': 4.6, 'pack-fortnite-heartbreak-royale': 4.4, 'pack-fortnite-rogue-alias': 4.5, 'pack-fortnite-graffiti-revolution': 4.4, 'pack-fortnite-mainframe-break': 4.3, 'pack-fortnite-voidlands-exile': 4.3, 'pack-fortnite-rogue-scout': 4.2, 'pack-fortnite-gilded-elites': 4.7, 'pack-fortnite-lava-legends': 4.6,
+    'tenue-fortnite-forsworn-trooper': 4.4, 'pioche-fortnite-prickly-axe': 4.2,
 };
 export const NOTES: Record<string, number | undefined> = DEMO ? notes : {};
 

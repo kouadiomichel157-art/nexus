@@ -84,4 +84,5 @@ const PAIRS: Record<string, string[]> = {
     'carte-nintendo-eshop-25': ['nintendo-switch-online-12-mois'], 'nintendo-switch-online-12-mois': ['carte-nintendo-eshop-25'],
     'windows-11-famille': ['microsoft-365-personnel-12-mois'], 'microsoft-365-personnel-12-mois': ['windows-11-famille'],
 };
-export const pairsOf = (p: Product, all: Product[]) => (PAIRS[p.slug] ?? (p.section === 'jeux' && p.platform === 'Steam' ? ['carte-steam-20'] : [])).flatMap(s => all.filter(x => x.slug === s));
+const BUNDLES = ['pack-fortnite-chill-vibez', 'pack-fortnite-minty-legends', 'pack-fortnite-raptor-royale'];
+export const pairsOf = (p: Product, all: Product[]) => (PAIRS[p.slug] ?? (p.section === 'fortnite' ? BUNDLES.filter(s => s !== p.slug).slice(0, 2) : p.section === 'jeux' && p.platform === 'Steam' ? ['carte-steam-20'] : [])).flatMap(s => all.filter(x => x.slug === s));

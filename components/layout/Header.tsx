@@ -18,6 +18,7 @@ const SHELVES = [
     { href: '/catalogue', label: 'Catalogue' },
     { href: '/offres', label: 'Promotions' },
     { href: '/jeux', label: 'Jeux' },
+    { href: '/fortnite', label: 'Fortnite' },
     { href: '/cartes', label: 'Cartes cadeaux' },
     { href: '/abonnements', label: 'Abonnements' },
     { href: '/logiciels', label: 'Logiciels' },

@@ -5,7 +5,7 @@ import { Wordmark } from '@/components/ui/Logo';
 import PayLogos from '@/components/ui/PayLogos';
 
 const COLUMNS = [
-    { title: 'Boutique', links: [['Promotions', '/offres'], ['Jeux', '/jeux'], ['Cartes cadeaux', '/cartes'], ['Abonnements', '/abonnements'], ['Logiciels', '/logiciels']] },
+    { title: 'Boutique', links: [['Promotions', '/offres'], ['Jeux', '/jeux'], ['Fortnite', '/fortnite'], ['Cartes cadeaux', '/cartes'], ['Abonnements', '/abonnements'], ['Logiciels', '/logiciels']] },
     { title: 'Compte', links: [['Mes commandes', '/orders'], ['Mes clés', '/keys'], ['Mes favoris', '/catalogue?plateforme=favoris'], ['Panier', '/cart'], ['Espace vendeur', '/vendor/login']] },
     { title: 'Aide', links: [['Activer une clé', '/support'], ['Remboursements', '/remboursements'], ['Conditions', '/terms'], ['Données personnelles', '/privacy']] },
 ];
@@ -31,7 +31,7 @@ export default function Footer() {
                 <PayLogos />
                 <div className="pied-bas">
                     <p>© {new Date().getFullYear()} {SITE.name}, {SITE.city}.{DEMO && " Produits et prix d’exemple, paiement simulé."}</p>
-                    <p>Images, vidéos et notes des jeux : éditeurs et joueurs, via Steam. {SITE.name} n’est pas affilié aux marques vendues.</p>
+                    <p>Images des jeux, des packs et des cartes : leurs éditeurs. Vidéos et notes : Steam. {SITE.name} n’est pas affilié aux marques vendues.</p>
                 </div>
             </div>
         </footer>

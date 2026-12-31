@@ -3,10 +3,10 @@ import { PRODUCTS, type Product } from './catalogue';
 /**
  * La vente flash du jour. Chaque jour à minuit (heure d’Abidjan, UTC), six autres produits prennent la place
  * et les précédents reviennent vraiment à leur prix : le compte à rebours dit donc vrai.
- * Seuls les produits de `lib/catalogue.ts` y passent, jamais les offres des vendeurs.
+ * Seuls les produits de `lib/catalogue.ts` y passent, jamais les offres des vendeurs, ni les logiciels, ni Fortnite.
  */
 const DAY = 864e5, SIZE = 6, CUT = [12, 10, 15, 12, 10, 15];
-const POOL = PRODUCTS.filter(p => p.section !== 'logiciels');
+const POOL = PRODUCTS.filter(p => p.section !== 'logiciels' && p.section !== 'fortnite');
 
 export const flashSlugs = (now = Date.now()) => {
     const start = (Math.floor(now / DAY) * SIZE) % POOL.length;

@@ -14,7 +14,7 @@ export default function Gallery({ product }: { product: Product }) {
     const [playing, setPlaying] = useState(false);
     const video = useRef<HTMLVideoElement>(null);
     useEffect(() => { if (product.clip && canPlay()) setPlaying(true); }, [product.clip]);
-    if (!pictures.length) return <div className="galerie"><div className="galerie-grande galerie-bon"><Voucher product={product} /><Heart id={product.id} title={product.title} /></div></div>;
+    if (!pictures.length) return <div className="galerie"><div className="galerie-grande galerie-bon"><Voucher product={product} sizes="(max-width: 1000px) 100vw, 880px" /><Heart id={product.id} title={product.title} /></div></div>;
     const onClip = index === 0 && product.clip;
     return (
         <div className="galerie">

@@ -4,9 +4,10 @@
  */
 import { STEAM_DATA } from './steam';
 import { NOTES, SOLD } from './demo';
+import { FORTNITE } from './fortnite';
 
-export type Platform = 'Steam' | 'EA app' | 'PlayStation' | 'Xbox' | 'Nintendo' | 'Windows' | 'Minecraft' | 'PC';
-export type Section = 'jeux' | 'cartes' | 'abonnements' | 'logiciels';
+export type Platform = 'Steam' | 'EA app' | 'PlayStation' | 'Xbox' | 'Nintendo' | 'Windows' | 'Minecraft' | 'Epic Games' | 'PC';
+export type Section = 'jeux' | 'fortnite' | 'cartes' | 'abonnements' | 'logiciels';
 
 export interface Product {
     id: string;
@@ -47,6 +48,14 @@ export interface Product {
     art?: string;
     /** Point de l’illustration à garder visible, en CSS object-position. */
     focus?: string;
+    /** Illustration officielle d’une carte ou d’un abonnement, sans montant : le site écrit le sien par-dessus. */
+    visual?: string;
+    /** V-Bucks compris dans un pack Fortnite. */
+    vbucks?: number;
+    /** Les V-Bucks se gagnent en terminant les quêtes du pack. */
+    quest?: boolean;
+    /** Ce que le pack contient, avec les noms français du jeu. */
+    contents?: string[];
     /** Le grand texte du ticket : une valeur ou une durée. */
     face?: string;
     developer?: string;
@@ -165,34 +174,35 @@ const LIST: Product[] = [
         developer: 'Sandfall Interactive', publisher: 'Kepler Interactive', released: '24 avril 2025',
     },
     {
-        id: 'minecraft', slug: 'minecraft-java-bedrock', title: 'Minecraft Java et Bedrock', detail: 'Les deux éditions, PC', section: 'jeux', platform: 'Minecraft',
+        id: 'minecraft', slug: 'minecraft-java-bedrock', title: 'Minecraft Java et Bedrock', detail: 'Les deux éditions, PC', section: 'jeux', platform: 'Minecraft', banner: '/jeux/minecraft.webp', art: '/jeux/minecraft.webp',
         price: 12500, region: 'Monde', face: 'Java + Bedrock',
         description: 'Construire, explorer et survivre, seul ou avec des amis. Une clé donne les deux éditions PC.',
         developer: 'Mojang Studios', publisher: 'Mojang Studios', released: '7 juin 2022',
     },
 
-    { id: 'psn20', slug: 'carte-playstation-20', title: 'Carte PlayStation 20 €', detail: 'Crédit PlayStation Store', section: 'cartes', platform: 'PlayStation', price: 14500, region: 'Compte France', face: '20 €', sample: true, description: "20 euros à dépenser en jeux, extensions ou abonnements sur le PlayStation Store. Le compte doit être réglé sur la France." },
-    { id: 'psn50', slug: 'carte-playstation-50', title: 'Carte PlayStation 50 €', detail: 'Crédit PlayStation Store', section: 'cartes', platform: 'PlayStation', price: 35500, region: 'Compte France', face: '50 €', sample: true, description: "50 euros à dépenser en jeux, extensions ou abonnements sur le PlayStation Store. Le compte doit être réglé sur la France." },
-    { id: 'steam20', slug: 'carte-steam-20', title: 'Carte Steam 20 €', detail: 'Crédit porte-monnaie Steam', section: 'cartes', platform: 'Steam', price: 14500, region: 'Monde', face: '20 €', sample: true, description: '20 euros ajoutés au porte-monnaie Steam. Le montant est converti dans la devise de votre compte.' },
-    { id: 'xbox25', slug: 'carte-xbox-25', title: 'Carte Xbox 25 €', detail: 'Crédit Microsoft Store', section: 'cartes', platform: 'Xbox', price: 18000, region: 'Compte zone euro', face: '25 €', sample: true, description: '25 euros pour des jeux et des extensions sur Xbox et sur le Microsoft Store de Windows.' },
-    { id: 'eshop25', slug: 'carte-nintendo-eshop-25', title: 'Carte Nintendo eShop 25 €', detail: 'Crédit Nintendo eShop', section: 'cartes', platform: 'Nintendo', price: 18000, region: 'Compte zone euro', face: '25 €', sample: true, description: "25 euros pour acheter des jeux Switch et Switch 2 sur le Nintendo eShop." },
+    { id: 'psn20', slug: 'carte-playstation-20', title: 'Carte PlayStation 20 €', detail: 'Crédit PlayStation Store', section: 'cartes', platform: 'PlayStation', price: 14500, region: 'Compte France', face: '20 €', visual: '/cartes/playstation.webp', sample: true, description: "20 euros à dépenser en jeux, extensions ou abonnements sur le PlayStation Store. Le compte doit être réglé sur la France." },
+    { id: 'psn50', slug: 'carte-playstation-50', title: 'Carte PlayStation 50 €', detail: 'Crédit PlayStation Store', section: 'cartes', platform: 'PlayStation', price: 35500, region: 'Compte France', face: '50 €', visual: '/cartes/playstation.webp', sample: true, description: "50 euros à dépenser en jeux, extensions ou abonnements sur le PlayStation Store. Le compte doit être réglé sur la France." },
+    { id: 'steam20', slug: 'carte-steam-20', title: 'Carte Steam 20 €', detail: 'Crédit porte-monnaie Steam', section: 'cartes', platform: 'Steam', price: 14500, region: 'Monde', face: '20 €', visual: '/cartes/steam.webp', sample: true, description: '20 euros ajoutés au porte-monnaie Steam. Le montant est converti dans la devise de votre compte.' },
+    { id: 'xbox25', slug: 'carte-xbox-25', title: 'Carte Xbox 25 €', detail: 'Crédit Microsoft Store', section: 'cartes', platform: 'Xbox', price: 18000, region: 'Compte zone euro', face: '25 €', visual: '/cartes/xbox.webp', sample: true, description: '25 euros pour des jeux et des extensions sur Xbox et sur le Microsoft Store de Windows.' },
+    { id: 'eshop25', slug: 'carte-nintendo-eshop-25', title: 'Carte Nintendo eShop 25 €', detail: 'Crédit Nintendo eShop', section: 'cartes', platform: 'Nintendo', price: 18000, region: 'Compte zone euro', face: '25 €', visual: '/cartes/nintendo.webp', sample: true, description: "25 euros pour acheter des jeux Switch et Switch 2 sur le Nintendo eShop." },
 
-    { id: 'gpu1', slug: 'xbox-game-pass-ultimate-1-mois', title: 'Xbox Game Pass Ultimate', detail: 'Abonnement de 1 mois', section: 'abonnements', platform: 'Xbox', price: 17000, region: 'Monde', face: '1 mois', sample: true, description: 'Un mois de Game Pass Ultimate, sur console, PC et en streaming.' },
-    { id: 'psplus12', slug: 'playstation-plus-essential-12-mois', title: 'PlayStation Plus Essential', detail: 'Abonnement de 12 mois', section: 'abonnements', platform: 'PlayStation', price: 50000, region: 'Compte France', face: '12 mois', sample: true, description: 'Un an de jeu en ligne sur PS4 et PS5, avec des jeux ajoutés chaque mois.' },
-    { id: 'nso12', slug: 'nintendo-switch-online-12-mois', title: 'Nintendo Switch Online', detail: 'Abonnement de 12 mois', section: 'abonnements', platform: 'Nintendo', price: 14500, region: 'Compte zone euro', face: '12 mois', sample: true, description: 'Un an de jeu en ligne sur Switch, avec la sauvegarde en ligne et des classiques NES et Super NES.' },
-    { id: 'eaplay1', slug: 'ea-play-1-mois', title: 'EA Play', detail: 'Abonnement de 1 mois', section: 'abonnements', platform: 'EA app', price: 4500, region: 'Monde', face: '1 mois', sample: true, description: "Un mois d’accès aux jeux du catalogue EA Play et à des essais des nouveautés." },
+    { id: 'gpu1', slug: 'xbox-game-pass-ultimate-1-mois', title: 'Xbox Game Pass Ultimate', detail: 'Abonnement de 1 mois', section: 'abonnements', platform: 'Xbox', price: 17000, region: 'Monde', face: '1 mois', visual: '/cartes/game-pass.webp', sample: true, description: 'Un mois de Game Pass Ultimate, sur console, PC et en streaming.' },
+    { id: 'psplus12', slug: 'playstation-plus-essential-12-mois', title: 'PlayStation Plus Essential', detail: 'Abonnement de 12 mois', section: 'abonnements', platform: 'PlayStation', price: 50000, region: 'Compte France', face: '12 mois', visual: '/cartes/ps-plus.webp', sample: true, description: 'Un an de jeu en ligne sur PS4 et PS5, avec des jeux ajoutés chaque mois.' },
+    { id: 'nso12', slug: 'nintendo-switch-online-12-mois', title: 'Nintendo Switch Online', detail: 'Abonnement de 12 mois', section: 'abonnements', platform: 'Nintendo', price: 14500, region: 'Compte zone euro', face: '12 mois', visual: '/cartes/switch-online.webp', sample: true, description: 'Un an de jeu en ligne sur Switch, avec la sauvegarde en ligne et des classiques NES et Super NES.' },
+    { id: 'eaplay1', slug: 'ea-play-1-mois', title: 'EA Play', detail: 'Abonnement de 1 mois', section: 'abonnements', platform: 'EA app', price: 4500, region: 'Monde', face: '1 mois', visual: '/cartes/ea-play.webp', sample: true, description: "Un mois d’accès aux jeux du catalogue EA Play et à des essais des nouveautés." },
 
     { id: 'win11', slug: 'windows-11-famille', title: 'Windows 11 Famille', detail: 'Licence pour 1 PC', section: 'logiciels', platform: 'Windows', price: 90000, region: 'Monde', face: '1 PC', sample: true, description: 'Une licence Windows 11 Famille pour un ordinateur compatible.' },
     { id: 'm365', slug: 'microsoft-365-personnel-12-mois', title: 'Microsoft 365 Personnel', detail: 'Abonnement de 12 mois', section: 'logiciels', platform: 'Windows', price: 62000, region: 'Compte zone euro', face: '12 mois', sample: true, description: 'Word, Excel, PowerPoint et 1 To de stockage OneDrive pour une personne, pendant un an.' },
 ];
 
 /** Les ventes viennent de `lib/demo.ts` tant que la boutique est en démonstration. */
-export const PRODUCTS: Product[] = LIST.map(p => ({ ...p, sold: SOLD[p.slug], note: NOTES[p.slug] }));
+export const PRODUCTS: Product[] = [...LIST, ...FORTNITE].map(p => ({ ...p, sold: SOLD[p.slug], note: NOTES[p.slug] }));
 
 /** Une page du menu : son titre et sa ligne d’explication. */
 export const SHELVES = {
-    catalogue: { title: 'Tout le catalogue', rest: 'Jeux, cartes cadeaux, abonnements et logiciels.', test: (_: Product) => true },
+    catalogue: { title: 'Tout le catalogue', rest: 'Jeux, packs Fortnite, cartes cadeaux, abonnements et logiciels.', test: (_: Product) => true },
     jeux: { title: 'Jeux', rest: 'Une clé, à activer sur PC.', test: (p: Product) => p.section === 'jeux' },
+    fortnite: { title: 'Fortnite', rest: 'Packs avec V-Bucks, tenues et objets.', test: (p: Product) => p.section === 'fortnite' },
     cartes: { title: 'Cartes cadeaux', rest: 'Du crédit pour votre compte.', test: (p: Product) => p.section === 'cartes' },
     abonnements: { title: 'Abonnements', rest: 'Au mois ou à l’année.', test: (p: Product) => p.section === 'abonnements' },
     logiciels: { title: 'Logiciels', rest: 'Une licence, un code.', test: (p: Product) => p.section === 'logiciels' },
@@ -218,6 +228,7 @@ export const ACTIVATION: Record<Platform, string[]> = {
     PlayStation: ['Ouvrez le PlayStation Store sur la console ou le web.', 'Menu de votre profil, puis Utiliser des codes.', 'Entrez les 12 caractères. Le crédit s’ajoute au compte.'],
     Xbox: ['Ouvrez le Microsoft Store et connectez-vous.', 'Choisissez Utiliser un code.', 'Entrez les 25 caractères et confirmez.'],
     Nintendo: ['Ouvrez le Nintendo eShop sur la console.', 'Choisissez Saisir un code.', 'Entrez les 16 caractères et confirmez.'],
+    'Epic Games': ['Connectez-vous sur epicgames.com.', 'Menu du compte, puis Utiliser un code.', 'Entrez le code et confirmez. L’objet apparaît au prochain lancement du jeu.'],
     PC: ['Ouvrez le lanceur du jeu et connectez-vous.', 'Choisissez Activer un produit ou Utiliser un code.', 'Collez la clé reçue et validez.'],
     Windows: ['Connectez-vous à votre compte Microsoft.', 'Ouvrez la page Utiliser un code de Microsoft.', 'Entrez les 25 caractères et confirmez.'],
     Minecraft: ['Ouvrez la page Utiliser un code sur minecraft.net.', 'Connectez-vous avec un compte Microsoft.', 'Entrez le code, puis téléchargez le lanceur.'],

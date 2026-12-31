@@ -41,7 +41,7 @@ export default async function ProductPage({ params }: Props) {
     if (!found) notFound();
     const { offers, ...product } = found;
     const all = await getCatalogue(), others = related(product, all);
-    const facts = [['Version', product.detail], ['Genre', product.genres?.join(', ')], ['Développeur', product.developer], ['Éditeur', product.publisher], ['Sortie', product.released]].filter(([, v]) => v);
+    const facts = [['Version', product.detail], ['Contenu', product.contents?.join(', ')], ['V-Bucks', product.vbucks && `${money(product.vbucks)}${product.quest ? ' à gagner dans les quêtes' : ''}`], ['Compte', product.section === 'fortnite' ? product.region.replace('Compte ', '') : undefined], ['Genre', product.genres?.join(', ')], ['Développeur', product.developer], ['Éditeur', product.publisher], ['Sortie', product.released]].filter(([, v]) => v);
     const game = product.app ? GAME_DATA[product.app] : undefined;
     const isGame = product.section === 'jeux', { rating } = product, total = rating ? rating.up + rating.down : 0;
     return (

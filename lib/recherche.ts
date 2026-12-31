@@ -6,7 +6,7 @@ import { discount, stars, type Product, type Section } from './catalogue';
  */
 export interface Filters { q: string; rayon: Section | ''; plateforme: string; budget: number; genre: string; promo: boolean }
 export const NO_FILTERS: Filters = { q: '', rayon: '', plateforme: '', budget: 0, genre: '', promo: false };
-export const RAYONS: { id: Section; name: string }[] = [{ id: 'jeux', name: 'Jeux' }, { id: 'cartes', name: 'Cartes cadeaux' }, { id: 'abonnements', name: 'Abonnements' }, { id: 'logiciels', name: 'Logiciels' }];
+export const RAYONS: { id: Section; name: string }[] = [{ id: 'jeux', name: 'Jeux' }, { id: 'fortnite', name: 'Fortnite' }, { id: 'cartes', name: 'Cartes cadeaux' }, { id: 'abonnements', name: 'Abonnements' }, { id: 'logiciels', name: 'Logiciels' }];
 
 /** Sans accents, majuscules ni apostrophes. */
 export const plain = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
@@ -18,8 +18,8 @@ const NICKNAMES: Record<string, string> = {
     'carte-steam-20': 'wallet porte monnaie', 'xbox-game-pass-ultimate-1-mois': 'gamepass gpu', 'playstation-plus-essential-12-mois': 'ps plus psplus', 'nintendo-switch-online-12-mois': 'nso',
     'windows-11-famille': 'win11 licence microsoft', 'microsoft-365-personnel-12-mois': 'office word excel powerpoint', 'minecraft-java-bedrock': 'mojang cube',
 };
-const PLATFORM_WORDS: Record<string, string> = { PlayStation: 'psn ps ps4 ps5 sony', Nintendo: 'switch eshop', Xbox: 'microsoft series', 'EA app': 'origin', Steam: 'pc valve', Minecraft: 'pc', Windows: 'pc' };
-const SECTION_WORDS: Record<Section, string> = { jeux: 'jeu jeux cle', cartes: 'carte cartes cadeau cadeaux gift credit recharge', abonnements: 'abonnement abonnements abo', logiciels: 'logiciel logiciels licence' };
+const PLATFORM_WORDS: Record<string, string> = { PlayStation: 'psn ps ps4 ps5 sony', Nintendo: 'switch eshop', Xbox: 'microsoft series', 'EA app': 'origin', Steam: 'pc valve', Minecraft: 'pc', Windows: 'pc', 'Epic Games': 'pc' };
+const SECTION_WORDS: Record<Section, string> = { jeux: 'jeu jeux cle', fortnite: 'fortnite pack packs skin skins tenue tenues battle royale epic', cartes: 'carte cartes cadeau cadeaux gift credit recharge', abonnements: 'abonnement abonnements abo', logiciels: 'logiciel logiciels licence' };
 const FILLER = new Set(['de', 'du', 'la', 'le', 'les', 'un', 'une', 'des', 'en', 'et', 'pour', 'sur', 'a', 'of', 'the', 'fcfa', 'f', 'cfa', 'moins', 'max', 'jusqua']);
 
 interface Entry { product: Product; fields: [string[], number][]; words: Set<string> }
@@ -28,7 +28,7 @@ export function buildIndex(products: Product[]): Entry[] {
         const split = (s?: string) => plain(s ?? '').split(' ').filter(Boolean);
         const fields: [string[], number][] = [
             [split(p.title), 10], [split(NICKNAMES[p.slug]), 9], [split(`${p.platform} ${PLATFORM_WORDS[p.platform] ?? ''}`), 6],
-            [split(SECTION_WORDS[p.section]), 5], [split(p.genres?.join(' ')), 4], [split(`${p.developer ?? ''} ${p.publisher ?? ''}`), 3], [split(`${p.detail} ${p.region}`), 2],
+            [split(SECTION_WORDS[p.section]), 5], [split(p.genres?.join(' ')), 4], [split(`${p.developer ?? ''} ${p.publisher ?? ''}`), 3], [split(`${p.detail} ${p.region} ${p.vbucks ? `${p.vbucks} vbucks vbuck` : ''} ${p.contents?.join(' ') ?? ''}`), 2],
         ];
         return { product: p, fields, words: new Set(fields.flatMap(([w]) => w)) };
     });

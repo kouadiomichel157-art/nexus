@@ -42,10 +42,12 @@ Un seul accent. Les autres couleurs viennent des jaquettes.
 ## Mouvement
 
 - `transform` et `opacity` seulement, et rien d'autre que ce qui sert : carrousel, minuteur, ajout au panier, appui.
-- Carrousel : 75 % de la largeur sur ordinateur, démarrage quand 75 % est visible, 10 secondes par affiche, attente au survol, arrêt si l'appareil demande moins d'animations.
+- Carrousel : 75 % de la largeur sur ordinateur, démarrage quand 75 % est visible, 10 secondes par affiche, même souris dessus (il n'attend que pendant un glissement ou un geste vers les boutons), arrêt si l'appareil demande moins d'animations.
 - Cibles tactiles : 44 px au minimum. Contraste : 4,5 au minimum.
 - Les logos des plateformes sont blancs au repos et prennent leur vraie couleur au survol, au toucher ou une fois choisis (`components/ui/BrandLogo.tsx`).
 - Pas de barre fixe en bas au téléphone. Le logo, le panier et la recherche restent en haut.
 - Devise : FCFA, USD ou EUR, tout en haut à droite. Les prix restent en francs CFA dans les données, les taux sont dans `lib/devises.ts`.
 - Accueil : le carrousel et ses vignettes tiennent entiers dans le premier écran, juste sous l'en-tête. La phrase d'accueil vient dessous.
 - Vente flash : ruban d'alerte hachuré jaune et noir (`.hachures`), qui glisse vers la droite. Réservé à la vente flash, immobile si l'appareil demande moins d'animations.
+- Fortnite : logo du jeu en blanc, jaquettes carrées, pièce et nombre de V-Bucks sur l'image (`VBucks`). Les V-Bucks des packs de quêtes portent « à gagner ».
+- Cartes cadeaux : illustration de la marque sans montant (`visual`), notre montant écrit par-dessus. Jamais une image avec un autre montant ou une autre devise.

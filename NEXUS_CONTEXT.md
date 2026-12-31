@@ -74,6 +74,7 @@ Mobile First: Always write Tailwind with mobile classes first, then md: and lg:.
 We are building the MVP. Focus on the core user flow: Homepage -> Product Detail -> Checkout (Simulated) -> Delivery.
 ## Recherche, options et logos
 - `lib/recherche.ts` : l’index (surnoms, accents, fautes de frappe, budget écrit en chiffres). Il sert à la fenêtre de recherche et au catalogue.
+- `lib/fortnite.ts` : les packs et objets Fortnite, avec le prix relevé chez Eneba et G2A à côté de chacun. Les prix en francs sont des exemples. Presque tous demandent un compte Xbox réglé sur un autre pays (`region`) : ne jamais masquer cette information.
 - `lib/options.ts` : éditions, montants, durées et compléments. Les prix des options sont des exemples.
 - `lib/jeux.ts` : langues, modes, PEGI et configuration, relevés sur Steam. Fichier généré.
 - `public/paiement` et `public/jeux` : logos des opérateurs et des jeux.

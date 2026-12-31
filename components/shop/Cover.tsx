@@ -6,11 +6,15 @@ import BrandLogo from '@/components/ui/BrandLogo';
 const OPTIMISED = /^https:\/\/(shared\.steamstatic\.com|shared\.cloudflare\.steamstatic\.com|cdn\.akamai\.steamstatic\.com|images\.unsplash\.com|images\.igdb\.com)\//;
 export const optimised = (src: string) => src.startsWith('/') || OPTIMISED.test(src);
 
-/** Un bon avec le logo de la marque : pour les cartes, les abonnements et les logiciels, qui n’ont pas de jaquette. */
-export function Voucher({ product }: { product: Pick<Product, 'platform' | 'face' | 'title'> }) {
+/** Ces illustrations portent déjà le logo de la marque. */
+const SIGNED = /xbox|switch-online/;
+
+/** Un bon pour les cartes, les abonnements et les logiciels : l’illustration de la marque s’il y en a une, son logo, et notre montant par-dessus. */
+export function Voucher({ product, sizes = '300px' }: { product: Pick<Product, 'platform' | 'face' | 'title' | 'visual'>; sizes?: string }) {
     return (
-        <span className="bon" data-long={(product.face ?? product.title).length > 8} aria-hidden="true">
-            <span className="bon-fond"><BrandLogo name={product.platform} /></span>
+        <span className="bon" data-image={!!product.visual} data-long={(product.face ?? product.title).length > 8} aria-hidden="true">
+            {product.visual && <Image src={product.visual} alt="" fill sizes={sizes} />}
+            {!SIGNED.test(product.visual ?? '') && <span className="bon-fond"><BrandLogo name={product.platform} /></span>}
             <b>{product.face ?? product.title}</b>
             <span>{product.platform}</span>
         </span>
@@ -20,6 +24,6 @@ export function Voucher({ product }: { product: Pick<Product, 'platform' | 'face
 /** L’image paysage d’un produit. Le parent est positionné. */
 export default function Banner({ product, sizes = "184px", priority }: { product: Product; sizes?: string; priority?: boolean }) {
     const src = product.banner ?? product.art ?? product.cover;
-    return src ? <Image src={src} alt="" fill sizes={sizes} priority={priority} unoptimized={!optimised(src)} /> : <Voucher product={product} />;
+    return src ? <Image src={src} alt="" fill sizes={sizes} priority={priority} unoptimized={!optimised(src)} /> : <Voucher product={product} sizes={sizes} />;
 }
 export const Thumb = Banner;

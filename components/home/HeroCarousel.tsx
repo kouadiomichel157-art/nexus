@@ -9,6 +9,7 @@ import { useCart } from '@/context/CartContext';
 import { discount, stars, type Product } from '@/lib/catalogue';
 import BrandLogo from '@/components/ui/BrandLogo';
 import Stars from '@/components/ui/Stars';
+import VBucks from '@/components/ui/VBucks';
 import { optimised } from '@/components/shop/Cover';
 import { canPlay } from '@/components/shop/ProductCard';
 
@@ -17,9 +18,12 @@ function Clip({ src, wide, play }: { src: string; wide?: boolean; play: boolean 
     const video = useRef<HTMLVideoElement>(null);
     useEffect(() => {
         const v = video.current!;
-        if (play) { v.play().catch(() => { /* lecture refusée par le navigateur : l’image fixe reste */ }); return; }
-        v.pause();
-        delete v.dataset.pret;
+        if (!play) { v.pause(); delete v.dataset.pret; return; }
+        /* Elle ne part que chargée d’avance : lancée trop tôt, elle se figeait au milieu en attendant le réseau. */
+        const go = () => { v.play().catch(() => { /* lecture refusée par le navigateur : l’image fixe reste */ }); };
+        if (v.readyState >= 4) { go(); return; }
+        v.addEventListener('canplaythrough', go, { once: true });
+        return () => v.removeEventListener('canplaythrough', go);
     }, [play]);
     return <video ref={video} data-large={wide} muted loop playsInline preload="auto" tabIndex={-1} aria-hidden="true" onPlaying={e => { e.currentTarget.dataset.pret = 'true'; }}><source src={src} type="video/webm" /><source src={src.replace(/\.webm$/, '.mp4')} type="video/mp4" /></video>;
 }
@@ -28,7 +32,8 @@ const at = (pos: number, dx = 0) => `translate3d(calc(var(--pas) * ${-pos} + ${d
 
 /**
  * Le carrousel d’accueil. Un seul élément bouge, la piste, par une transition que la carte graphique calcule seule.
- * Il avance seul toutes les 10 secondes quand les trois quarts de l’affiche sont à l’écran, et attend tant que la souris ou le clavier est dessus.
+ * Il avance seul toutes les 10 secondes quand les trois quarts de l’affiche sont à l’écran, même si la souris est posée dessus.
+ * Il ne retient le changement que pendant un glissement, un geste vers les boutons de l’affiche, ou quand le clavier y est.
  * La vidéo officielle du jeu se lance seule sur l’affiche en cours.
  * `pos` grandit sans fin : chaque affiche se replace d’elle-même du côté où la piste va, hors de la vue.
  */
@@ -37,10 +42,10 @@ export default function HeroCarousel({ games }: { games: Product[] }) {
     const router = useRouter(), { ensureInCart } = useCart();
     const n = games.length;
     const scene = useRef<HTMLDivElement>(null), track = useRef<HTMLDivElement>(null), thumbs = useRef<HTMLDivElement>(null);
+    const wait = useRef<ReturnType<typeof setTimeout>>(), aim = useRef(0);
     const drag = useRef({ on: false, moved: false, x: 0, dx: 0, v: 0, t: 0 });
     const [pos, setPos] = useState(0);
     const [auto, setAuto] = useState(false);
-    const [held, setHeld] = useState(false);
     const [visible, setVisible] = useState(false);
     const [clip, setClip] = useState(-1);
     /** Sur ordinateur, la vidéo suivante se charge d’avance, bien après le changement d’affiche pour ne pas le ralentir. Au téléphone, seule celle de l’affiche : les données coûtent cher. */
@@ -52,6 +57,13 @@ export default function HeroCarousel({ games }: { games: Product[] }) {
         setPos(p);
     }, []);
     const step = (way: number) => place(pos + way);
+    /** Les 10 secondes sont passées. Si la personne vise un bouton, on attend qu’elle ait fini, sans jamais rester bloqué. */
+    const turn = () => {
+        const card = scene.current?.querySelector('.affiche[data-active=true]');
+        if (drag.current.on || performance.now() - aim.current < 2000 || card?.querySelector(':focus-visible')) wait.current = setTimeout(turn, 300);
+        else step(1);
+    };
+    useEffect(() => () => clearTimeout(wait.current), [pos]);
     /** Le chemin le plus court vers une affiche. */
     const show = (i: number) => { const d = (((i - active) % n) + n) % n; place(pos + (d > n / 2 ? d - n : d)); };
 
@@ -79,7 +91,10 @@ export default function HeroCarousel({ games }: { games: Product[] }) {
     const down = (e: PointerEvent) => { if (!e.button && !drag.current.on) drag.current = { on: true, moved: false, x: e.clientX, dx: 0, v: 0, t: e.timeStamp }; };
     const move = (e: PointerEvent) => {
         const d = drag.current;
+        if (e.pointerType === 'mouse' && (e.target as Element).closest('.affiche-boutons')) aim.current = performance.now();
         if (!d.on) return;
+        /* Le bouton de la souris a été lâché hors de la fenêtre : la piste revient en place au lieu de rester collée. */
+        if (e.pointerType === 'mouse' && !e.buttons) { d.on = d.moved = false; place(pos); return; }
         const dx = e.clientX - d.x;
         if (!d.moved) {
             if (Math.abs(dx) < 8) return;
@@ -112,9 +127,7 @@ export default function HeroCarousel({ games }: { games: Product[] }) {
         if (way) { e.preventDefault(); step(way); }
     };
     return (
-        <section className="carrousel" role="region" aria-roledescription="carrousel" aria-label="Jeux à la une" onKeyDown={onKey}
-            onPointerEnter={e => { if (e.pointerType === 'mouse') setHeld(true); }} onPointerLeave={e => { if (e.pointerType === 'mouse') setHeld(false); }}
-            onFocus={e => { if (e.target.matches(':focus-visible')) setHeld(true); }} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setHeld(false); }}>
+        <section className="carrousel" role="region" aria-roledescription="carrousel" aria-label="À la une" onKeyDown={onKey}>
             <div ref={scene} className="scene" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onDragStart={e => e.preventDefault()}
                 onClickCapture={e => { if (drag.current.moved) { e.preventDefault(); e.stopPropagation(); } }}>
                 <div ref={track} className="piste" style={{ transform: at(pos) }}>
@@ -127,8 +140,11 @@ export default function HeroCarousel({ games }: { games: Product[] }) {
                                 <div className="affiche-corps">
                                     <h2 className="cache">{g.title}</h2>
                                     {/* eslint-disable-next-line @next/next/no-img-element */}
+                                    {g.section === 'fortnite' && <img className="affiche-fortnite" src="/fortnite/logo.svg" alt="" width={174} height={49} draggable={false} />}
+                                    {/* eslint-disable-next-line @next/next/no-img-element */}
                                     {g.logo ? <img className="affiche-logo" src={g.logo} alt="" draggable={false} loading={i < 2 ? 'eager' : 'lazy'} /> : <span className="affiche-titre" aria-hidden="true">{g.title}</span>}
-                                    <p className="affiche-faits"><span><BrandLogo name={g.platform} />{g.platform}</span><Stars value={stars(g)} sold={g.sold} source="avis des joueurs Steam" /></p>
+                                    {g.vbucks && <VBucks product={g} />}
+                                    <p className="affiche-faits"><span><BrandLogo name={g.platform} />{g.platform}{g.section === 'fortnite' && `, ${g.region}`}</span><Stars value={stars(g)} sold={g.sold} source={g.rating ? 'avis des joueurs Steam' : undefined} /></p>
                                     <p className="affiche-texte">{g.description}</p>
                                     <p className="affiche-prix"><b className="montant">{price(g.price)}<small>{unit}</small></b>{off > 0 && <><s className="prix"><span className="cache">Au lieu de </span>{price(g.oldPrice!)}</s><span className="remise">-{off}&nbsp;%</span></>}</p>
                                     <div className="affiche-boutons">
@@ -140,15 +156,15 @@ export default function HeroCarousel({ games }: { games: Product[] }) {
                         );
                     })}
                 </div>
-                <button type="button" className="fleche" aria-label="Jeu précédent" onClick={() => step(-1)}><ChevronLeft aria-hidden="true" /></button>
-                <button type="button" className="fleche" aria-label="Jeu suivant" onClick={() => step(1)}><ChevronRight aria-hidden="true" /></button>
+                <button type="button" className="fleche" aria-label="Affiche précédente" onClick={() => step(-1)}><ChevronLeft aria-hidden="true" /></button>
+                <button type="button" className="fleche" aria-label="Affiche suivante" onClick={() => step(1)}><ChevronRight aria-hidden="true" /></button>
             </div>
             <div className="commandes cadre">
                 <div className="vignettes" ref={thumbs}>
                     {games.map((g, i) => (
                         <button key={g.id} type="button" aria-label={`Montrer ${g.title}`} aria-current={i === active} onClick={() => show(i)}>
                             <span><Image src={g.banner ?? g.art!} alt="" fill sizes="140px" unoptimized={!optimised(g.banner ?? g.art!)} /></span>
-                            <i data-plein={i === active && !auto}>{i === active && auto && <u key={pos} data-marche={!held && visible} onAnimationEnd={() => step(1)} />}</i>
+                            <i data-plein={i === active && !auto}>{i === active && auto && <u key={pos} data-marche={visible} onAnimationEnd={turn} />}</i>
                         </button>
                     ))}
                 </div>
