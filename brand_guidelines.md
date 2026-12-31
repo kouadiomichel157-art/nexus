@@ -56,3 +56,7 @@ Un seul accent. Les autres couleurs viennent des jaquettes.
 - La fiche vend d’abord le stock certifié GhostMarket (fantôme, écusson et cadre néon). Les vendeurs indépendants suivent en lignes sobres : deux lettres, avis positifs, ventes, prix, achat.
 - Le cadre néon et le bouton jaune sont réservés à la boutique. Une offre moins chère que la boutique porte « Le moins cher » : on ne la cache jamais.
 - Le vendeur choisi s’écrit dans le panier, au paiement et sur le reçu.
+
+## Vidéos du carrousel
+- L’extrait ne part que si le débit suffit pour aller au bout sans se figer. Il passe une fois, puis rend la place à l’image. Jamais de boucle, de fondu ni de coupure sèche : le passage se fait par des lames en diagonale, noires à filet jaune (0,84 s), dans les deux sens.
+- Un extrait qui affiche un titre ou un « Jouez maintenant » est remplacé par un autre du même jeu.

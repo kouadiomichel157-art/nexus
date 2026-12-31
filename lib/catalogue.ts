@@ -129,7 +129,9 @@ const LIST: Product[] = [
     },
     {
         id: 'gta5', slug: 'gta-v-enhanced', title: 'Grand Theft Auto V Enhanced', detail: 'Histoire et GTA Online, PC', section: 'jeux', platform: 'Steam',
-        price: 15000, oldPrice: 22000, region: 'Monde', ...steamArt(3240220, '92% 40%'), sample: true,
+        price: 15000, oldPrice: 22000, region: 'Monde', ...steamArt(3240220, '92% 40%'),
+        // L’extrait « A Safehouse in the Hills » : celui que Steam met en premier finit sur un carton de texte qui passait derrière le nôtre.
+        clip: 'https://video.akamai.steamstatic.com/store_trailers/3240220/478153532/b74a7322cbaece3aac7ef4f5a07d498d92d1633b/1765478654/microtrailer.webm', sample: true,
         description: 'Trois braqueurs, une ville entière et GTA Online, dans la version PC remise à neuf en 2025.',
         developer: 'Rockstar North', publisher: 'Rockstar Games', released: '4 mars 2025',
     },

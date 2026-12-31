@@ -111,7 +111,7 @@
 @media (max-width: 660px) { .offres-tete .onglet { width: 100% } .acheter-vendeur .lien { grid-column: 1 / -1; margin-top: 4px } .offres-liste li { grid-template-columns: minmax(0, 1fr) auto; padding: 14px } .offres-liste .offre-nom { grid-column: 1 / -1 } .offres-liste .offre-prix { justify-items: start } }
 @media (max-width: 1000px) { .fiche-haut > .galerie { position: static } .fiche-haut { grid-template-columns: minmax(0, 1fr); gap: 18px } .galerie { margin-inline: calc(clamp(16px, 2.2vw, 32px) * -1) } .galerie-grande { border-radius: 0 } .galerie-vignettes { display: flex; overflow-x: auto; scrollbar-width: none; padding: 3px 16px } .galerie-vignettes button { flex: none; width: 92px } }
 @media (max-width: 800px) {
-  .acheter-barre { position: fixed; z-index: 29; inset: auto 0 0; display: flex; align-items: center; gap: 8px; padding: 9px 12px max(9px, env(safe-area-inset-bottom)); background: var(--barre); border-top: 1px solid var(--trait) } .acheter-barre .montant { flex: 1; font-size: 23px } .acheter-barre .btn { min-height: 48px } .acheter-barre .btn-icone { width: 48px }
+  .acheter-barre { position: fixed; z-index: 29; inset: auto 0 0; display: flex; align-items: center; gap: 8px; padding: 9px 12px max(9px, env(safe-area-inset-bottom)); background: var(--barre); border-top: 1px solid var(--trait) } .acheter-barre > div { flex: 1; display: grid; gap: 1px; min-width: 0 } .acheter-barre > div > span:not(.montant) { display: flex; align-items: center; gap: 7px; font-size: 14px; line-height: 1.2 } .acheter-barre s { color: var(--gris) } .acheter-barre .montant { font-size: 23px; line-height: 1.1 } .acheter-barre .btn { min-height: 48px } .acheter-barre .btn-icone { width: 48px }
 }
 
 /* Panier et paiement */

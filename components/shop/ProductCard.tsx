@@ -12,10 +12,13 @@ import Stars from '@/components/ui/Stars';
 import VBucks from '@/components/ui/VBucks';
 import Banner from './Cover';
 
-/** Faux quand la personne économise ses données, a une connexion lente ou réduit les animations. */
+/**
+ * Faux quand la personne économise ses données, réduit les animations ou a une connexion très lente.
+ * « 3g » ne compte pas : le navigateur l’annonce dès 270 ms de délai, même sur une bonne connexion loin des serveurs.
+ */
 export const canPlay = () => {
     const link = (navigator as any).connection;
-    return !matchMedia('(prefers-reduced-motion: reduce)').matches && !link?.saveData && !/2g|3g/.test(link?.effectiveType ?? '');
+    return !matchMedia('(prefers-reduced-motion: reduce)').matches && !link?.saveData && !/2g/.test(link?.effectiveType ?? '');
 };
 
 /** `flash` : montre ce qui reste du lot. `square` : la jaquette carrée du pack au lieu de la bannière. */

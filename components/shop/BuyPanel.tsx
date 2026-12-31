@@ -97,7 +97,10 @@ export default function BuyPanel({ product, options, onOption, extras, offers }:
                 </div>
             )}
             <div className="acheter-barre">
-                <span className="montant">{show(total)}<small>{unit}</small></span>
+                <div>
+                    {off > 0 && <span><s className="prix"><span className="cache">Au lieu de </span>{show(product.oldPrice! * quantity)}</s><span className="remise">-{off}&nbsp;%</span></span>}
+                    <span className="montant">{show(total)}<small>{unit}</small></span>
+                </div>
                 <button type="button" className="btn btn-calme btn-icone" aria-label="Ajouter au panier" onClick={() => addToCart(product, quantity)}><ShoppingCart aria-hidden="true" /></button>
                 <button type="button" className="btn" onClick={buy}>Acheter</button>
             </div>

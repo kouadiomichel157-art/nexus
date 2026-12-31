@@ -14,7 +14,14 @@
 .affiche { position: absolute; top: 0; bottom: 0; left: calc(50% - var(--large) / 2); width: var(--large); overflow: hidden; border-radius: var(--r-grand); background: var(--fond); cursor: grab }
 .affiche:active { cursor: grabbing }
 .affiche > img, .affiche > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none }
-.affiche > video { opacity: 0; transition: opacity .4s } .affiche > video[data-pret=true] { opacity: 1 }
+.affiche > video { opacity: 0; transition: opacity 0s .48s } .affiche > video[data-pret=true] { opacity: 1 }
+/* Lames de montage : elles se ferment de gauche à droite, l'image change dessous à .48 s quand toutes sont fermées, puis elles s'ouvrent.
+   Seul transform bouge. Fermées, il ne reste que les filets jaunes de la hachure. */
+.hachures-video { position: absolute; inset: 0 -130px; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); transform: skewX(-20deg); pointer-events: none }
+.hachures-video i { margin-right: -1px; background: linear-gradient(90deg, var(--jaune) 5px, var(--page) 5.5px); transform: translateX(-50%) scaleX(0); animation: .84s var(--ease) both }
+.affiche > video[data-pret=true] ~ .hachures-video i { animation-name: lames-video } .affiche > video[data-fin=true] ~ .hachures-video i { animation-name: lames-image }
+@keyframes lames-video { 34% { transform: none } 62% { transform: none; animation-timing-function: cubic-bezier(.77, 0, .18, 1) } to { transform: translateX(50%) scaleX(0) } }
+@keyframes lames-image { 34% { transform: none } 62% { transform: none; animation-timing-function: cubic-bezier(.77, 0, .18, 1) } to { transform: translateX(50%) scaleX(0) } }
 .affiche::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(90deg, rgb(0 0 0 / .97) 0, rgb(0 0 0 / .86) 30%, rgb(0 0 0 / .3) 56%, transparent 74%); opacity: 0; transition: opacity .4s }
 .affiche[data-active=true]::before { opacity: 1 }
 .affiche::after { content: ""; position: absolute; z-index: 3; inset: 0; background: var(--page); opacity: .55; pointer-events: none; transition: opacity .4s }

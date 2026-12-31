@@ -13,19 +13,43 @@ import VBucks from '@/components/ui/VBucks';
 import { optimised } from '@/components/shop/Cover';
 import { canPlay } from '@/components/shop/ProductCard';
 
-/** Un extrait sans son. Il reste invisible tant qu’il n’a pas vraiment démarré : l’image fixe tient la place. */
+/**
+ * Un extrait sans son, par-dessus l’image fixe. Il passe une seule fois : ces extraits durent
+ * 6 à 8 secondes, et les reprendre au début faisait un saut.
+ * Entre l’image et la vidéo, dans les deux sens, des lames en diagonale se ferment puis s’ouvrent (`.hachures-video`, styles/home.css).
+ * Tout part de deux attributs posés sur la vidéo : `data-pret` quand elle joue, `data-fin` quand elle rend la place à l’image.
+ */
+const BLADES = Array.from({ length: 9 }, (_, i) => i);
+const leave = (v: HTMLVideoElement) => { if (v.dataset.pret) { delete v.dataset.pret; v.dataset.fin = 'true'; } };
+const nearEnd = (v: HTMLVideoElement) => v.duration - v.currentTime < 0.75;
+
 function Clip({ src, wide, play }: { src: string; wide?: boolean; play: boolean }) {
-    const video = useRef<HTMLVideoElement>(null);
+    const video = useRef<HTMLVideoElement>(null), born = useRef(0);
+    useEffect(() => { born.current = performance.now(); }, []);
     useEffect(() => {
         const v = video.current!;
-        if (!play) { v.pause(); delete v.dataset.pret; return; }
-        /* Elle ne part que chargée d’avance : lancée trop tôt, elle se figeait au milieu en attendant le réseau. */
-        const go = () => { v.play().catch(() => { /* lecture refusée par le navigateur : l’image fixe reste */ }); };
-        if (v.readyState >= 4) { go(); return; }
-        v.addEventListener('canplaythrough', go, { once: true });
-        return () => v.removeEventListener('canplaythrough', go);
+        if (!play) return;
+        /* Le navigateur annonce « prêt » trop tôt et la vidéo se figeait en route. Elle part quand tout est là, ou quand le débit mesuré
+           garantit que le reste arrivera à temps. S’il ne charge plus rien de lui-même (iPhone), on lance : c’est la lecture qui charge. */
+        const go = () => {
+            const total = v.duration, got = v.buffered.length ? v.buffered.end(0) : 0, rate = got / (performance.now() - born.current) * 1000;
+            const safe = got >= total - 0.2 || (got >= 1.5 && (total - got) / rate < total * 0.6) || (v.networkState === 1 && v.readyState > 0);
+            if (!safe) return;
+            clearInterval(look);
+            v.play().catch(() => { /* lecture refusée par le navigateur : l’image fixe reste */ });
+        };
+        const look = setInterval(go, 120);
+        if (v.currentTime) v.currentTime = 0;
+        go();
+        return () => { clearInterval(look); leave(v); setTimeout(() => { if (!v.dataset.pret) v.pause(); }, 520); };
     }, [play]);
-    return <video ref={video} data-large={wide} muted loop playsInline preload="auto" tabIndex={-1} aria-hidden="true" onPlaying={e => { e.currentTarget.dataset.pret = 'true'; }}><source src={src} type="video/webm" /><source src={src.replace(/\.webm$/, '.mp4')} type="video/mp4" /></video>;
+    return (<>
+        <video ref={video} data-large={wide} muted playsInline preload="auto" tabIndex={-1} aria-hidden="true"
+            onPlaying={e => { const v = e.currentTarget; if (play && !nearEnd(v)) { delete v.dataset.fin; v.dataset.pret = 'true'; } }} onTimeUpdate={e => { if (nearEnd(e.currentTarget)) leave(e.currentTarget); }}>
+            <source src={src} type="video/webm" /><source src={src.replace(/\.webm$/, '.mp4')} type="video/mp4" />
+        </video>
+        <span className="hachures-video" aria-hidden="true">{BLADES.map(i => <i key={i} style={{ animationDelay: `${i * 20}ms` }} />)}</span>
+    </>);
 }
 
 const at = (pos: number, dx = 0) => `translate3d(calc(var(--pas) * ${-pos} + ${dx}px), 0, 0)`;
@@ -48,9 +72,14 @@ export default function HeroCarousel({ games }: { games: Product[] }) {
     const [auto, setAuto] = useState(false);
     const [visible, setVisible] = useState(false);
     const [clip, setClip] = useState(-1);
-    /** Sur ordinateur, la vidéo suivante se charge d’avance, bien après le changement d’affiche pour ne pas le ralentir. Au téléphone, seule celle de l’affiche : les données coûtent cher. */
+    /** La vidéo suivante se charge d’avance, bien après le changement d’affiche pour ne pas le ralentir. Pas sur un téléphone en connexion lente : les données coûtent cher. */
     const [ahead, setAhead] = useState(-1);
     const active = ((pos % n) + n) % n;
+    /** L’affiche en cours et la précédente : la vidéo de celle qui s’en va reste le temps de s’effacer. */
+    const recent = useRef<number[]>([]);
+    if (recent.current[0] !== active) recent.current = [active, ...recent.current.slice(0, 1)];
+    /** Vrai une fois la page posée : les vidéos ne disputent pas le réseau à la première image. */
+    const [ready, setReady] = useState(false);
 
     const place = useCallback((p: number) => {
         if (track.current) { track.current.style.transition = ''; track.current.style.transform = at(p); }
@@ -77,8 +106,8 @@ export default function HeroCarousel({ games }: { games: Product[] }) {
     useEffect(() => {
         setClip(-1);
         if (!visible || !canPlay()) return;
-        const start = setTimeout(() => setClip(active), 620);
-        const load = matchMedia('(hover: hover)').matches ? setTimeout(() => setAhead((active + 1) % n), 5500) : undefined;
+        const start = setTimeout(() => { setReady(true); setClip(active); }, 620);
+        const load = matchMedia('(hover: hover)').matches || (navigator as any).connection?.effectiveType === '4g' ? setTimeout(() => setAhead((active + 1) % n), 5500) : undefined;
         return () => { clearTimeout(start); clearTimeout(load); };
     }, [active, visible, n]);
     useEffect(() => {
@@ -136,7 +165,7 @@ export default function HeroCarousel({ games }: { games: Product[] }) {
                         return (
                             <div key={g.id} className="affiche" data-active={on} role="group" aria-roledescription="affiche" aria-label={`${i + 1} sur ${n}`} aria-hidden={!on} style={{ transform: `translateX(calc(var(--pas) * ${v}))` }} {...(on ? {} : { inert: '' } as object)}>
                                 <Image src={g.art!} alt="" fill priority={i === 0} loading={i === 0 ? undefined : i === 1 || i === n - 1 ? 'eager' : 'lazy'} sizes="(max-width: 800px) 100vw, 75vw" unoptimized={!optimised(g.art!)} style={{ objectPosition: g.focus }} draggable={false} />
-                                {g.clip && ((on && clip === i) || ahead === i) && <Clip src={g.clip} wide={g.clipWide} play={on && clip === i} />}
+                                {g.clip && ready && (recent.current.includes(i) || ahead === i) && <Clip src={g.clip} wide={g.clipWide} play={on && clip === i} />}
                                 <div className="affiche-corps">
                                     <h2 className="cache">{g.title}</h2>
                                     {/* eslint-disable-next-line @next/next/no-img-element */}
