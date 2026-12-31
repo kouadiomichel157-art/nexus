@@ -1,9 +1,9 @@
 /** Moyens de paiement et frais, repris de la première version du site. */
 export const METHODS = [
-    { id: 'momo', name: 'Mobile Money', by: 'en Mobile Money', providers: 'Wave, Orange Money ou MTN', fee: 6.5, size: 1.4 },
-    { id: 'card', name: 'Carte', by: 'par carte', providers: 'Visa ou Mastercard', fee: 4 },
-    { id: 'crypto', name: 'Crypto', by: 'en crypto', providers: 'BTC, ETH, USDT ou TRX', fee: 4 },
-    { id: 'binance', name: 'Binance Pay', by: 'avec Binance Pay', providers: 'Depuis votre compte Binance', fee: 4 },
+    { id: 'momo', name: 'Mobile Money', by: 'en Mobile Money', providers: 'Wave, Orange Money ou MTN', fee: 6.5, size: 1.4, marks: ['Wave', 'Orange Money', 'MTN MoMo'] },
+    { id: 'card', name: 'Carte', by: 'par carte', providers: 'Visa ou Mastercard', fee: 4, marks: ['Visa', 'Mastercard'] },
+    { id: 'crypto', name: 'Crypto', by: 'en crypto', providers: 'BTC, ETH, USDT ou TRX', fee: 4, marks: ['Bitcoin', 'Ethereum', 'USDT'] },
+    { id: 'binance', name: 'Binance Pay', by: 'avec Binance Pay', providers: 'Depuis votre compte Binance', fee: 4, marks: ['Binance Pay'] },
 ] as const;
 export type MethodId = (typeof METHODS)[number]['id'];
 
@@ -11,7 +11,7 @@ export const feeOf = (amount: number, id: MethodId) => Math.round(amount * ((MET
 
 const METHOD_KEY = 'nexus_methode', ORDER_KEY = 'nexus_commande';
 
-/** Le moyen choisi sur une fiche est gardé jusqu'au paiement, dans cet onglet seulement. */
+/** Le moyen choisi sur une fiche est gardé jusqu’au paiement, dans cet onglet seulement. */
 export const saveMethod = (id: MethodId) => { try { sessionStorage.setItem(METHOD_KEY, id); } catch { /* stockage refusé */ } };
 export const readMethod = (): MethodId => {
     try { const v = sessionStorage.getItem(METHOD_KEY); return METHODS.some(m => m.id === v) ? (v as MethodId) : 'momo'; } catch { return 'momo'; }
@@ -22,8 +22,8 @@ export const saveOrder = (o: PlacedOrder) => { try { sessionStorage.setItem(ORDE
 export const readOrder = (): PlacedOrder | null => { try { return JSON.parse(sessionStorage.getItem(ORDER_KEY) ?? 'null'); } catch { return null; } };
 
 /**
- * Codes promo d'essai, repris de la première version.
- * Ils sont lisibles dans le navigateur : à vérifier côté serveur avant d'encaisser de vrais paiements.
+ * Codes promo d’essai, repris de la première version.
+ * Ils sont lisibles dans le navigateur : à vérifier côté serveur avant d’encaisser de vrais paiements.
  */
 const PROMOS: Record<string, (amount: number) => number> = {
     GHOST10: amount => Math.round(amount * 0.1),

@@ -36,7 +36,7 @@ export default function AddStockPage() {
         setStatus('saving');
         setError('');
         const { error } = await createClient().from('keys').insert(keys.map(code => ({ offer_id: offerId, code, is_sold: false })));
-        if (error) { setError(`Aucune clé n'est enregistrée : ${error.message}`); return setStatus('idle'); }
+        if (error) { setError(`Aucune clé n’est enregistrée : ${error.message}`); return setStatus('idle'); }
         setStatus('saved');
         setTimeout(() => router.push('/admin/stock'), 1100);
     };
@@ -48,7 +48,7 @@ export default function AddStockPage() {
                     {products ? <ProductPicker products={products} value={productId} onChange={setProductId} /> : <p className="gris">Chargement des produits.</p>}
                     {productId && offers && (offers.length
                         ? <fieldset className="groupe border-0 p-0 m-0"><legend className="mb-2">Offre</legend><div className="choix">{offers.map(o => <label key={o.id}><input type="radio" name="offre" checked={o.id === offerId} onChange={() => setOfferId(o.id)} /><span>{o.profiles?.username ?? 'Vendeur'}, {o.region}</span><span className="prix">{money(o.price)} FCFA</span></label>)}</div></fieldset>
-                        : <p className="avis">Ce produit n&apos;a pas encore d&apos;offre. <Link className="underline underline-offset-4" href={`/admin/offers/new?productId=${productId}`}>Créer une offre</Link></p>)}
+                        : <p className="avis">Ce produit n’a pas encore d’offre. <Link className="underline underline-offset-4" href={`/admin/offers/new?productId=${productId}`}>Créer une offre</Link></p>)}
                     <label className="champ">Clés<textarea className="cles" spellCheck={false} autoComplete="off" placeholder={'XXXX-XXXX-XXXX\nYYYY-YYYY-YYYY'} value={text} onChange={e => setText(e.target.value)} /></label>
                     {error && <p className="avis erreur" role="alert">{error}</p>}
                     <button type="submit" className="btn justify-self-start" disabled={status !== 'idle'}><span aria-live="polite">{{ idle: 'Ajouter au stock', saving: 'Enregistrement en cours', saved: 'Clés ajoutées' }[status]}</span></button>

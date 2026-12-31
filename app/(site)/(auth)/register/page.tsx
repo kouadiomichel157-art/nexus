@@ -43,7 +43,7 @@ export default function RegisterPage() {
                     {error && <p className="avis erreur" role="alert">{error}</p>}
                     <button type="submit" className="btn" disabled={loading}>{loading ? 'Création en cours' : 'Créer mon compte'}</button>
                 </form>
-                <p className="bas"><Link href="/login" className="lien">J&apos;ai déjà un compte</Link></p>
+                <p className="bas"><Link href="/login" className="lien">J’ai déjà un compte</Link></p>
             </>}
         </AuthShell>
     );

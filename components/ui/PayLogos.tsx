@@ -1,8 +1,10 @@
-import BrandLogo from './BrandLogo';
+import PayMark from './PayMark';
 
-const PAY: [string, string?][] = [['Wave'], ['Orange Money'], ['MTN MoMo'], ['Visa', 'Visa'], ['Mastercard', 'Mastercard'], ['Bitcoin', 'Bitcoin'], ['USDT', 'Tether'], ['Binance Pay', 'Binance']];
+const PAY = ['Wave', 'Orange Money', 'MTN MoMo', 'Visa', 'Mastercard', 'Bitcoin', 'Ethereum', 'USDT', 'Binance Pay'];
+/** Ces logos s’écrivent déjà en toutes lettres : le nom reste pour les lecteurs d’écran. */
+const SILENT = ['Visa', 'Mastercard'];
 
-/** Moyens de paiement acceptés. Sans logo libre de droits, le nom est écrit. */
+/** Moyens de paiement acceptés. */
 export default function PayLogos({ only }: { only?: number }) {
-    return <ul className="payer" aria-label="Moyens de paiement">{PAY.slice(0, only).map(([name, logo]) => <li key={name}>{logo && <BrandLogo name={logo} />}<span className={logo === 'Visa' ? 'cache' : undefined}>{name}</span></li>)}</ul>;
+    return <ul className="payer" aria-label="Moyens de paiement">{PAY.slice(0, only).map(name => <li key={name}><PayMark name={name} /><span className={SILENT.includes(name) ? 'cache' : undefined}>{name}</span></li>)}</ul>;
 }

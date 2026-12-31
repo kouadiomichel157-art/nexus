@@ -5,8 +5,8 @@ import { PRODUCTS, type Platform, type Product } from './catalogue';
 import { withFlash } from './flash';
 
 /**
- * Le catalogue affiché : les produits de `lib/catalogue.ts`, plus ceux ajoutés depuis l'administration (Supabase).
- * À slug égal, la base l'emporte. Si la base ne répond pas, la boutique continue avec `lib/catalogue.ts`.
+ * Le catalogue affiché : les produits de `lib/catalogue.ts`, plus ceux ajoutés depuis l’administration (Supabase).
+ * À slug égal, la base l’emporte. Si la base ne répond pas, la boutique continue avec `lib/catalogue.ts`.
  */
 export interface VendorOffer { id: string; price: number; region: string; vendor: string }
 export interface StoreProduct extends Product { offers: VendorOffer[] }
@@ -55,7 +55,7 @@ async function fromDatabase(): Promise<StoreProduct[]> {
     }
 }
 
-/** Tous les produits, y compris ceux de la base qui n'ont pas encore d'offre (prix à 0). */
+/** Tous les produits, y compris ceux de la base qui n’ont pas encore d’offre (prix à 0). */
 const getAll = cache(async (): Promise<StoreProduct[]> => {
     const added = await fromDatabase();
     return [...added, ...PRODUCTS.filter(p => !added.some(a => a.slug === p.slug)).map(p => ({ ...withFlash(p), offers: [] }))];

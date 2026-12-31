@@ -1,52 +1,96 @@
 "use client";
+import { useCurrency } from '@/context/CurrencyContext';
 import { useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Mail, MapPin, ShoppingCart } from 'lucide-react';
+import { Check, Mail, MapPin, Minus, Plus, ShoppingCart } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
-import { discount, money, type Product } from '@/lib/catalogue';
+import { discount, type Product } from '@/lib/catalogue';
+import type { Options } from '@/lib/options';
 import { METHODS, feeOf, saveMethod, type MethodId } from '@/lib/payment';
 import { Countdown } from '@/components/home/FlashSale';
 import BrandLogo from '@/components/ui/BrandLogo';
 import Heart from '@/components/ui/Heart';
 import Rolling from '@/components/ui/Rolling';
 import Tabs from '@/components/ui/Tabs';
+import { Thumb } from './Cover';
 
 const CHOICES = METHODS.filter(m => m.id !== 'binance');
+const MOST = 10;
 
-export default function BuyPanel({ product }: { product: Product }) {
+interface Props { product: Product; options: Options | null; onOption: (id: string) => void; extras: Product[] }
+
+export default function BuyPanel({ product, options, onOption, extras }: Props) {
     const router = useRouter();
-    const { cart, addToCart, ensureInCart } = useCart();
+    const { show, full, unit } = useCurrency();
+    const { cart, addToCart, ensureInCart, removeFromCart } = useCart();
     const [method, setMethod] = useState<MethodId>('momo');
-    const fee = feeOf(product.price, method), chosen = METHODS.find(m => m.id === method)!, off = discount(product);
+    const [quantity, setQuantity] = useState(1);
+    const total = product.price * quantity, fee = feeOf(total, method), chosen = METHODS.find(m => m.id === method)!, off = discount(product);
     const count = cart.find(i => i.id === product.id)?.quantity ?? 0;
-    const buy = () => { ensureInCart(product); saveMethod(method); router.push('/checkout'); };
+    const buy = () => { ensureInCart(product, quantity); saveMethod(method); router.push('/checkout'); };
 
     if (!product.price) return <div className="acheter"><p>Aucun vendeur ne propose ce produit en ce moment.</p><Heart id={product.id} title={product.title} /></div>;
     return (
         <>
             <div className="acheter">
                 {product.flashEnd && <div className="acheter-flash"><b>Vente flash</b><Countdown end={product.flashEnd} /></div>}
-                <div className="acheter-prix">
-                    <span className="montant"><Rolling value={product.price} /><small>FCFA</small></span>
-                    {off > 0 && <><span className="remise">-{off}&nbsp;%</span><s className="prix"><span className="cache">Au lieu de </span>{money(product.oldPrice!)}</s></>}
+                {options && (
+                    <fieldset className="choix" data-court={options.label !== 'Édition'}>
+                        <legend>{options.label}</legend>
+                        {options.items.map(({ name, product: p }) => (
+                            <label key={p.id}>
+                                <input type="radio" name="option" value={p.id} checked={p.id === product.id} onChange={() => onOption(p.id)} />
+                                <b>{name}</b><span className="prix">{show(p.price)}<span className="cache"> {unit}</span></span>
+                            </label>
+                        ))}
+                    </fieldset>
+                )}
+                <div className="acheter-ligne">
+                    <div className="acheter-prix">
+                        {off > 0 && <span><s className="prix"><span className="cache">Au lieu de </span>{show(product.oldPrice! * quantity)}</s><span className="remise">-{off}&nbsp;%</span></span>}
+                        <span className="montant"><Rolling value={total} /><small>{unit}</small></span>
+                    </div>
+                    <div className="quantite" role="group" aria-label="Quantité">
+                        <button type="button" aria-label="Un de moins" disabled={quantity < 2} onClick={() => setQuantity(q => q - 1)}><Minus aria-hidden="true" /></button>
+                        <output aria-live="polite">{quantity}</output>
+                        <button type="button" aria-label="Un de plus" disabled={quantity >= MOST} onClick={() => setQuantity(q => q + 1)}><Plus aria-hidden="true" /></button>
+                    </div>
                 </div>
                 <div>
                     <Tabs label="Moyen de paiement" options={CHOICES} value={method} onChange={setMethod} />
-                    <p className="acheter-frais">Avec {money(fee)} FCFA de frais ({String(chosen.fee).replace('.', ',')}&nbsp;%), vous payez <b><Rolling value={product.price + fee} /> FCFA</b></p>
+                    <p className="acheter-frais">{chosen.providers}. Avec {full(fee)} de frais ({String(chosen.fee).replace('.', ',')}&nbsp;%), vous payez <b><Rolling value={total + fee} /> {unit}</b></p>
                 </div>
                 <div className="acheter-boutons">
                     <button type="button" className="btn" onClick={buy}>Acheter maintenant</button>
-                    <button type="button" className="btn btn-calme" onClick={() => addToCart(product)}><ShoppingCart aria-hidden="true" />{count ? `Au panier (${count})` : 'Ajouter au panier'}</button>
+                    <button type="button" className="btn btn-calme" onClick={() => addToCart(product, quantity)}><ShoppingCart aria-hidden="true" />{count ? `Au panier (${count})` : 'Ajouter au panier'}</button>
                 </div>
                 <ul className="acheter-faits">
-                    <li><BrandLogo name={product.platform} />S&apos;active sur {product.platform === 'PC' ? 'votre PC' : product.platform}</li>
+                    <li><BrandLogo name={product.platform} />S’active sur {product.platform === 'PC' ? 'votre PC' : product.platform}</li>
                     <li><MapPin aria-hidden="true" />Région : {product.region}</li>
                     <li><Mail aria-hidden="true" />Code envoyé par e-mail</li>
                 </ul>
             </div>
+            {extras.length > 0 && (
+                <div className="avec">
+                    <h2>À prendre avec</h2>
+                    <ul>
+                        {extras.map(p => {
+                            const inside = cart.some(i => i.id === p.id);
+                            return (
+                                <li key={p.id}>
+                                    <span><Thumb product={p} sizes="92px" /></span>
+                                    <Link href={`/product/${p.slug}`}><b>{p.title}</b><span className="prix">{full(p.price)}</span></Link>
+                                    <button type="button" className="ajout" data-pris={inside} aria-label={inside ? `Retirer ${p.title} du panier` : `Ajouter ${p.title} au panier`} onClick={() => (inside ? removeFromCart(p.id) : addToCart(p))}>{inside ? <Check aria-hidden="true" /> : <Plus aria-hidden="true" />}</button>
+                                </li>
+                            );
+                        })}
+                    </ul>
+                </div>
+            )}
             <div className="acheter-barre">
-                <span className="montant">{money(product.price)}<small>FCFA</small></span>
-                <button type="button" className="btn btn-calme btn-icone" aria-label="Ajouter au panier" onClick={() => addToCart(product)}><ShoppingCart aria-hidden="true" /></button>
+                <span className="montant">{show(total)}<small>{unit}</small></span>
+                <button type="button" className="btn btn-calme btn-icone" aria-label="Ajouter au panier" onClick={() => addToCart(product, quantity)}><ShoppingCart aria-hidden="true" /></button>
                 <button type="button" className="btn" onClick={buy}>Acheter</button>
             </div>
         </>

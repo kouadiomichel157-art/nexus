@@ -1,4 +1,5 @@
 "use client";
+import { useCurrency } from '@/context/CurrencyContext';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -6,11 +7,13 @@ import { useCart } from '@/context/CartContext';
 import { money } from '@/lib/catalogue';
 import { METHODS, feeOf, promoDiscount, promoExists, readMethod, saveMethod, saveOrder, type MethodId } from '@/lib/payment';
 import Rolling from '@/components/ui/Rolling';
+import PayMark from '@/components/ui/PayMark';
 import SlideButton from '@/components/ui/SlideButton';
 
 const percent = (n: number) => `${String(n).replace('.', ',')}\u00A0%`;
 
 export default function CheckoutView() {
+    const { code: devise, show, full, unit, rate } = useCurrency();
     const router = useRouter();
     const { cart, totalPrice, clearCart, ready } = useCart();
     const [email, setEmail] = useState('');
@@ -75,7 +78,7 @@ export default function CheckoutView() {
                                 {METHODS.map(m => (
                                     <label key={m.id}>
                                         <input type="radio" name="moyen" value={m.id} checked={method === m.id} onChange={() => { setMethod(m.id); saveMethod(m.id); }} />
-                                        <b>{m.name}</b><span>{m.providers}</span><span>Frais de {percent(m.fee)}, soit {money(feeOf(base, m.id))} FCFA</span>
+                                        <b>{m.name}</b><span className="moyens-logos">{m.marks.map(x => <PayMark key={x} name={x} />)}</span><span>{m.providers}</span><span>Frais de {percent(m.fee)}, soit {full(feeOf(base, m.id))}</span>
                                     </label>
                                 ))}
                             </div>
@@ -90,7 +93,7 @@ export default function CheckoutView() {
                                 </div>
                             )}
                             {promo
-                                ? <p className="avis"><span className="flex-1">Code {promo} appliqué : {money(discount)} FCFA de moins.</span><button type="button" className="lien" onClick={() => { setPromo(''); setCode(''); }}>Enlever</button></p>
+                                ? <p className="avis"><span className="flex-1">Code {promo} appliqué : {full(discount)} de moins.</span><button type="button" className="lien" onClick={() => { setPromo(''); setCode(''); }}>Enlever</button></p>
                                 : <form className="code-promo" onSubmit={e => { e.preventDefault(); applyPromo(); }}>
                                     <label className="champ">Code promo<input value={code} autoComplete="off" autoCapitalize="characters" aria-invalid={!!promoError} aria-describedby="aide-promo" onChange={e => { setCode(e.target.value); setPromoError(''); }} /></label>
                                     <button type="submit" className="btn btn-calme" disabled={!code.trim()}>Appliquer</button>
@@ -101,13 +104,14 @@ export default function CheckoutView() {
                     <aside className="resume" aria-label="Récapitulatif">
                         <h2>À payer</h2>
                         <dl className="faits">
-                            {cart.map(i => <div key={i.id}><dt>{i.quantity > 1 && `${i.quantity} × `}{i.title}</dt><dd className="prix">{money(i.price * i.quantity)}</dd></div>)}
-                            {discount > 0 && <div><dt>Code {promo}</dt><dd className="prix">−{money(discount)}</dd></div>}
-                            <div><dt>Frais {chosen.name}, {percent(chosen.fee)}</dt><dd className="prix">{money(fee)}</dd></div>
+                            {cart.map(i => <div key={i.id}><dt>{i.quantity > 1 && `${i.quantity} × `}{i.title}</dt><dd className="prix">{show(i.price * i.quantity)}</dd></div>)}
+                            {discount > 0 && <div><dt>Code {promo}</dt><dd className="prix">−{show(discount)}</dd></div>}
+                            <div><dt>Frais {chosen.name}, {percent(chosen.fee)}</dt><dd className="prix">{show(fee)}</dd></div>
                         </dl>
-                        <div className="total"><span>Total</span><span className="montant"><Rolling value={total} /><small>FCFA</small></span></div>
+                        <div className="total"><span>Total</span><span className="montant"><Rolling value={total} /><small>{unit}</small></span></div>
+                        {devise !== 'XOF' && <p className="petit">Soit {money(total)} FCFA, au taux de 1 {unit} pour {rate} FCFA.</p>}
                         <SlideButton label="Glisser pour payer" doneLabel="Paiement en cours" check={check} onDone={pay} />
-                        <p className="petit">Paiement simulé : rien n&apos;est débité. En payant, vous acceptez les <Link href="/terms" className="underline underline-offset-4">conditions</Link>. Une clé vue n&apos;est plus <Link href="/remboursements" className="underline underline-offset-4">remboursable</Link>.</p>
+                        <p className="petit">Paiement simulé : rien n’est débité. En payant, vous acceptez les <Link href="/terms" className="underline underline-offset-4">conditions</Link>. Une clé vue n’est plus <Link href="/remboursements" className="underline underline-offset-4">remboursable</Link>.</p>
                     </aside>
                 </div>
             )}

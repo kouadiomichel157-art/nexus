@@ -1,28 +1,39 @@
 /* GhostMarket. Seul fichier où une couleur s'écrit en hexadécimal, avec les logos des marques. */
 :root {
-  /* Noir mat, blanc cassé, et une seule couleur : le jaune électrique. Il achète, il solde, il signe. */
-  --page: #111111; --blanc: #1A1A1A; --fond: #222222; --creux: #2E2E2E; --trait: #3B3B3B;
+  /* Noir total et une seule couleur : le jaune néon. Il achète, il solde, il signe, il montre ce qui est choisi. */
+  --page: #000000; --blanc: #000000; --fond: #0B0B0B; --creux: #1A1A1A; --trait: #2C2C2C;
   --encre: #F5F5F2; --gris: #B2B2AD; --gris-nuit: #B2B2AD; --second: #6E6E6A;
-  --jaune: #FFE800; --jaune-fonce: #E6D100;
-  --choisi: #F5F5F2; --sur-choisi: #111111;
-  --action: var(--jaune); --action-fonce: var(--jaune-fonce); --sur-action: #111111;
+  /* Le néon est tenu : un trait net, un seul halo court. Il n'éclaire que le bouton principal, le choix en cours, la vente flash et la recherche.
+     Jamais de filter ici : une ombre portée simple coûte bien moins cher à peindre. */
+  --jaune: #FFEE1A; --jaune-fonce: #FFF585;
+  --halo: 0 0 14px -2px rgb(255 220 0 / .34);
+  --tube: inset 0 0 0 1.5px var(--jaune), 0 0 10px -1px rgb(255 220 0 / .2);
+  --filet: inset 0 0 0 1px var(--trait);
+  --choisi: #0E0D00; --sur-choisi: var(--jaune);
+  --action: var(--jaune); --action-fonce: var(--jaune-fonce); --sur-action: #0A0A00;
   /* Le vert et le rouge ne disent que réussi ou refusé. */
-  --baisse: #5FE08A; --etoile: var(--jaune); --alerte: #FF8A80; --alerte-clair: #3A1C1A;
-  --barre: #111111;
-  --police: var(--archivo), "Helvetica Neue", Arial, sans-serif;
+  --baisse: #5FE08A; --etoile: var(--jaune); --alerte: #FF8A80; --alerte-clair: #2A1210;
+  --barre: #000000;
+  --police: var(--figtree), "Helvetica Neue", Arial, sans-serif;
+  /* Titres, prix et chiffres : Saira, resserrée. Une seule largeur partout. */
+  --titre: var(--saira), "Arial Narrow", Arial, sans-serif; --serre: 86%;
   --r-petit: 3px; --r: 4px; --r-grand: 4px; --coupe: 9px;
   --ease: cubic-bezier(.23, 1, .32, 1); --vif: .15s; --normal: .24s;
 }
+/* La barre de défilement : noire, sans flèches. Firefox ne connaît que la version courte. */
+::-webkit-scrollbar { width: 12px; height: 12px; background: var(--page) } ::-webkit-scrollbar-button { display: none; width: 0; height: 0 } ::-webkit-scrollbar-corner { background: var(--page) }
+::-webkit-scrollbar-thumb { border: 3px solid var(--page); border-radius: 6px; background: var(--second); min-height: 48px } ::-webkit-scrollbar-thumb:hover { background: var(--gris) } ::-webkit-scrollbar-thumb:active { background: var(--jaune) }
+@supports not selector(::-webkit-scrollbar) { html { scrollbar-width: thin; scrollbar-color: var(--second) var(--page) } }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 130px; color-scheme: dark }
 body { margin: 0; font: 400 16px/1.5 var(--police); color: var(--encre); background: var(--page); -webkit-font-smoothing: antialiased; overflow-x: clip }
-h1, h2, h3 { font-weight: 850; font-stretch: 114%; line-height: 1.08; letter-spacing: -.025em; text-wrap: balance }
-h1 { font-size: clamp(25px, 2.3vw, 34px) }
-h2 { font-size: clamp(23px, 2.1vw, 31px) }
-h3 { font-size: 17px; font-weight: 700; font-stretch: 102%; line-height: 1.3; letter-spacing: -.012em }
-h1 > span:not([class]), h2 > span:not([class]) { display: block; margin-top: 7px; font-size: max(16px, .5em); font-weight: 450; font-stretch: 100%; line-height: 1.4; letter-spacing: 0; color: var(--gris) }
+h1, h2 { font-family: var(--titre); font-weight: 700; font-stretch: var(--serre); line-height: 1.14; letter-spacing: -.01em; text-wrap: balance }
+h1 { font-size: clamp(28px, 2.6vw, 38px) }
+h2 { font-size: clamp(24px, 2.1vw, 31px) }
+h3 { font-size: 17px; font-weight: 700; line-height: 1.3; text-wrap: balance }
+h1 > span:not([class]), h2 > span:not([class]) { display: block; margin-top: 7px; font-family: var(--police); font-size: 16px; font-weight: 400; font-stretch: 100%; line-height: 1.5; letter-spacing: 0; color: var(--gris) }
 p { text-wrap: pretty }
 button { touch-action: manipulation }
-::selection { background: var(--jaune); color: #111 }
+::selection { background: var(--jaune); color: var(--sur-action) }
 :focus-visible { outline: 2.5px solid var(--jaune); outline-offset: 3px; border-radius: 3px }
 .cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
 .saut { position: fixed; left: 16px; top: -80px; z-index: 60; background: var(--action); color: var(--sur-action); font-weight: 650; padding: 12px 18px; border-radius: var(--r-petit) }
@@ -32,7 +43,8 @@ button { touch-action: manipulation }
 .gris { color: var(--gris) }
 
 /* Boutons */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; padding: 0 20px; border-radius: 3px; --b: var(--action); background: linear-gradient(-45deg, transparent var(--coupe), var(--b) calc(var(--coupe) + .6px)); color: var(--sur-action); font-weight: 750; letter-spacing: -.005em; text-align: center; white-space: nowrap; transition: transform var(--vif) var(--ease) }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; padding: 0 20px; border-radius: 3px; --b: var(--action); background: linear-gradient(-45deg, transparent var(--coupe), var(--b) calc(var(--coupe) + .6px)); color: var(--sur-action); font-weight: 700; text-align: center; white-space: nowrap; transition: transform var(--vif) var(--ease) }
+.btn:not(.btn-noir, .btn-calme, :disabled) { box-shadow: var(--halo) }
 .btn:active { transform: scale(.97) }
 .btn:disabled { --b: var(--creux); color: var(--gris); cursor: default; transform: none }
 .btn-noir { --b: var(--creux); color: var(--encre) }
@@ -52,20 +64,21 @@ button { touch-action: manipulation }
 
 /* Champs */
 .champ { display: grid; gap: 7px; font-weight: 600 }
-.champ input, .champ textarea { width: 100%; min-width: 0; min-height: 50px; padding: 0 15px; border-radius: var(--r-petit); border: 1.5px solid var(--trait); background: var(--page); color: var(--encre); font-weight: 400; transition: border-color var(--vif) }
+.champ input, .champ textarea { width: 100%; min-width: 0; min-height: 50px; padding: 0 15px; font-size: 16px; border-radius: var(--r-petit); border: 1.5px solid var(--trait); background: var(--page); color: var(--encre); font-weight: 400; transition: border-color var(--vif) }
 .champ textarea { padding: 13px 15px; min-height: 120px }
 .champ input::placeholder, .champ textarea::placeholder { color: var(--gris); opacity: 1 }
-.champ :is(input, textarea):focus { border-color: var(--jaune); outline: 1.5px solid var(--jaune); outline-offset: 0; border-radius: var(--r-petit) }
+.champ :is(input, textarea):focus { border-color: var(--jaune); outline: 0; border-radius: var(--r-petit); box-shadow: 0 0 0 1px var(--jaune) }
 .champ [aria-invalid=true] { border-color: var(--alerte) }
 .champ small { font-size: 15px; font-weight: 400; color: var(--gris) }
 .erreur, .champ small.erreur { color: var(--alerte); font-weight: 600 }
 .avis { display: flex; gap: 10px; align-items: flex-start; padding: 14px 16px; border-radius: var(--r-petit); background: var(--fond); line-height: 1.4 }
+.avis { box-shadow: var(--filet) }
 .avis.erreur { background: var(--alerte-clair) }
 .avis svg { flex: none; width: 20px; height: 20px; margin-top: 2px }
 .champ-double { display: grid; grid-template-columns: 1fr 1fr; gap: 14px }
 
-.montant { display: inline-flex; align-items: baseline; gap: .24em; font-weight: 850; font-stretch: 108%; line-height: 1; letter-spacing: -.035em; font-variant-numeric: tabular-nums; white-space: nowrap }
-.montant small { font-size: max(14px, .46em); font-weight: 600; font-stretch: 100%; letter-spacing: 0; color: var(--gris) }
+.montant { display: inline-flex; align-items: baseline; gap: .24em; font-family: var(--titre); font-weight: 700; font-stretch: var(--serre); line-height: 1; letter-spacing: -.01em; font-variant-numeric: tabular-nums; white-space: nowrap }
+.montant small { font-family: var(--police); font-size: max(14px, .44em); font-weight: 600; font-stretch: 100%; letter-spacing: 0; color: var(--gris) }
 
 @media (max-width: 420px) { .champ-double { grid-template-columns: 1fr } }
 @media (prefers-reduced-motion: reduce) {

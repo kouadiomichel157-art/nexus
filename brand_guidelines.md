@@ -1,7 +1,7 @@
 # Charte GhostMarket
 
 Boutique de clés de jeux, cartes cadeaux et abonnements, prix en francs CFA.
-Langage : e-sport et jaquettes, noir mat, un seul accent jaune, lettrage massif à coins coupés.
+Langage : e-sport et jaquettes, noir total, un seul accent jaune néon, lettrage massif à coins coupés.
 Les valeurs font foi dans `styles/base.css` (`:root`).
 
 ## Logo
@@ -15,14 +15,15 @@ Les valeurs font foi dans `styles/base.css` (`:root`).
 
 | Jeton | Valeur | Emploi |
 | --- | --- | --- |
-| `--page` | `#111111` | fond de page |
-| `--blanc` | `#1A1A1A` | panneaux |
-| `--fond` | `#222222` | champs, boutons discrets |
-| `--creux` | `#2E2E2E` | pistes, survols |
-| `--trait` | `#3B3B3B` | filets |
-| `--encre` | `#F5F5F2` | texte, états choisis (texte noir dessus) |
+| `--page` | `#000000` | fond de page |
+| `--blanc` | `#000000` | panneaux, tenus par un filet |
+| `--fond` | `#0B0B0B` | champs, boutons discrets |
+| `--creux` | `#1A1A1A` | pistes, survols |
+| `--trait` | `#2C2C2C` | filets |
+| `--encre` | `#F5F5F2` | texte |
 | `--gris` | `#B2B2AD` | texte secondaire |
-| `--jaune` | `#FFE800` | action, remise, étoiles, vente flash (texte noir dessus) |
+| `--jaune` | `#FFEE1A` | action, remise, étoiles, choix en cours (texte noir dessus) |
+| `--halo`, `--tube` | ombre courte | le néon : bouton principal, choix en cours, vente flash, fenêtre de recherche. Nulle part ailleurs, jamais avec `filter` |
 | `--baisse` | `#5FE08A` | réussite seulement |
 | `--alerte` | `#FF8A80` | erreur seulement |
 
@@ -30,7 +31,10 @@ Un seul accent. Les autres couleurs viennent des jaquettes.
 
 ## Texte et formes
 
-- Archivo. Titres : graisse 850, largeur 114 %. Rien sous 14 px.
+- Deux polices. **Saira**, resserrée à 86 %, graisse 700 : titres, prix, chiffres. **Figtree** : tout ce qui se lit et les boutons. Rien sous 14 px, champs à 16 px au moins.
+- Chiffres de même largeur pour les prix et les comptes à rebours. Apostrophes courbes, espace insécable avant les deux-points et le symbole %.
+- Le vrai logo du jeu remplace son nom sur la fiche et le carrousel. Le nom reste écrit pour les lecteurs d’écran.
+- Les logos de paiement (`components/ui/PayMark.tsx`) gardent leurs couleurs d’origine. On ne les recolore pas.
 - Rayons 3 et 4 px. Les boutons ont le coin bas droit coupé (`--coupe`).
 - Cartes sans cadre : image, plateforme, note, ventes, prix.
 - Pas de point final dans les titres, pas d'emoji.
@@ -38,5 +42,9 @@ Un seul accent. Les autres couleurs viennent des jaquettes.
 ## Mouvement
 
 - `transform` et `opacity` seulement, et rien d'autre que ce qui sert : carrousel, minuteur, ajout au panier, appui.
-- Carrousel : 75 % de la largeur sur ordinateur, démarrage quand 75 % est visible, 5 secondes par affiche, attente au survol, arrêt si l'appareil demande moins d'animations.
+- Carrousel : 75 % de la largeur sur ordinateur, démarrage quand 75 % est visible, 10 secondes par affiche, attente au survol, arrêt si l'appareil demande moins d'animations.
 - Cibles tactiles : 44 px au minimum. Contraste : 4,5 au minimum.
+- Les logos des plateformes sont blancs au repos et prennent leur vraie couleur au survol, au toucher ou une fois choisis (`components/ui/BrandLogo.tsx`).
+- Pas de barre fixe en bas au téléphone. Le logo, le panier et la recherche restent en haut.
+- Devise : FCFA, USD ou EUR, tout en haut à droite. Les prix restent en francs CFA dans les données, les taux sont dans `lib/devises.ts`.
+- Accueil : le carrousel et ses vignettes tiennent entiers dans le premier écran, juste sous l'en-tête. La phrase d'accueil vient dessous.

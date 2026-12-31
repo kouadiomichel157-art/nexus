@@ -1,7 +1,7 @@
 import { PRODUCTS, type Product } from './catalogue';
 
 /**
- * La vente flash du jour. Chaque jour à minuit (heure d'Abidjan, UTC), six autres produits prennent la place
+ * La vente flash du jour. Chaque jour à minuit (heure d’Abidjan, UTC), six autres produits prennent la place
  * et les précédents reviennent vraiment à leur prix : le compte à rebours dit donc vrai.
  * Seuls les produits de `lib/catalogue.ts` y passent, jamais les offres des vendeurs.
  */

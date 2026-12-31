@@ -14,7 +14,7 @@ main > section:first-of-type > .cadre > h1 { padding: clamp(20px, 2.4vw, 34px) 0
 .carte-image > img { object-fit: cover }
 .carte-image > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .3s }
 .carte-image > video[data-pret=true] { opacity: 1 }
-.remise { padding: 2px 7px 2px 6px; background: linear-gradient(-45deg, transparent 4px, var(--jaune) 4.6px); color: #111; font-size: 14px; font-weight: 800; line-height: 1.3; font-variant-numeric: tabular-nums; white-space: nowrap }
+.remise { padding: 2px 7px 2px 6px; background: linear-gradient(-45deg, transparent 4px, var(--jaune) 4.6px); color: var(--sur-action); font-size: 14px; font-weight: 800; line-height: 1.3; font-variant-numeric: tabular-nums; white-space: nowrap }
 .carte-texte { flex: 1; display: flex; flex-direction: column; padding-top: 11px }
 .carte h3 { overflow: hidden; font-size: 16px; white-space: nowrap; text-overflow: ellipsis }
 .carte h3 a::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: var(--r) }
@@ -25,19 +25,21 @@ main > section:first-of-type > .cadre > h1 { padding: clamp(20px, 2.4vw, 34px) 0
 .carte-bas { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 9px }
 .carte-prix { display: grid; gap: 3px; line-height: 1.2; min-height: 44px; align-content: end }
 .carte-prix > span { display: flex; align-items: center; gap: 8px } .carte-prix s { font-size: 14px; color: var(--gris) }
-.carte-prix b { font-size: 20px; font-weight: 850; font-stretch: 106%; letter-spacing: -.03em }
-.carte-prix small { font-size: 14px; font-weight: 550; font-stretch: 100%; letter-spacing: 0; color: var(--gris) }
+.carte-prix b { font-family: var(--titre); font-size: 22px; font-weight: 700; font-stretch: var(--serre); letter-spacing: -.005em }
+.carte-prix small { font-family: var(--police); font-size: 14px; font-weight: 500; font-stretch: 100%; letter-spacing: 0; color: var(--gris) }
 .ajout { --b: var(--creux); position: relative; z-index: 2; flex: none; display: grid; place-items: center; width: 44px; height: 44px; background: linear-gradient(-45deg, transparent 8px, var(--b) 8.6px); color: var(--encre); transition: transform var(--vif) var(--ease) }
 .ajout svg { width: 19px; height: 19px }
-.ajout[data-pris=true] { --b: var(--jaune); color: #111 }
+.ajout[data-pris=true] { --b: var(--jaune); color: var(--sur-action) }
 .ajout:active { transform: scale(.95) }
 .carte .coeur { position: absolute; z-index: 2; top: 1px; right: 1px }
 .carte-stock { display: grid; gap: 5px; margin-top: 9px; font-size: 14px; line-height: 1.3; color: var(--gris) }
 .carte-stock > i { position: relative; height: 5px; overflow: hidden; background: var(--creux) } .carte-stock > i::before { content: ""; position: absolute; inset: 0; background: var(--jaune); transform: scaleX(var(--part)); transform-origin: 0 50% }
-@media (hover: hover) { .carte:hover .carte-image { box-shadow: 0 0 0 3px var(--jaune) } .carte:hover .ajout { --b: var(--jaune); color: #111 } .carte .ajout:hover { --b: var(--jaune-fonce) } }
+@media (hover: hover) { .carte:hover .carte-image { box-shadow: 0 0 0 1.5px var(--jaune) } .carte:hover .ajout { --b: var(--jaune); color: var(--sur-action) } .carte .ajout:hover { --b: var(--jaune-fonce) } }
 @media (max-width: 1240px) { .grille { grid-template-columns: repeat(4, minmax(0, 1fr)) } }
 @media (max-width: 980px) { .grille { grid-template-columns: repeat(3, minmax(0, 1fr)) } }
-@media (max-width: 660px) { .grille { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px } .carte-prix b { font-size: 17px } .carte h3 { font-size: 15px } .carte-prix > span { gap: 6px } }
+@media (max-width: 660px) { .grille { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px } .carte-prix b { font-size: 20px } .carte h3 { font-size: 15px } .carte-prix > span { gap: 6px } }
+
+video[data-large=true] { transform: scale(1.34) }
 
 /* Étoiles */
 .etoiles { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 1px 6px; font-size: 14px; line-height: 1.35; color: var(--gris); font-variant-numeric: tabular-nums }
@@ -47,14 +49,15 @@ main > section:first-of-type > .cadre > h1 { padding: clamp(20px, 2.4vw, 34px) 0
 .etoiles[data-grand=true] svg { width: 23px; height: 23px } .etoiles[data-grand=true] .etoiles-note { display: none }
 
 /* Bon : une carte noire, la valeur en grand, le logo de la marque en face */
-.bon { position: absolute; inset: 0; container-type: size; overflow: hidden; background: #242424 }
+.bon { position: absolute; inset: 0; container-type: size; overflow: hidden; background: #101010 }
 .bon-fond { position: absolute; left: 15cqh; top: 13cqh; display: block } .bon-fond svg { width: max(20px, 27cqh); height: max(20px, 27cqh) }
-.bon::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4cqh; background: var(--jaune) }
-.bon b { position: absolute; left: 15cqh; bottom: 12cqh; font-size: min(33cqh, 16cqw); font-weight: 850; font-stretch: 110%; line-height: 1; letter-spacing: -.04em }
+.bon::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4cqh; background: var(--jaune); }
+.bon b { position: absolute; left: 15cqh; bottom: 12cqh; font-size: min(33cqh, 16cqw); font-family: var(--titre); font-weight: 700; font-stretch: var(--serre); line-height: 1; letter-spacing: -.01em }
 .bon > span:last-child { display: none }
 .bon[data-long=true] b { font-size: min(21cqh, 10cqw) }
-:is(.vignette, .ajoute, .recherche, .recu, .avis-carte) .bon-fond { display: none }
-:is(.vignette, .ajoute, .recherche, .recu, .avis-carte) .bon b { inset: 0; display: grid; place-items: center; font-size: 17cqw; text-align: center }
+:is(.vignette, .ajoute, .trouves, .avec, .recu, .avis-carte) .bon-fond { display: none }
+:is(.vignette, .ajoute, .trouves, .avec, .recu, .avis-carte) .bon b { inset: 0; display: grid; place-items: center; font-size: 17cqw; text-align: center }
+:is(.vignette, .ajoute, .trouves, .avec, .recu, .avis-carte) .bon[data-long=true] b { padding: 0 8cqw; font-size: 14cqw; line-height: 1.05 }
 
 /* Rangée qui défile */
 .rail { position: relative; min-width: 0 }
@@ -68,12 +71,11 @@ main > section:first-of-type > .cadre > h1 { padding: clamp(20px, 2.4vw, 34px) 0
 @media (hover: none), (max-width: 800px) { .rail-fleche { display: none } .rail > ul { grid-auto-columns: 186px; gap: 10px; margin-inline: calc(clamp(16px, 2.2vw, 32px) * -1); padding-inline: clamp(16px, 2.2vw, 32px); scroll-padding: clamp(16px, 2.2vw, 32px) } }
 
 /* Paiement */
-.payer { display: flex; flex-wrap: wrap; gap: 6px }
-.payer { gap: 6px 22px } .payer li { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; font-size: 15px; font-weight: 650 }
-.payer svg { width: 19px; height: 19px } .payer li:has(.cache) svg { width: 40px; height: 40px; margin: -4px 0 }
+.payer { display: flex; flex-wrap: wrap; gap: 8px 18px } .payer li { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 32px; font-size: 15px; font-weight: 600 }
+.paye { flex: none; display: inline-flex } .paye :is(img, svg) { display: block; width: auto; height: 28px; border-radius: 5px }
 
 /* Pied */
-.pied { margin-top: clamp(44px, 5vw, 76px); padding: clamp(34px, 3.6vw, 54px) 0 26px; border-top: 1px solid var(--creux); background: #0C0C0C; overflow: hidden }
+.pied { margin-top: clamp(44px, 5vw, 76px); padding: clamp(34px, 3.6vw, 54px) 0 26px; border-top: 1px solid var(--creux); background: var(--page); overflow: hidden }
 .pied > .cadre { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(24px, 2.6vw, 38px) }
 .pied-haut { display: grid; grid-template-columns: minmax(0, 5fr) repeat(3, minmax(0, 2fr)); gap: 30px 24px }
 .pied-haut > div { display: grid; justify-items: start; align-content: start; gap: 12px } .pied-haut p { max-width: 38ch; color: var(--gris) }
@@ -83,23 +85,57 @@ main > section:first-of-type > .cadre > h1 { padding: clamp(20px, 2.4vw, 34px) 0
 .pied-bas { display: grid; gap: 4px; padding-top: 18px; border-top: 1px solid var(--trait); font-size: 15px; color: var(--gris) }
 @media (max-width: 900px) { .pied-haut { grid-template-columns: 1fr 1fr } .pied-haut > :first-child { grid-column: 1 / -1 } }
 
-/* Recherche */
-.recherche { width: min(720px, calc(100vw - 20px)); max-height: min(720px, calc(100dvh - 40px)); margin: max(16px, 7vh) auto auto; padding: 0; border: 0; border-radius: 3px; background: var(--blanc); color: var(--encre); overflow: hidden; box-shadow: 0 40px 90px -20px rgb(0 0 0 / .9), inset 0 0 0 1px var(--trait) }
+/* Recherche : les filtres à gauche, les résultats à droite. Plein écran au téléphone. */
+.recherche { width: min(1120px, calc(100vw - 40px)); max-width: none; height: min(748px, calc(100dvh - 40px)); max-height: none; margin: 20px auto auto; padding: 0; border: 0; border-radius: var(--r-grand); background: var(--page); color: var(--encre); overflow: hidden; box-shadow: 0 0 0 1px var(--jaune), 0 0 26px -4px rgb(255 220 0 / .26) }
 .recherche[open] { display: flex; flex-direction: column }
-.recherche::backdrop { background: rgb(0 0 0 / .74) }
-.recherche form { display: flex; align-items: center; gap: 12px; padding: 9px 9px 9px 20px; border-bottom: 1px solid var(--trait) }
-.recherche form svg { flex: none; width: 21px; height: 21px }
-.recherche input { flex: 1; min-width: 0; height: 48px; border: 0; background: none; font-size: 19px; outline: 0 }
-.recherche input::placeholder { color: var(--gris); opacity: 1 }
-.recherche input::-webkit-search-cancel-button { display: none }
-.recherche ul { flex: 1; overflow-y: auto; padding: 8px }
-.recherche li a { display: flex; align-items: center; gap: 14px; min-height: 62px; padding: 7px 10px; border-radius: 3px; line-height: 1.3 }
-.recherche li a > span:first-child { position: relative; flex: none; width: 92px; height: 46px; overflow: hidden; border-radius: 3px; background: var(--fond) }
-.recherche li a > span:nth-child(2) { flex: 1; min-width: 0 }
-.recherche li b { display: block; font-weight: 700 }
-.recherche li small { font-size: 15px; color: var(--gris) }
-.recherche li .prix { font-weight: 700 }
-.recherche li a:hover, .recherche li a:focus-visible { background: var(--fond); outline-offset: -2px }
-.recherche > p { padding: 22px 24px 26px }
-@media (max-width: 480px) { .recherche li a > span:first-child { width: 70px; height: 38px } .recherche li a { gap: 10px } .recherche li .prix { font-size: 15px } }
+.recherche::backdrop, .panneau::backdrop { background: rgb(0 0 0 / .82) }
+.recherche form { flex: none; display: flex; align-items: center; gap: 14px; padding: 12px 12px 12px 24px }
+.recherche form > svg { flex: none; width: 24px; height: 24px; color: var(--jaune) } .recherche form .lien { color: var(--gris) }
+.recherche input { flex: 1; min-width: 0; height: 52px; padding: 0; border: 0; background: none; color: inherit; font: 700 26px/1.2 var(--titre); font-stretch: var(--serre); caret-color: var(--jaune); outline: 0 }
+.recherche input::placeholder { color: var(--gris); font-weight: 500; opacity: 1 } .recherche input::-webkit-search-cancel-button { display: none }
+/* Les rayons en onglets, puis une ligne d'options : console, prix, promotion */
+.recherche-rayons { flex: none; display: flex; padding: 0 12px; border-bottom: 1px solid var(--trait) }
+.recherche-rayons button { position: relative; display: flex; align-items: baseline; gap: 7px; min-height: 48px; padding: 13px 12px 0; font-weight: 650; line-height: 1.3; white-space: nowrap; color: var(--gris); transition: color var(--vif) }
+.recherche-rayons small { font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums }
+.recherche-rayons [aria-pressed=true] { color: var(--jaune) } .recherche-rayons [aria-pressed=true]::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: -1px; height: 2px; background: var(--jaune) }
+.recherche-options { flex: none; display: flex; align-items: center; gap: 22px; padding: 14px 24px } .recherche-options [role=group] { display: flex; gap: 6px }
+.recherche-options button { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 44px; padding: 0 12px; border-radius: 3px; box-shadow: var(--filet); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--encre); transition: color var(--vif), box-shadow var(--vif) }
+.recherche-options svg { flex: none; width: 20px; height: 20px } .recherche-options > button { margin-left: auto }
+.recherche-options [aria-pressed=true] { background: var(--choisi); color: var(--sur-choisi); box-shadow: var(--tube) }
+.recherche :is(.recherche-rayons, .recherche-options) button:disabled { opacity: .4; cursor: default }
+@media (hover: hover) { .recherche-rayons button:not(:disabled):hover { color: var(--encre) } .recherche-rayons [aria-pressed=true]:hover { color: var(--jaune) !important } .recherche-options button[aria-pressed=false]:not(:disabled):hover { box-shadow: inset 0 0 0 1px var(--second) } }
+/* À gauche ce qu'on trouve, à droite le produit visé */
+.recherche-corps { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 372px; border-top: 1px solid var(--creux) }
+.recherche-liste { min-width: 0; padding: 14px 12px 16px; overflow-y: auto; overscroll-behavior: contain }
+.recherche-liste section + section { margin-top: 18px } .recherche-liste section > h2 { display: flex; align-items: center; justify-content: space-between; min-height: 36px; padding: 0 12px; font-size: 18px }
+.recherche-liste h2 .lien { font: 600 15px/1.4 var(--police); font-stretch: 100%; letter-spacing: 0; color: var(--gris) }
+.idees { display: flex; flex-wrap: wrap; gap: 0 20px; padding: 0 12px } .idees button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; text-align: left; color: var(--gris); transition: color var(--vif) } .idees svg { flex: none; width: 17px; height: 17px; color: var(--second) }
+@media (hover: hover) { .idees button:hover { color: var(--jaune) } }
+.trouves a { position: relative; display: grid; grid-template-columns: 118px minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 8px 12px; border-radius: 3px; line-height: 1.35 }
+.trouves a > span:first-child { position: relative; aspect-ratio: 460 / 215; overflow: hidden; border-radius: 3px; background: var(--fond) } .trouves img { object-fit: cover }
+.trouves a > span:nth-child(2) { display: grid; gap: 2px; justify-items: start; min-width: 0 } .trouves b { font-weight: 700 } .trouves mark { background: none; color: var(--jaune) }
+.trouves small { max-width: 100%; overflow: hidden; font-size: 14px; color: var(--gris); white-space: nowrap; text-overflow: ellipsis } .trouves small svg { display: inline-block; width: 15px; height: 15px; margin-right: 6px; vertical-align: -2px }
+.trouve-prix { display: flex; align-items: center; gap: 8px } .trouve-prix b { font-family: var(--titre); font-stretch: var(--serre); font-size: 21px }
+.trouves a:focus-visible { outline-offset: -2px }
+@media (min-width: 981px) { .trouves [data-vise=true] { background: var(--choisi) } .trouves [data-vise=true]::before { content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 2px; background: var(--jaune) } }
+.recherche-note { padding: 4px 12px 10px; color: var(--gris) }
+.recherche-tout { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; margin: 12px 12px 0; border-radius: 3px; box-shadow: var(--filet); font-weight: 700; transition: box-shadow var(--vif), color var(--vif) } .recherche-tout svg { width: 18px; height: 18px } .recherche-tout:hover { box-shadow: var(--tube); color: var(--jaune) }
+.recherche-vide { display: grid; justify-items: start; gap: 12px; padding: 20px 12px } .recherche-vide h2 { font-size: 26px; overflow-wrap: anywhere } .recherche-vide p { max-width: 46ch; color: var(--gris) }
+/* L'aperçu */
+.apercu-vif { display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow-y: auto; border-left: 1px solid var(--creux) } .apercu-vif > :not(:first-child) { margin-inline: 22px }
+.apercu-image { position: relative; flex: none; aspect-ratio: 2 / 1; overflow: hidden; background: var(--fond) } .apercu-image > img:first-child { object-fit: cover } .apercu-image:has(.apercu-logo)::after { content: ""; position: absolute; inset: 30% 0 0; background: linear-gradient(transparent, rgb(0 0 0 / .94)) }
+.apercu-logo { position: absolute; z-index: 1; left: 22px; bottom: 12px; width: auto; height: auto; max-width: 210px; max-height: 84px }
+.apercu-vif h3 { font: 700 23px/1.2 var(--titre); font-stretch: var(--serre) }
+.apercu-faits { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-top: -8px } .apercu-faits > span:first-child { display: inline-flex; align-items: center; gap: 7px; font-weight: 600 } .apercu-faits > span:first-child svg { width: 18px; height: 18px }
+.apercu-options li { display: flex; justify-content: space-between; gap: 14px; padding: 6px 0; border-top: 1px solid var(--creux); line-height: 1.35 } .apercu-options .prix { color: var(--gris) }
+.apercu-prix { display: flex; align-items: center; gap: 10px; margin-top: auto } .apercu-prix .montant { font-size: 32px } .apercu-prix s { color: var(--gris) }
+.apercu-vif > .apercu-boutons { position: sticky; bottom: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-inline: 0; padding: 6px 22px 20px; background: var(--page) } .apercu-boutons .btn { padding: 0 10px }
+@media (max-width: 980px) { .recherche-corps { grid-template-columns: minmax(0, 1fr) } .apercu-vif { display: none } .recherche-options { overflow-x: auto; scrollbar-width: none; gap: 8px } .recherche-options > button { margin-left: 0 } .recherche-options > * { flex: none } .recherche-rayons { overflow-x: auto; scrollbar-width: none } }
+@media (max-width: 700px) {
+  .recherche { width: 100%; height: 100dvh; margin: 0; border-radius: 0; box-shadow: none }
+  .recherche form { gap: 10px; padding: calc(8px + env(safe-area-inset-top)) 8px 8px 16px } .recherche input { font-size: 21px }
+  .recherche-rayons { padding: 0 4px } .recherche-options { padding: 10px 16px }
+  .recherche-liste { padding: 8px 4px max(16px, env(safe-area-inset-bottom)) }
+  .trouves a { grid-template-columns: 92px minmax(0, 1fr) auto; gap: 12px } .trouve-prix { display: grid; justify-items: end; gap: 3px } .trouve-prix b { font-size: 19px }
+}
 @media (max-width: 350px) { .carte-prix :is(b, span) { white-space: normal } .carte-prix > span { flex-wrap: wrap; gap: 0 6px } }

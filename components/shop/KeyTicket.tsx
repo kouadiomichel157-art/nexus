@@ -7,7 +7,7 @@ import { Thumb } from './Cover';
 
 interface Props { product: Product; code: string; note: ReactNode; lines: [string, string][] }
 
-/** Le ticket reçu : la clé reste cachée tant qu'on n'a pas maintenu le bouton. */
+/** Le ticket reçu : la clé reste cachée tant qu’on n’a pas maintenu le bouton. */
 export default function KeyTicket({ product, code, note, lines }: Props) {
     const [shown, setShown] = useState(false);
     return (

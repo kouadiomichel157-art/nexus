@@ -15,7 +15,7 @@ export default function Reviews({ products }: { products: Product[] }) {
         <section className="bloc cadre" aria-labelledby="titre-avis">
             <div className="avis-bloc">
                 <div className="avis-haut">
-                    <h2 id="titre-avis">Avis des clients <span>Avis d&apos;exemple, à remplacer par les vrais à l&apos;ouverture.</span></h2>
+                    <h2 id="titre-avis">Avis des clients <span>Avis d’exemple, à remplacer par les vrais à l’ouverture.</span></h2>
                     <div className="avis-note"><b className="montant">{decimal(mean)}</b><Stars value={mean} big /></div>
                     <dl>{[5, 4, 3].map(n => { const c = REVIEWS.filter(r => r.stars === n).length; return <div key={n}><dt>{n} étoiles</dt><dd><i style={{ '--part': c / REVIEWS.length } as CSSProperties} /><span>{c}</span></dd></div>; })}</dl>
                 </div>

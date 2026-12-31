@@ -20,7 +20,7 @@ export default function AdminProductsPage() {
                 <label className="champ chercher">Chercher<input type="search" placeholder="Titre ou adresse" value={query} onChange={e => setQuery(e.target.value)} /></label>
                 <Link href="/admin/products/new" className="btn mb-[18px]">Ajouter un produit</Link>
             </div>
-            {error && <p className="avis erreur" role="alert">Le catalogue n&apos;a pas pu être lu. Vérifiez la connexion à Supabase.</p>}
+            {error && <p className="avis erreur" role="alert">Le catalogue n’a pas pu être lu. Vérifiez la connexion à Supabase.</p>}
             <ul className="rangs">
                 {list.map(p => {
                     const offers = p.offers?.[0]?.count ?? 0;

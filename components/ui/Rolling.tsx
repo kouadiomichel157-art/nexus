@@ -1,9 +1,9 @@
+import { useCurrency } from '@/context/CurrencyContext';
 import { CSSProperties } from 'react';
-import { money } from '@/lib/catalogue';
 
 /** Un montant dont chaque chiffre roule quand il change. Le vrai nombre reste lu et copié. */
 export default function Rolling({ value }: { value: number }) {
-    const text = money(value), chars = [...text];
+    const text = useCurrency().show(value), chars = [...text];
     return (
         <span className="chiffres">
             <span className="cache">{text}</span>

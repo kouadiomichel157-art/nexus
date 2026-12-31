@@ -17,7 +17,7 @@ export default function Footer() {
                 <div className="pied-haut">
                     <div>
                         <Link href="/" className="marque" aria-label="GhostMarket, accueil"><Wordmark /></Link>
-                        <h2>Une question avant d&apos;acheter&nbsp;?</h2>
+                        <h2>Une question avant d’acheter&nbsp;?</h2>
                         <p>Le support répond par e-mail, avec votre numéro de commande si vous en avez un.</p>
                         <a className="btn btn-calme" href={`mailto:${SITE.email}`}>Écrire au support</a>
                     </div>
@@ -30,8 +30,8 @@ export default function Footer() {
                 </div>
                 <PayLogos />
                 <div className="pied-bas">
-                    <p>© {new Date().getFullYear()} {SITE.name}, {SITE.city}.{DEMO && " Produits et prix d'exemple, paiement simulé."}</p>
-                    <p>Images, vidéos et notes des jeux : éditeurs et joueurs, via Steam. {SITE.name} n&apos;est pas affilié aux marques vendues.</p>
+                    <p>© {new Date().getFullYear()} {SITE.name}, {SITE.city}.{DEMO && " Produits et prix d’exemple, paiement simulé."}</p>
+                    <p>Images, vidéos et notes des jeux : éditeurs et joueurs, via Steam. {SITE.name} n’est pas affilié aux marques vendues.</p>
                 </div>
             </div>
         </footer>

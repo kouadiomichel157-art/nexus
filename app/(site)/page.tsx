@@ -20,17 +20,20 @@ const CREDIT = ['carte-playstation-20', 'carte-steam-20', 'xbox-game-pass-ultima
 export default async function Home() {
     const products = await getCatalogue();
     const pick = (slugs: string[]) => slugs.flatMap((s): Product[] => products.filter(p => p.slug === s));
-    /** Les produits cochés dans l'administration ouvrent le carrousel. */
+    /** Les produits cochés dans l’administration ouvrent le carrousel. */
     const weekly = products.filter(p => p.weekly).map(p => ({ ...p, art: p.art ?? p.banner ?? p.cover }));
     const front = [...weekly, ...pick(FRONT).filter(p => !p.weekly)].filter(p => p.art).slice(0, 9);
     const flash = products.filter(p => p.flashEnd);
     return (
         <>
+            <HeroCarousel games={front} />
             <div className="cadre accroche">
-                <h1><Letters text="Vos jeux en clé, payés en Mobile Money" /></h1>
+                <div>
+                    <h1><Letters text={'Vos jeux se paient comme le reste\u00A0: en Mobile\u00A0Money'} /></h1>
+                    <p>Clés de jeux, cartes cadeaux et abonnements, en francs CFA, en dollars ou en euros. <span className="seul-ordi">Le code arrive par e-mail, sans compte à créer.</span></p>
+                </div>
                 <PayLogos only={5} />
             </div>
-            <HeroCarousel games={front} />
             <Brands products={products} />
             <FlashSale products={flash} />
             <TopSales products={products.filter(p => p.section === 'jeux')} />

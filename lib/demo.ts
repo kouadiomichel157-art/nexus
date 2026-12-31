@@ -1,6 +1,6 @@
 /**
- * DONNÉES D'EXEMPLE. La boutique n'a pas encore de vraies ventes : tout ce fichier est inventé pour montrer la mise en page.
- * Avant l'ouverture : passer DEMO à false. Les ventes, les avis et le stock d'exemple disparaissent alors du site.
+ * DONNÉES D’EXEMPLE. La boutique n’a pas encore de vraies ventes : tout ce fichier est inventé pour montrer la mise en page.
+ * Avant l’ouverture : passer DEMO à false. Les ventes, les avis et le stock d’exemple disparaissent alors du site.
  */
 export const DEMO = true;
 
@@ -14,7 +14,7 @@ const sold: Record<string, number> = {
 };
 export const SOLD: Record<string, number | undefined> = DEMO ? sold : {};
 
-/** Note d'exemple des produits que Steam ne note pas : cartes, abonnements, logiciels. */
+/** Note d’exemple des produits que Steam ne note pas : cartes, abonnements, logiciels. */
 const notes: Record<string, number> = {
     'minecraft-java-bedrock': 4.8, 'carte-playstation-20': 4.8, 'carte-playstation-50': 4.7, 'carte-steam-20': 4.9, 'carte-xbox-25': 4.6, 'carte-nintendo-eshop-25': 4.3,
     'xbox-game-pass-ultimate-1-mois': 4.7, 'playstation-plus-essential-12-mois': 4.6, 'nintendo-switch-online-12-mois': 4.4, 'ea-play-1-mois': 4.2, 'windows-11-famille': 4.5, 'microsoft-365-personnel-12-mois': 4.4,
@@ -25,14 +25,14 @@ export interface Review { name: string; city: string; stars: number; slug: strin
 export const REVIEWS: Review[] = DEMO ? [
     { name: 'Awa K.', city: 'Cocody', stars: 5, slug: 'fc-24-standard', text: "Payé avec Wave pendant la mi-temps, le jeu se téléchargeait avant la reprise." },
     { name: 'Junior D.', city: 'Yopougon', stars: 5, slug: 'carte-playstation-20', text: "La carte est passée du premier coup sur mon compte France." },
-    { name: 'Mariam S.', city: 'Bouaké', stars: 4, slug: 'elden-ring', text: "Clé reçue vite. J'aurais aimé voir les frais Mobile Money plus tôt." },
+    { name: 'Mariam S.', city: 'Bouaké', stars: 4, slug: 'elden-ring', text: "Clé reçue vite. J’aurais aimé voir les frais Mobile Money plus tôt." },
     { name: 'Yann B.', city: 'Marcory', stars: 5, slug: 'gta-v-enhanced', text: "Moins cher que chez mon vendeur habituel, et la facture est arrivée avec." },
     { name: 'Fatou C.', city: 'San-Pédro', stars: 5, slug: 'xbox-game-pass-ultimate-1-mois', text: "Je reprends un mois à chaque vacances des enfants. Deux minutes à chaque fois." },
-    { name: 'Serge A.', city: 'Treichville', stars: 3, slug: 'carte-nintendo-eshop-25', text: "J'avais pris la mauvaise région. Le support a répondu le lendemain." },
+    { name: 'Serge A.', city: 'Treichville', stars: 3, slug: 'carte-nintendo-eshop-25', text: "J’avais pris la mauvaise région. Le support a répondu le lendemain." },
     { name: 'Inès T.', city: 'Plateau', stars: 5, slug: 'clair-obscur-expedition-33', text: "Acheté sur un coup de tête, fini en deux semaines. Rien à redire sur la clé." },
-    { name: 'Koffi N.', city: 'Daloa', stars: 4, slug: 'windows-11-famille', text: "Licence activée sur mon PC portable. L'étape est bien expliquée." },
-    { name: 'Rokia M.', city: 'Abobo', stars: 5, slug: 'minecraft-java-bedrock', text: "Cadeau d'anniversaire envoyé directement sur l'adresse de mon frère." },
-    { name: 'Didier P.', city: 'Yamoussoukro', stars: 5, slug: 'red-dead-redemption-2', text: "Pris pendant la vente flash. Le compte à rebours m'a décidé." },
+    { name: 'Koffi N.', city: 'Daloa', stars: 4, slug: 'windows-11-famille', text: "Licence activée sur mon PC portable. L’étape est bien expliquée." },
+    { name: 'Rokia M.', city: 'Abobo', stars: 5, slug: 'minecraft-java-bedrock', text: "Cadeau d’anniversaire envoyé directement sur l’adresse de mon frère." },
+    { name: 'Didier P.', city: 'Yamoussoukro', stars: 5, slug: 'red-dead-redemption-2', text: "Pris pendant la vente flash. Le compte à rebours m’a décidé." },
 ] : [];
 
 /** Exemplaires réservés à une vente flash et déjà partis. */

@@ -23,8 +23,8 @@
 .choix { display: grid; gap: 6px; max-height: 330px; overflow-y: auto; margin: 0; padding: 3px; border: 0 }
 .choix label { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 52px; padding: 8px 16px; border-radius: var(--r-petit); background: var(--fond); font-weight: 500; line-height: 1.3; cursor: pointer }
 .choix input { position: absolute; inset: 0; opacity: 0; cursor: pointer }
-.choix label:has(:checked) { background: var(--choisi); color: var(--sur-choisi) }
-.choix label:has(:checked) .gris { color: #3A3A38 }
+.choix label:has(:checked) { background: var(--choisi); color: var(--sur-choisi); box-shadow: var(--tube) }
+.choix label:has(:checked) .gris { color: var(--gris) }
 .choix label:has(:focus-visible) { outline: 2px solid var(--encre); outline-offset: 2px }
 .groupe { display: grid; gap: 7px }
 .groupe > legend, .groupe > .titre { font-weight: 500 }

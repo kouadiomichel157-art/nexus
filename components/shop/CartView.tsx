@@ -1,16 +1,17 @@
 "use client";
+import { useCurrency } from '@/context/CurrencyContext';
 import Link from 'next/link';
 import { ArrowRight, Minus, Plus } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
-import { money } from '@/lib/catalogue';
 import Rolling from '@/components/ui/Rolling';
 import { Thumb } from './Cover';
 
 export default function CartView() {
+    const { full, unit } = useCurrency();
     const { cart, addToCart, decreaseQuantity, removeFromCart, totalPrice, totalItems, ready } = useCart();
     if (ready && !cart.length) return (
         <section><div className="cadre">
-            <h1>Votre panier est vide <span>Le catalogue ne l&apos;est pas.</span></h1>
+            <h1>Votre panier est vide <span>Le catalogue ne l’est pas.</span></h1>
             <div className="flex flex-wrap gap-2"><Link href="/jeux" className="btn">Voir les jeux</Link><Link href="/cartes" className="btn btn-calme">Voir les cartes</Link></div>
         </div></section>
     );
@@ -33,13 +34,13 @@ export default function CartView() {
                                         <button type="button" className="lien" onClick={() => removeFromCart(item.id)}>Retirer</button>
                                     </div>
                                 </div>
-                                <span className="prix">{money(item.price * item.quantity)} FCFA</span>
+                                <span className="prix">{full(item.price * item.quantity)}</span>
                             </li>
                         ))}
                     </ul>
                     <aside className="resume" aria-label="Total">
                         <h2>Total avant frais</h2>
-                        <span className="montant"><Rolling value={totalPrice} /><small>FCFA</small></span>
+                        <span className="montant"><Rolling value={totalPrice} /><small>{unit}</small></span>
                         <p className="gris">Les frais dépendent du moyen de paiement : 6,5 % en Mobile Money, 4 % par carte ou en crypto. Vous les voyez avant de payer.</p>
                         <Link href="/checkout" className="btn btn-rond">Passer au paiement<i aria-hidden="true"><ArrowRight /></i></Link>
                         <Link href="/catalogue" className="lien justify-self-center">Continuer mes achats</Link>

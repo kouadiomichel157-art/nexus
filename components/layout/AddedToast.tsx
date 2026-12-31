@@ -6,7 +6,7 @@ import { Check } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { Thumb } from '@/components/shop/Cover';
 
-/** « Ajouté au panier », avec le chemin vers le panier. S'efface seul. */
+/** « Ajouté au panier », avec le chemin vers le panier. S’efface seul. */
 export default function AddedToast() {
     const { lastAdded } = useCart();
     const pathname = usePathname();

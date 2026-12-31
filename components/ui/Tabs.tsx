@@ -1,7 +1,8 @@
 "use client";
 import { CSSProperties, KeyboardEvent, useRef } from 'react';
+import PayMark from './PayMark';
 
-interface Props<T extends string> { label: string; options: readonly { id: T; name: string; /** Largeur relative, 1 par défaut. */ size?: number }[]; value: T; onChange: (id: T) => void }
+interface Props<T extends string> { label: string; options: readonly { id: T; name: string; /** Largeur relative, 1 par défaut. */ size?: number; /** Logos de paiement au-dessus du nom. */ marks?: readonly string[] }[]; value: T; onChange: (id: T) => void }
 
 /** Onglet glissant : une seule pastille se déplace. Flèches au clavier. */
 export default function Tabs<T extends string>({ label, options, value, onChange }: Props<T>) {
@@ -20,7 +21,7 @@ export default function Tabs<T extends string>({ label, options, value, onChange
         <div className="onglet" role="radiogroup" aria-label={label} onKeyDown={onKey} style={{ '--cols': sizes.map(s => `minmax(0, ${s}fr)`).join(' '), '--part': sizes[index] / total, '--i': before / sizes[index] } as CSSProperties}>
             <i aria-hidden="true" />
             {options.map((o, i) => (
-                <button key={o.id} ref={el => { buttons.current[i] = el; }} type="button" role="radio" aria-checked={i === index} tabIndex={i === index ? 0 : -1} onClick={() => onChange(o.id)}>{o.name}</button>
+                <button key={o.id} ref={el => { buttons.current[i] = el; }} type="button" role="radio" aria-checked={i === index} tabIndex={i === index ? 0 : -1} onClick={() => onChange(o.id)}>{o.marks && <span className="onglet-logos">{o.marks.map(m => <PayMark key={m} name={m} />)}</span>}{o.name}</button>
             ))}
         </div>
     );

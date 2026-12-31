@@ -30,7 +30,7 @@ export default function StockPage() {
                 <label className="champ chercher">Chercher<input type="search" placeholder="Titre du produit" value={query} onChange={e => setQuery(e.target.value)} /></label>
                 <Link href="/admin/stock/add" className="btn mb-[18px]">Ajouter des clés</Link>
             </div>
-            {error && <p className="avis erreur" role="alert">Le stock n&apos;a pas pu être lu en entier. Vérifiez la connexion à Supabase.</p>}
+            {error && <p className="avis erreur" role="alert">Le stock n’a pas pu être lu en entier. Vérifiez la connexion à Supabase.</p>}
             <ul className="rangs">
                 {list.map(p => {
                     const own = offers.filter(o => o.product_id === p.id), sum = own.reduce((s, o) => s + left(o), 0);

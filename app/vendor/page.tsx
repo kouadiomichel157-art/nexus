@@ -25,7 +25,7 @@ export default function VendorDashboardPage() {
     return (
         <>
             <h1>Vos ventes <span>{offers ? `${offers.length} offre${offers.length > 1 ? 's' : ''} en ligne.` : 'Chargement.'}</span></h1>
-            {error && <p className="avis erreur mb-8" role="alert">Vos offres n&apos;ont pas pu être lues. Rechargez la page dans un instant.</p>}
+            {error && <p className="avis erreur mb-8" role="alert">Vos offres n’ont pas pu être lues. Rechargez la page dans un instant.</p>}
             <dl className="mesures">
                 <div><dt>Ventes, au prix actuel</dt><dd>{offers ? money(revenue) : '…'} <small>FCFA</small></dd></div>
                 <div><dt>Clés vendues</dt><dd>{offers ? money(sales) : '…'}</dd></div>

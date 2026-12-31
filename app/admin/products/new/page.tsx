@@ -22,7 +22,7 @@ export default function NewProductPage() {
         setError('');
         const { error } = await createClient().from('products').insert([{ ...form, slug: toSlug(form.slug), platform, cover_url: form.cover_url || null, release_date: form.release_date || null }]);
         if (error) {
-            setError(error.code === '23505' ? 'Cette adresse est déjà prise par un autre produit. Changez-la.' : `Le produit n'est pas enregistré : ${error.message}`);
+            setError(error.code === '23505' ? 'Cette adresse est déjà prise par un autre produit. Changez-la.' : `Le produit n’est pas enregistré : ${error.message}`);
             return setStatus('idle');
         }
         setStatus('saved');
@@ -40,7 +40,7 @@ export default function NewProductPage() {
                     <label className="champ">Date de sortie<input type="date" value={form.release_date} onChange={set('release_date')} /></label>
                     <label className="champ">Jaquette verticale<input type="url" required value={form.image_url} onChange={set('image_url')} placeholder="https://" /></label>
                     <label className="champ">Grande illustration<input type="url" value={form.cover_url} onChange={set('cover_url')} placeholder="https://" /><small>Facultative. Sans texte, au format paysage.</small></label>
-                    <label className="bascule"><input type="checkbox" checked={form.is_weekly_offer} onChange={e => setForm({ ...form, is_weekly_offer: e.target.checked })} /><i aria-hidden="true" />Montrer en premier sur l&apos;accueil</label>
+                    <label className="bascule"><input type="checkbox" checked={form.is_weekly_offer} onChange={e => setForm({ ...form, is_weekly_offer: e.target.checked })} /><i aria-hidden="true" />Montrer en premier sur l’accueil</label>
                     {error && <p className="avis erreur" role="alert">{error}</p>}
                     <button type="submit" className="btn justify-self-start" disabled={status !== 'idle'}><span aria-live="polite">{{ idle: 'Enregistrer le produit', saving: 'Enregistrement en cours', saved: 'Produit enregistré' }[status]}</span></button>
                 </form>
@@ -48,7 +48,7 @@ export default function NewProductPage() {
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <div className="apercu aspect-[2/3] max-w-[260px] w-full">{form.image_url ? <img src={form.image_url} alt="Aperçu de la jaquette" /> : 'Jaquette'}</div>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <div className="apercu aspect-video">{form.cover_url ? <img src={form.cover_url} alt="Aperçu de l'illustration" /> : 'Illustration'}</div>
+                    <div className="apercu aspect-video">{form.cover_url ? <img src={form.cover_url} alt="Aperçu de l’illustration" /> : 'Illustration'}</div>
                 </div>
             </div>
         </>

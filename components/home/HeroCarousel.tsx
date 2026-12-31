@@ -1,24 +1,39 @@
 "use client";
+import { useCurrency } from '@/context/CurrencyContext';
 import { KeyboardEvent, PointerEvent, useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
-import { discount, money, stars, type Product } from '@/lib/catalogue';
+import { discount, stars, type Product } from '@/lib/catalogue';
 import BrandLogo from '@/components/ui/BrandLogo';
 import Stars from '@/components/ui/Stars';
 import { optimised } from '@/components/shop/Cover';
 import { canPlay } from '@/components/shop/ProductCard';
 
+/** Un extrait sans son. Il reste invisible tant qu’il n’a pas vraiment démarré : l’image fixe tient la place. */
+function Clip({ src, wide, play }: { src: string; wide?: boolean; play: boolean }) {
+    const video = useRef<HTMLVideoElement>(null);
+    useEffect(() => {
+        const v = video.current!;
+        if (play) { v.play().catch(() => { /* lecture refusée par le navigateur : l’image fixe reste */ }); return; }
+        v.pause();
+        delete v.dataset.pret;
+    }, [play]);
+    return <video ref={video} data-large={wide} muted loop playsInline preload="auto" tabIndex={-1} aria-hidden="true" onPlaying={e => { e.currentTarget.dataset.pret = 'true'; }}><source src={src} type="video/webm" /><source src={src.replace(/\.webm$/, '.mp4')} type="video/mp4" /></video>;
+}
+
 const at = (pos: number, dx = 0) => `translate3d(calc(var(--pas) * ${-pos} + ${dx}px), 0, 0)`;
 
 /**
- * Le carrousel d'accueil. Un seul élément bouge, la piste, par une transition que la carte graphique calcule seule.
- * Il avance seul toutes les 5 secondes quand les trois quarts de l'affiche sont à l'écran, et attend tant que la souris ou le clavier est dessus.
- * `pos` grandit sans fin : chaque affiche se replace d'elle-même du côté où la piste va, hors de la vue.
+ * Le carrousel d’accueil. Un seul élément bouge, la piste, par une transition que la carte graphique calcule seule.
+ * Il avance seul toutes les 10 secondes quand les trois quarts de l’affiche sont à l’écran, et attend tant que la souris ou le clavier est dessus.
+ * La vidéo officielle du jeu se lance seule sur l’affiche en cours.
+ * `pos` grandit sans fin : chaque affiche se replace d’elle-même du côté où la piste va, hors de la vue.
  */
 export default function HeroCarousel({ games }: { games: Product[] }) {
+    const { show: price, unit } = useCurrency();
     const router = useRouter(), { ensureInCart } = useCart();
     const n = games.length;
     const scene = useRef<HTMLDivElement>(null), track = useRef<HTMLDivElement>(null), thumbs = useRef<HTMLDivElement>(null);
@@ -28,6 +43,8 @@ export default function HeroCarousel({ games }: { games: Product[] }) {
     const [held, setHeld] = useState(false);
     const [visible, setVisible] = useState(false);
     const [clip, setClip] = useState(-1);
+    /** Sur ordinateur, la vidéo suivante se charge d’avance, bien après le changement d’affiche pour ne pas le ralentir. Au téléphone, seule celle de l’affiche : les données coûtent cher. */
+    const [ahead, setAhead] = useState(-1);
     const active = ((pos % n) + n) % n;
 
     const place = useCallback((p: number) => {
@@ -44,13 +61,14 @@ export default function HeroCarousel({ games }: { games: Product[] }) {
         io.observe(scene.current!);
         return () => io.disconnect();
     }, []);
-    /** La bande-annonce part si la souris reste sur l'affiche. Elle s'arrête dès que le carrousel bouge. */
+    /** La vidéo de l’affiche part seule dès que la piste s’est posée, et s’arrête quand l’affiche s’en va ou quitte l’écran. */
     useEffect(() => {
         setClip(-1);
-        if (!held || !visible || !matchMedia('(hover: hover)').matches || !canPlay()) return;
-        const t = setTimeout(() => setClip(active), 1100);
-        return () => clearTimeout(t);
-    }, [active, held, visible]);
+        if (!visible || !canPlay()) return;
+        const start = setTimeout(() => setClip(active), 620);
+        const load = matchMedia('(hover: hover)').matches ? setTimeout(() => setAhead((active + 1) % n), 5500) : undefined;
+        return () => { clearTimeout(start); clearTimeout(load); };
+    }, [active, visible, n]);
     useEffect(() => {
         const row = thumbs.current, el = row?.children[active] as HTMLElement | undefined;
         if (!row || !el) return;
@@ -68,7 +86,6 @@ export default function HeroCarousel({ games }: { games: Product[] }) {
             d.moved = true;
             scene.current!.setPointerCapture(e.pointerId);
             track.current!.style.transition = 'none';
-            setClip(-1);
         }
         d.v = 0.6 * d.v + 0.4 * ((dx - d.dx) / Math.max(1, e.timeStamp - d.t));
         d.dx = dx;
@@ -106,14 +123,14 @@ export default function HeroCarousel({ games }: { games: Product[] }) {
                         return (
                             <div key={g.id} className="affiche" data-active={on} role="group" aria-roledescription="affiche" aria-label={`${i + 1} sur ${n}`} aria-hidden={!on} style={{ transform: `translateX(calc(var(--pas) * ${v}))` }} {...(on ? {} : { inert: '' } as object)}>
                                 <Image src={g.art!} alt="" fill priority={i === 0} loading={i === 0 ? undefined : i === 1 || i === n - 1 ? 'eager' : 'lazy'} sizes="(max-width: 800px) 100vw, 75vw" unoptimized={!optimised(g.art!)} style={{ objectPosition: g.focus }} draggable={false} />
-                                {clip === i && on && g.clip && <video src={g.clip} muted loop playsInline autoPlay onPlaying={e => { e.currentTarget.dataset.pret = 'true'; }} />}
+                                {g.clip && ((on && clip === i) || ahead === i) && <Clip src={g.clip} wide={g.clipWide} play={on && clip === i} />}
                                 <div className="affiche-corps">
                                     <h2 className="cache">{g.title}</h2>
                                     {/* eslint-disable-next-line @next/next/no-img-element */}
                                     {g.logo ? <img className="affiche-logo" src={g.logo} alt="" draggable={false} loading={i < 2 ? 'eager' : 'lazy'} /> : <span className="affiche-titre" aria-hidden="true">{g.title}</span>}
                                     <p className="affiche-faits"><span><BrandLogo name={g.platform} />{g.platform}</span><Stars value={stars(g)} sold={g.sold} source="avis des joueurs Steam" /></p>
                                     <p className="affiche-texte">{g.description}</p>
-                                    <p className="affiche-prix"><b className="montant">{money(g.price)}<small>FCFA</small></b>{off > 0 && <><s className="prix"><span className="cache">Au lieu de </span>{money(g.oldPrice!)}</s><span className="remise">-{off}&nbsp;%</span></>}</p>
+                                    <p className="affiche-prix"><b className="montant">{price(g.price)}<small>{unit}</small></b>{off > 0 && <><s className="prix"><span className="cache">Au lieu de </span>{price(g.oldPrice!)}</s><span className="remise">-{off}&nbsp;%</span></>}</p>
                                     <div className="affiche-boutons">
                                         <button type="button" className="btn" onClick={() => { ensureInCart(g); router.push('/checkout'); }}>Acheter</button>
                                         <Link href={`/product/${g.slug}`} className="btn btn-calme">Voir la fiche</Link>

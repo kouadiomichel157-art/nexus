@@ -1,7 +1,7 @@
 "use client";
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { PRODUCTS, type Product } from '@/lib/catalogue';
-import { withFlash } from '@/lib/flash';
+import type { Product } from '@/lib/catalogue';
+import { findById } from '@/lib/options';
 
 export interface CartItem extends Product {
     quantity: number;
@@ -9,29 +9,29 @@ export interface CartItem extends Product {
 
 interface CartContextType {
     cart: CartItem[];
-    addToCart: (product: Product) => void;
-    /** Pour « Glisser pour acheter » : met le produit au panier une fois, sans augmenter la quantité s'il y est déjà. */
-    ensureInCart: (product: Product) => void;
+    addToCart: (product: Product, count?: number) => void;
+    /** Pour « Acheter maintenant » : met le produit au panier, sans rien ajouter s’il y est déjà en quantité suffisante. */
+    ensureInCart: (product: Product, count?: number) => void;
     decreaseQuantity: (productId: string) => void;
     removeFromCart: (productId: string) => void;
     clearCart: () => void;
     totalPrice: number;
     totalItems: number;
-    /** Le dernier produit ajouté, pour le confirmer à l'écran. `n` change à chaque ajout. */
+    /** Le dernier produit ajouté, pour le confirmer à l’écran. `n` change à chaque ajout. */
     lastAdded: { product: Product; n: number } | null;
-    /** Faux tant que le panier enregistré n'a pas été relu. */
+    /** Faux tant que le panier enregistré n’a pas été relu. */
     ready: boolean;
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
-/** Un panier gardé d'une visite passée reprend le prix du jour. Une ligne illisible est ignorée. */
+/** Un panier gardé d’une visite passée reprend le prix du jour. Une ligne illisible est ignorée. */
 function restore(saved: unknown): CartItem[] {
     if (!Array.isArray(saved)) return [];
     return saved.flatMap((item): CartItem[] => {
         const quantity = Math.min(99, Math.max(1, Math.floor(Number(item?.quantity)) || 1));
-        const known = PRODUCTS.find(p => p.id === item?.id);
-        if (known) return [{ ...withFlash(known), quantity }];
+        const known = findById(item?.id);
+        if (known) return [{ ...known, quantity }];
         return typeof item?.id === 'string' && typeof item.title === 'string' && typeof item.slug === 'string' && item.price > 0 && item.section ? [{ ...item, quantity }] : [];
     });
 }
@@ -53,13 +53,15 @@ export function CartProvider({ children }: { children: ReactNode }) {
         try { localStorage.setItem('nexus_cart', JSON.stringify(cart)); } catch { /* stockage refusé */ }
     }, [cart, ready]);
 
-    const addToCart = (product: Product) => {
+    const addToCart = (product: Product, count = 1) => {
         setCart(current => current.some(i => i.id === product.id)
-            ? current.map(i => (i.id === product.id ? { ...i, quantity: Math.min(99, i.quantity + 1) } : i))
-            : [...current, { ...product, quantity: 1 }]);
+            ? current.map(i => (i.id === product.id ? { ...i, quantity: Math.min(99, i.quantity + count) } : i))
+            : [...current, { ...product, quantity: count }]);
         setLastAdded(last => ({ product, n: (last?.n ?? 0) + 1 }));
     };
-    const ensureInCart = (product: Product) => setCart(current => (current.some(i => i.id === product.id) ? current : [...current, { ...product, quantity: 1 }]));
+    const ensureInCart = (product: Product, count = 1) => setCart(current => (current.some(i => i.id === product.id)
+        ? current.map(i => (i.id === product.id ? { ...i, quantity: Math.max(i.quantity, count) } : i))
+        : [...current, { ...product, quantity: count }]));
     const removeFromCart = (productId: string) => setCart(current => current.filter(i => i.id !== productId));
     const decreaseQuantity = (productId: string) => setCart(current => current.map(i => (i.id === productId && i.quantity > 1 ? { ...i, quantity: i.quantity - 1 } : i)));
     const clearCart = () => setCart([]);

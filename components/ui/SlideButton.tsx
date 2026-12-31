@@ -2,9 +2,9 @@
 import { PointerEvent, useRef, useState } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
 
-interface Props { label: string; doneLabel: string; onDone: () => void; /** Rend faux pour refuser, par exemple si l'e-mail manque : le rond revient. */ check?: () => boolean; disabled?: boolean }
+interface Props { label: string; doneLabel: string; onDone: () => void; /** Rend faux pour refuser, par exemple si l’e-mail manque : le rond revient. */ check?: () => boolean; disabled?: boolean }
 
-/** Glisser pour confirmer. Au-delà de 72 % c'est validé, avant le rond revient. Au clavier, Entrée suffit. */
+/** Glisser pour confirmer. Au-delà de 72 % c’est validé, avant le rond revient. Au clavier, Entrée suffit. */
 export default function SlideButton({ label, doneLabel, onDone, check, disabled }: Props) {
     const rail = useRef<HTMLButtonElement>(null), knob = useRef<HTMLSpanElement>(null);
     const drag = useRef({ from: 0, x: 0, on: false });

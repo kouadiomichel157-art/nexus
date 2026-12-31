@@ -1,9 +1,10 @@
 "use client";
+import { useCurrency } from '@/context/CurrencyContext';
 import { CSSProperties, PointerEvent, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Check, ShoppingCart } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
-import { discount, money, stars, type Product } from '@/lib/catalogue';
+import { discount, stars, type Product } from '@/lib/catalogue';
 import { flashStock } from '@/lib/demo';
 import BrandLogo from '@/components/ui/BrandLogo';
 import Heart from '@/components/ui/Heart';
@@ -18,6 +19,7 @@ export const canPlay = () => {
 
 /** `flash` : montre ce qui reste du lot. */
 export default function ProductCard({ product, priority, flash }: { product: Product; priority?: boolean; flash?: boolean }) {
+    const { show, unit } = useCurrency();
     const { addToCart } = useCart();
     const wait = useRef<ReturnType<typeof setTimeout>>();
     const [added, setAdded] = useState(0);
@@ -29,7 +31,7 @@ export default function ProductCard({ product, priority, flash }: { product: Pro
     }, [added]);
     useEffect(() => () => clearTimeout(wait.current), []);
 
-    /** L'extrait du jeu part si la souris s'attarde. */
+    /** L’extrait du jeu part si la souris s’attarde. */
     const enter = (e: PointerEvent) => { if (e.pointerType === 'mouse' && product.clip && canPlay()) wait.current = setTimeout(() => setPlaying(true), 600); };
     const leave = () => { clearTimeout(wait.current); setPlaying(false); };
     const off = discount(product), stock = flash ? flashStock(product.slug) : null;
@@ -38,7 +40,7 @@ export default function ProductCard({ product, priority, flash }: { product: Pro
             <article>
                 <div className="carte-image">
                     <Banner product={product} priority={priority} sizes="(max-width: 620px) 48vw, (max-width: 1000px) 32vw, 300px" />
-                    {playing && <video src={product.clip} muted loop playsInline autoPlay onPlaying={e => { e.currentTarget.dataset.pret = 'true'; }} />}
+                    {playing && <video src={product.clip} data-large={product.clipWide} muted loop playsInline autoPlay onPlaying={e => { e.currentTarget.dataset.pret = 'true'; }} />}
                 </div>
                 <div className="carte-texte">
                     <h3><Link href={`/product/${product.slug}`}>{product.title}</Link></h3>
@@ -46,7 +48,7 @@ export default function ProductCard({ product, priority, flash }: { product: Pro
                     <Stars value={stars(product)} sold={product.sold} source={product.rating ? 'avis des joueurs Steam' : undefined} />
                     {stock && <span className="carte-stock" style={{ '--part': stock.gone / stock.total } as CSSProperties}><i /><span>Plus que {stock.total - stock.gone} sur {stock.total}</span></span>}
                     <div className="carte-bas">
-                        <span className="carte-prix">{off > 0 && <span><s className="prix"><span className="cache">Au lieu de </span>{money(product.oldPrice!)}</s><span className="remise">-{off}&nbsp;%</span></span>}<b className="prix">{money(product.price)} <small>FCFA</small></b></span>
+                        <span className="carte-prix">{off > 0 && <span><s className="prix"><span className="cache">Au lieu de </span>{show(product.oldPrice!)}</s><span className="remise">-{off}&nbsp;%</span></span>}<b className="prix">{show(product.price)} <small>{unit}</small></b></span>
                         <button type="button" className="ajout" data-pris={added > 0} aria-label={`Ajouter ${product.title} au panier`} onClick={() => { addToCart(product); setAdded(n => n + 1); }}>
                             {added ? <Check aria-hidden="true" /> : <ShoppingCart aria-hidden="true" />}
                         </button>

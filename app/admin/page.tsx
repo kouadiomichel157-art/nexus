@@ -24,8 +24,8 @@ export default function AdminDashboardPage() {
     const show = (n?: number) => (stats && n !== undefined ? money(n) : '…');
     return (
         <>
-            <h1>Vue d&apos;ensemble <span>{stats ? `${money(paid.length)} commande${paid.length > 1 ? 's' : ''} payée${paid.length > 1 ? 's' : ''}.` : 'Chargement.'}</span></h1>
-            {failed && <p className="avis erreur mb-8" role="alert">Une partie des données n&apos;a pas pu être lue. Vérifiez la connexion à Supabase.</p>}
+            <h1>Vue d’ensemble <span>{stats ? `${money(paid.length)} commande${paid.length > 1 ? 's' : ''} payée${paid.length > 1 ? 's' : ''}.` : 'Chargement.'}</span></h1>
+            {failed && <p className="avis erreur mb-8" role="alert">Une partie des données n’a pas pu être lue. Vérifiez la connexion à Supabase.</p>}
             <dl className="mesures">
                 <div><dt>Encaissé</dt><dd>{show(paid.reduce((s, o) => s + o.total, 0))} <small>FCFA</small></dd></div>
                 <div><dt>Produits</dt><dd>{show(stats?.products)}</dd></div>

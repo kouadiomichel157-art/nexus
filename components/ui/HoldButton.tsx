@@ -1,7 +1,7 @@
 "use client";
 import { KeyboardEvent, useEffect, useRef, useState } from 'react';
 
-/** Appui maintenu 0,9 s, pour un geste qui ne s'annule pas. Relâcher avant la fin ne fait rien. */
+/** Appui maintenu 0,9 s, pour un geste qui ne s’annule pas. Relâcher avant la fin ne fait rien. */
 export default function HoldButton({ label, onDone }: { label: string; onDone: () => void }) {
     const timer = useRef<ReturnType<typeof setTimeout>>();
     const [held, setHeld] = useState(false);

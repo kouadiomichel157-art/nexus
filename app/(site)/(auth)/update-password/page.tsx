@@ -29,7 +29,7 @@ export default function UpdatePasswordPage() {
     return (
         <AuthShell title="Nouveau mot de passe" rest="Puis retour à vos clés." game="red-dead-redemption-2">
             {done ? <>
-                <h2>C&apos;est changé</h2>
+                <h2>C’est changé</h2>
                 <Link href="/orders" className="btn">Voir mes commandes</Link>
             </> : <>
                 <h2>Choisir un mot de passe</h2>

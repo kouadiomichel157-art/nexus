@@ -3,7 +3,7 @@ import { decimal, money } from '@/lib/catalogue';
 
 const STAR = 'M12 2.200l2.900 6.300 6.900.800-5.100 4.700 1.400 6.800L12 17.400l-6.100 3.400 1.400-6.800L2.200 9.300l6.900-.800Z';
 
-/** Cinq étoiles remplies jusqu'à la note. */
+/** Cinq étoiles remplies jusqu’à la note. */
 export default function Stars({ value, sold, source, big }: { value: number; sold?: number; source?: string; big?: boolean }) {
     return (
         <span className="etoiles" data-grand={big}>

@@ -1,6 +1,6 @@
 /**
  * Catalogue de la boutique.
- * `sample: true` : produit et prix d'exemple, à remplacer par le vrai stock avant l'ouverture.
+ * `sample: true` : produit et prix d’exemple, à remplacer par le vrai stock avant l’ouverture.
  */
 import { STEAM_DATA } from './steam';
 import { NOTES, SOLD } from './demo';
@@ -12,23 +12,27 @@ export interface Product {
     id: string;
     slug: string;
     title: string;
-    /** Ce qu'on achète exactement : édition, valeur ou durée. */
+    /** Ce qu’on achète exactement : édition, valeur ou durée. */
     detail: string;
     section: Section;
     platform: Platform;
     price: number;
     oldPrice?: number;
-    /** Zone où le code s'active. */
+    /** Zone où le code s’active. */
     region: string;
     description: string;
-    /** Jaquette verticale officielle. Sans elle, le produit s'affiche en ticket. */
+    /** Jaquette verticale officielle. Sans elle, le produit s’affiche en ticket. */
     cover?: string;
     /** Image paysage avec le nom du jeu, pour les cartes. */
     banner?: string;
-    /** Le nom du jeu dessiné par l'éditeur, sur fond transparent. */
+    /** Numéro du jeu sur Steam. */
+    app?: number;
+    /** Le vrai logo du jeu, repris de Steam et rogné au plus près. Celui de Forza, noir, est passé en blanc. */
     logo?: string;
     /** Extrait vidéo officiel de quelques secondes, sans son. */
     clip?: string;
+    /** L’extrait a des bandes noires en haut et en bas : il est agrandi pour les cacher. */
+    clipWide?: boolean;
     shots?: string[];
     genres?: string[];
     /** Avis des joueurs sur Steam. */
@@ -41,7 +45,7 @@ export interface Product {
     flashEnd?: number;
     /** Grande illustration sans texte. */
     art?: string;
-    /** Point de l'illustration à garder visible, en CSS object-position. */
+    /** Point de l’illustration à garder visible, en CSS object-position. */
     focus?: string;
     /** Le grand texte du ticket : une valeur ou une durée. */
     face?: string;
@@ -49,15 +53,16 @@ export interface Product {
     publisher?: string;
     released?: string;
     sample?: boolean;
-    /** Coché dans l'administration : passe en premier sur l'accueil. */
+    /** Coché dans l’administration : passe en premier sur l’accueil. */
     weekly?: boolean;
 }
 
 const STEAM = 'https://shared.steamstatic.com/store_item_assets/steam/apps';
+const WIDE_CLIPS = [1174180, 1551360, 2519060, 3240220];
 /** Tout ce que Steam publie sur un jeu. */
 const steamInfo = (app: number) => {
     const { up, down, clip, shots, logo, genres } = STEAM_DATA[app];
-    return { banner: `${STEAM}/${app}/header.jpg`, logo: logo ? `${STEAM}/${app}/logo.png` : undefined, clip, shots, genres, rating: { up, down } };
+    return { app, banner: `${STEAM}/${app}/header.jpg`, logo: logo ? `/jeux/${app}.webp` : undefined, clip, clipWide: WIDE_CLIPS.includes(app), shots, genres, rating: { up, down } };
 };
 const steamArt = (app: number, focus = '50% 30%') => ({
     ...steamInfo(app),
@@ -102,7 +107,7 @@ const LIST: Product[] = [
         price: 25000, region: 'Monde', ...steamInfo(2778580),
         cover: `${STEAM}/2778580/hero_capsule.jpg`,
         art: `${STEAM}/2778580/ss_c97bcad291f4f45d4be4594f34bd78921d961099.1920x1080.jpg`, focus: '50% 50%',
-        description: "L'extension d'Elden Ring ouvre le royaume des Ombres : une nouvelle région, de nouvelles armes et de nouveaux boss.",
+        description: "L’extension d’Elden Ring ouvre le royaume des Ombres : une nouvelle région, de nouvelles armes et de nouveaux boss.",
         developer: 'FromSoftware', publisher: 'Bandai Namco', released: '21 juin 2024',
     },
     {
@@ -112,7 +117,7 @@ const LIST: Product[] = [
         developer: 'Rockstar North', publisher: 'Rockstar Games', released: '4 mars 2025',
     },
     {
-        id: 'spiderman2', slug: 'marvels-spider-man-2', title: "Marvel's Spider-Man 2", detail: 'Édition Standard, PC', section: 'jeux', platform: 'Steam',
+        id: 'spiderman2', slug: 'marvels-spider-man-2', title: "Marvel’s Spider-Man 2", detail: 'Édition Standard, PC', section: 'jeux', platform: 'Steam',
         price: 36000, region: 'Monde', ...steamArt(2651280, '86% 40%'), sample: true,
         description: 'Peter Parker et Miles Morales se partagent New York, face à Kraven et à Venom.',
         developer: 'Insomniac Games', publisher: 'PlayStation Publishing', released: '30 janvier 2025',
@@ -126,7 +131,7 @@ const LIST: Product[] = [
     {
         id: 'rdr2', slug: 'red-dead-redemption-2', title: 'Red Dead Redemption 2', detail: 'Histoire et Red Dead Online, PC', section: 'jeux', platform: 'Steam',
         price: 14000, oldPrice: 35000, region: 'Monde', ...steamArt(1174180, '80% 30%'), sample: true,
-        description: "L'Amérique de 1899, la bande de Dutch van der Linde en fuite et un monde ouvert à parcourir à cheval.",
+        description: "L’Amérique de 1899, la bande de Dutch van der Linde en fuite et un monde ouvert à parcourir à cheval.",
         developer: 'Rockstar Games', publisher: 'Rockstar Games', released: '5 décembre 2019',
     },
     {
@@ -144,7 +149,7 @@ const LIST: Product[] = [
     {
         id: 'wukong', slug: 'black-myth-wukong', title: 'Black Myth: Wukong', detail: 'Édition Standard, PC', section: 'jeux', platform: 'Steam',
         price: 36000, region: 'Monde', ...steamArt(2358720, '78% 20%'), sample: true,
-        description: "Un jeu d'action tiré du Voyage en Occident : un bâton, des transformations et des dizaines de boss.",
+        description: "Un jeu d’action tiré du Voyage en Occident : un bâton, des transformations et des dizaines de boss.",
         developer: 'Game Science', publisher: 'Game Science', released: '20 août 2024',
     },
     {
@@ -156,7 +161,7 @@ const LIST: Product[] = [
     {
         id: 'clair', slug: 'clair-obscur-expedition-33', title: 'Clair Obscur: Expedition 33', detail: 'Édition Standard, PC', section: 'jeux', platform: 'Steam',
         price: 29000, region: 'Monde', ...steamArt(1903340, '44% 40%'), sample: true,
-        description: "Un jeu de rôle au tour par tour où l'on pare et esquive en temps réel, dans une Belle Époque imaginaire.",
+        description: "Un jeu de rôle au tour par tour où l’on pare et esquive en temps réel, dans une Belle Époque imaginaire.",
         developer: 'Sandfall Interactive', publisher: 'Kepler Interactive', released: '24 avril 2025',
     },
     {
@@ -175,7 +180,7 @@ const LIST: Product[] = [
     { id: 'gpu1', slug: 'xbox-game-pass-ultimate-1-mois', title: 'Xbox Game Pass Ultimate', detail: 'Abonnement de 1 mois', section: 'abonnements', platform: 'Xbox', price: 17000, region: 'Monde', face: '1 mois', sample: true, description: 'Un mois de Game Pass Ultimate, sur console, PC et en streaming.' },
     { id: 'psplus12', slug: 'playstation-plus-essential-12-mois', title: 'PlayStation Plus Essential', detail: 'Abonnement de 12 mois', section: 'abonnements', platform: 'PlayStation', price: 50000, region: 'Compte France', face: '12 mois', sample: true, description: 'Un an de jeu en ligne sur PS4 et PS5, avec des jeux ajoutés chaque mois.' },
     { id: 'nso12', slug: 'nintendo-switch-online-12-mois', title: 'Nintendo Switch Online', detail: 'Abonnement de 12 mois', section: 'abonnements', platform: 'Nintendo', price: 14500, region: 'Compte zone euro', face: '12 mois', sample: true, description: 'Un an de jeu en ligne sur Switch, avec la sauvegarde en ligne et des classiques NES et Super NES.' },
-    { id: 'eaplay1', slug: 'ea-play-1-mois', title: 'EA Play', detail: 'Abonnement de 1 mois', section: 'abonnements', platform: 'EA app', price: 4500, region: 'Monde', face: '1 mois', sample: true, description: "Un mois d'accès aux jeux du catalogue EA Play et à des essais des nouveautés." },
+    { id: 'eaplay1', slug: 'ea-play-1-mois', title: 'EA Play', detail: 'Abonnement de 1 mois', section: 'abonnements', platform: 'EA app', price: 4500, region: 'Monde', face: '1 mois', sample: true, description: "Un mois d’accès aux jeux du catalogue EA Play et à des essais des nouveautés." },
 
     { id: 'win11', slug: 'windows-11-famille', title: 'Windows 11 Famille', detail: 'Licence pour 1 PC', section: 'logiciels', platform: 'Windows', price: 90000, region: 'Monde', face: '1 PC', sample: true, description: 'Une licence Windows 11 Famille pour un ordinateur compatible.' },
     { id: 'm365', slug: 'microsoft-365-personnel-12-mois', title: 'Microsoft 365 Personnel', detail: 'Abonnement de 12 mois', section: 'logiciels', platform: 'Windows', price: 62000, region: 'Compte zone euro', face: '12 mois', sample: true, description: 'Word, Excel, PowerPoint et 1 To de stockage OneDrive pour une personne, pendant un an.' },
@@ -184,9 +189,9 @@ const LIST: Product[] = [
 /** Les ventes viennent de `lib/demo.ts` tant que la boutique est en démonstration. */
 export const PRODUCTS: Product[] = LIST.map(p => ({ ...p, sold: SOLD[p.slug], note: NOTES[p.slug] }));
 
-/** Une page du menu : son titre et sa ligne d'explication. */
+/** Une page du menu : son titre et sa ligne d’explication. */
 export const SHELVES = {
-    catalogue: { title: 'Tout le catalogue', rest: 'Prix en francs CFA.', test: (_: Product) => true },
+    catalogue: { title: 'Tout le catalogue', rest: 'Jeux, cartes cadeaux, abonnements et logiciels.', test: (_: Product) => true },
     jeux: { title: 'Jeux', rest: 'Une clé, à activer sur PC.', test: (p: Product) => p.section === 'jeux' },
     cartes: { title: 'Cartes cadeaux', rest: 'Du crédit pour votre compte.', test: (p: Product) => p.section === 'cartes' },
     abonnements: { title: 'Abonnements', rest: 'Au mois ou à l’année.', test: (p: Product) => p.section === 'abonnements' },
@@ -202,7 +207,7 @@ export const bySlugs = (...slugs: string[]) => slugs.map(s => PRODUCTS.find(p =>
 export const money = (n: number) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
 export const discount = (p: Product) => (p.oldPrice && p.oldPrice > p.price ? Math.round((1 - p.price / p.oldPrice) * 100) : 0);
 
-/** Note sur 5, tirée de la part d'avis positifs. */
+/** Note sur 5, tirée de la part d’avis positifs. */
 export const stars = (p: Pick<Product, 'rating' | 'note'>) => (p.rating ? Math.round((p.rating.up / (p.rating.up + p.rating.down)) * 50) / 10 : p.note ?? 0);
 export const decimal = (n: number) => n.toFixed(1).replace('.', ',');
 

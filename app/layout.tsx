@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from 'next';
-import { Archivo } from 'next/font/google';
+import { Figtree, Saira } from 'next/font/google';
 import './globals.css';
 import '@/styles/base.css';
 import { SITE } from '@/lib/site';
 
-const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--archivo', display: 'swap' });
+/** Saira, resserrée, pour les titres et les prix. Figtree pour tout ce qui se lit. */
+const saira = Saira({ subsets: ['latin'], axes: ['wdth'], variable: '--saira', display: 'swap' });
+const figtree = Figtree({ subsets: ['latin'], variable: '--figtree', display: 'swap' });
 
 export const metadata: Metadata = {
     metadataBase: new URL(SITE.url),
@@ -13,11 +15,11 @@ export const metadata: Metadata = {
     openGraph: { type: 'website', locale: 'fr_CI', siteName: SITE.name, images: ['/partage.png'] },
     icons: { icon: '/icon.svg', apple: '/apple-icon.png' },
 };
-export const viewport: Viewport = { themeColor: '#111111' };
+export const viewport: Viewport = { themeColor: '#000000', viewportFit: 'cover' };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
     return (
-        <html lang="fr" className={archivo.variable}>
+        <html lang="fr" className={`${saira.variable} ${figtree.variable}`}>
             <body>{children}</body>
         </html>
     );

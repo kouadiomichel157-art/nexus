@@ -1,8 +1,11 @@
+/* Sur un noir total, les blocs ne tiennent que par un filet. */
+.filtres, .acheter, .avec, .details > div, .vendeurs li, .resume, .lignes li, .formulaire section, .connexion-fiche, .etapes-larges li, .livraison, .galerie-grande { box-shadow: var(--filet) }
+.panneau { box-shadow: 0 -1.5px 0 var(--jaune), 0 0 20px -4px rgb(255 220 0 / .3) }
 /* Catalogue : filtres à gauche, produits à droite */
 .pastilles { display: flex; flex-wrap: wrap; gap: 4px }
 .pastilles button { min-height: 44px; padding: 0 14px; border-radius: 3px; font-weight: 650; color: var(--gris); transition: background-color var(--vif), color var(--vif), transform var(--vif) var(--ease) }
 .pastilles button:active { transform: scale(.95) }
-.pastilles [aria-pressed=true] { background: var(--choisi); color: var(--sur-choisi) }
+.pastilles [aria-pressed=true] { background: var(--choisi); color: var(--sur-choisi); box-shadow: var(--tube) }
 @media (hover: hover) { .pastilles [aria-pressed=false]:hover { background: var(--fond); color: var(--encre) } }
 .catalogue { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 26px; align-items: start }
 .catalogue .grille { grid-template-columns: repeat(4, minmax(0, 1fr)) }
@@ -10,23 +13,32 @@
 .filtres h2 { margin: 0 8px 6px; font-size: 16px }
 .filtres [role=group] > div { display: grid }
 .filtres button { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 8px; border-radius: 3px; font-weight: 600; line-height: 1.2; text-align: left; color: var(--gris); transition: background-color var(--vif), color var(--vif), transform var(--vif) var(--ease) }
-.filtres button:active { transform: scale(.97) }
+.filtres button:active { transform: scale(.97) } .filtres button:disabled { opacity: .45; cursor: default; transform: none }
 .filtres small { margin-left: auto; font-size: 14px; font-variant-numeric: tabular-nums }
-.filtres [aria-pressed=true] { background: var(--choisi); color: var(--sur-choisi) }
+.filtres [aria-pressed=true] { background: var(--choisi); color: var(--sur-choisi); box-shadow: var(--tube) }
 .puce-logo { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 3px; background: var(--creux); color: var(--encre); transition: transform var(--normal) var(--ease) } .puce-logo svg { width: 17px; height: 17px }
 .filtres .deux { grid-template-columns: 1fr 1fr; gap: 4px } .filtres .deux button { justify-content: center; background: var(--fond); font-variant-numeric: tabular-nums } .filtres .deux [aria-pressed=true] { background: var(--choisi) }
 .filtres .puces { display: flex; flex-wrap: wrap; gap: 4px } .filtres .puces button { padding: 0 12px; background: var(--fond); font-size: 15px } .filtres .puces [aria-pressed=true] { background: var(--choisi) }
 @media (hover: hover) { .filtres [aria-pressed=false]:hover { background: var(--creux); color: var(--encre) } }
 .tri { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 20px; min-height: 46px; margin-bottom: 14px }
 .tri > p { display: flex; align-items: center; gap: 6px; color: var(--gris) } .tri > p b { color: var(--encre); font-size: 19px } .tri .lien { margin-left: 12px; color: var(--encre) }
+.outils { display: none }
+.actifs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px } .actifs button:not(.lien) { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px 0 14px; border-radius: 3px; background: var(--creux); font-weight: 600 } .actifs button svg { width: 17px; height: 17px; color: var(--gris) } .actifs .lien { margin-left: 8px }
+.filtres .filtre-promo { width: 100%; margin-top: 4px } .filtre-promo svg { width: 18px; height: 18px; margin: 0 5px }
+.panneau { width: 100%; max-width: none; max-height: min(86dvh, 760px); margin: auto 0 0; padding: 0; border: 0; border-radius: 10px 10px 0 0; background: var(--blanc); color: var(--encre); overflow: hidden }
+.panneau[open] { display: flex; flex-direction: column; animation: monte .26s var(--ease) } @keyframes monte { from { transform: translateY(40px); opacity: 0 } }
+.panneau-tete { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 10px 10px 10px 18px; border-bottom: 1px solid var(--trait) }
+.panneau-bas { flex: none; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; padding: 12px 16px max(12px, env(safe-area-inset-bottom)); border-top: 1px solid var(--trait) }
+.panneau .filtres { flex: 1; min-height: 0; position: static; padding: 16px 14px; overflow-y: auto; overscroll-behavior: contain; border-radius: 0 }
 .vide { display: grid; justify-items: start; gap: 22px; padding: clamp(28px, 4vw, 64px) 0 }
 @media (max-width: 1180px) { .catalogue .grille { grid-template-columns: repeat(3, minmax(0, 1fr)) } }
 @media (max-width: 900px) {
   .catalogue { grid-template-columns: minmax(0, 1fr); gap: 14px }
-  .catalogue .filtres { position: static; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-inline: -16px; padding: 12px 0; border-radius: 0 }
-  .filtres h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
-  .filtres [role=group] > div, .filtres .deux, .filtres .puces { display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; padding: 0 16px; scrollbar-width: none }
-  .filtres button { position: relative; flex: none; padding: 0 13px 0 9px; background: var(--fond); white-space: nowrap } .filtres small { margin-left: 0 }
+  .catalogue > .filtres { display: none } .tri > .pastilles { display: none }
+  .panneau .filtres [role=group] > div:not(.deux, .puces) { grid-template-columns: 1fr 1fr; gap: 4px } .panneau .filtres [role=group] > div:not(.deux, .puces) button { background: var(--fond) } .panneau .filtres [aria-pressed=true] { background: var(--choisi) !important }
+  .outils { display: grid; grid-template-columns: 1fr 1fr; gap: 10px } .outils > * { position: relative; display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; border-radius: 3px; background: var(--fond); box-shadow: inset 0 0 0 1px var(--trait); font-weight: 650 } .outils svg { flex: none; width: 18px; height: 18px } .outils b { display: grid; place-items: center; min-width: 22px; height: 22px; border-radius: 3px; background: var(--jaune); color: var(--sur-action); font-size: 14px }
+  .ordre > button { height: 46px; padding: 0 14px; font-weight: 650 }
+  .actifs { flex-wrap: nowrap; margin-inline: -16px; padding-inline: 16px; overflow-x: auto; scrollbar-width: none } .actifs button { flex: none }
   .pastilles { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; max-width: 100vw } .pastilles button { flex: none; background: var(--fond) } .pastilles [aria-pressed=true] { background: var(--choisi) }
   .tri { display: grid; grid-template-columns: minmax(0, 1fr) }
 }
@@ -34,21 +46,38 @@
 
 /* Fiche produit */
 .fil { display: flex; align-items: center; gap: 4px; overflow: hidden; min-height: 52px; font-size: 15px; color: var(--gris); white-space: nowrap } .fil svg { flex: none; width: 16px; height: 16px } .fil a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px } .fil a:first-child { justify-content: flex-start } .fil a:hover { color: var(--encre) } .fil [aria-current] { overflow: hidden; text-overflow: ellipsis; color: var(--encre) }
-.fiche-haut { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 26px; align-items: start }
+.fiche-haut { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 26px; align-items: start } .fiche-haut > .galerie { position: sticky; top: 134px }
 .galerie { display: grid; gap: 10px; min-width: 0 }
 .galerie-grande { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--r-grand); background: var(--fond) }
 .galerie-grande > img { object-fit: cover; opacity: 0; transition: opacity .25s } .galerie-grande > img[data-vue=true] { opacity: 1 }
 .galerie-grande > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s } .galerie-grande > video[data-pret=true] { opacity: 1 }
-.galerie-grande > .fleche { position: absolute; left: 14px; bottom: 14px; background: rgb(17 17 17 / .82) } .galerie-grande > .coeur { position: absolute; right: 10px; top: 10px }
+.galerie-grande > .fleche { position: absolute; left: 14px; bottom: 14px; background: rgb(0 0 0 / .82) } .galerie-grande > .coeur { position: absolute; right: 10px; top: 10px }
 .galerie-bon { aspect-ratio: 16 / 8.6 }
 .galerie-vignettes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px }
 .galerie-vignettes button { position: relative; aspect-ratio: 16 / 9; min-height: 44px; overflow: hidden; border-radius: 3px; opacity: .6; transition: opacity var(--vif), transform var(--normal) var(--ease) } .galerie-vignettes img { object-fit: cover } .galerie-vignettes svg { position: absolute; inset: 0; margin: auto; width: 24px; height: 24px; fill: currentColor }
-.galerie-vignettes [aria-current=true], .galerie-vignettes button:hover { opacity: 1 } .galerie-vignettes [aria-current=true] { box-shadow: 0 0 0 3px var(--jaune) }
+.galerie-vignettes [aria-current=true], .galerie-vignettes button:hover { opacity: 1 } .galerie-vignettes [aria-current=true] { box-shadow: 0 0 0 2px var(--jaune) }
 .fiche-achat { display: grid; gap: 16px }
-.fiche-titre { display: grid; justify-items: start; gap: 8px } .fiche-titre .puce-marque { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: -8px 0; font-weight: 600 } .puce-marque svg { width: 20px; height: 20px } .fiche-titre .etoiles { font-size: 16px } .fiche-titre .etoiles-ligne svg { width: 19px; height: 19px }
+.fiche-titre { display: grid; justify-items: start; gap: 8px } .fiche-titre h1 { max-width: 100% } .fiche-logo { display: block; width: auto; height: auto; max-width: min(100%, 330px); max-height: 120px; margin: 4px 0 8px } .fiche-titre .puce-marque { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: -8px 0; font-weight: 600 } .puce-marque svg { width: 20px; height: 20px } .fiche-titre .etoiles { font-size: 16px } .fiche-titre .etoiles-ligne svg { width: 19px; height: 19px }
 .acheter { display: grid; gap: 15px; padding: 18px; border-radius: var(--r-grand); background: var(--blanc) }
 .acheter-flash { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: -18px -18px 0; padding: 12px 18px; border-radius: var(--r-grand) var(--r-grand) 0 0; background: var(--fond) }
-.acheter-prix { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px } .acheter-prix .montant { font-size: 38px } .acheter-prix s { color: var(--gris) }
+.acheter-prix { display: grid; gap: 6px } .acheter-prix .montant { font-size: 38px } .acheter-prix s { color: var(--gris) }
+.acheter-ligne { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px } .acheter-ligne .quantite { margin: 0; border-radius: 3px; background: var(--fond) } .acheter-ligne .quantite output { font-weight: 700 }
+.acheter-prix > span:not(.montant) { display: inline-flex; align-items: center; gap: 8px }
+.choix { display: grid; gap: 6px; min-width: 0; margin: 0; padding: 0; border: 0 } .choix legend { margin-bottom: 8px; padding: 0; font-weight: 700 }
+.choix label { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 8px 14px; border-radius: 3px; background: var(--fond); box-shadow: inset 0 0 0 1px var(--trait); line-height: 1.3; cursor: pointer; transition: box-shadow var(--vif), background-color var(--vif) }
+.choix input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer } .choix b { font-weight: 600 } .choix .prix { font-weight: 600; color: var(--gris) }
+.choix label:has(:checked) { background: var(--creux); background: var(--choisi); box-shadow: var(--tube) } .choix label:has(:checked) .prix { color: var(--jaune) } .choix label:has(:focus-visible) { outline: 2.5px solid var(--jaune); outline-offset: 3px }
+.choix[data-court=true] { grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)) } .choix[data-court=true] legend { grid-column: 1 / -1 } .choix[data-court=true] label { flex-direction: column; justify-content: center; gap: 2px; padding: 9px 6px; text-align: center } .choix[data-court=true] b { font: 700 19px/1.15 var(--titre); font-stretch: var(--serre) } .choix[data-court=true] .prix { font-size: 15px }
+@media (hover: hover) { .choix label:not(:has(:checked)):hover { background: var(--creux) } }
+.avec { display: grid; gap: 6px; padding: 16px 18px; border-radius: var(--r-grand); background: var(--blanc) } .avec h2 { font-size: 20px }
+.avec li { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 8px 0 } .avec li + li { border-top: 1px solid var(--creux) } .avec li > span { position: relative; aspect-ratio: 460 / 215; overflow: hidden; border-radius: 3px; background: var(--fond) } .avec img { object-fit: cover } .avec a { display: grid; align-content: center; min-height: 44px; line-height: 1.35 } .avec a .prix { color: var(--gris) }
+.fiche-technique { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 34px clamp(28px, 4vw, 64px); padding-top: clamp(26px, 3vw, 40px); border-top: 1px solid var(--creux) } .fiche-technique h2 { margin-bottom: 18px } .fiche-technique .gris { margin-top: 12px; font-size: 15px }
+.atouts { display: grid; gap: 16px } .atouts li { display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: center; gap: 14px; line-height: 1.35 } .atouts svg { width: 28px; height: 28px; stroke-width: 1.75; color: var(--jaune) } .atouts b { display: block; font-weight: 700 } .atouts small { font-size: 15px; color: var(--gris) }
+.pegi { display: grid; place-items: center; width: 30px; height: 34px; border-radius: 3px; background: var(--encre); color: var(--sur-action); font: 700 18px/1 var(--titre); font-stretch: var(--serre) }
+.langues { margin-top: 12px } .langues summary { display: flex; align-items: center; gap: 14px; min-height: 44px; font-weight: 600; cursor: pointer; text-decoration: underline; text-decoration-color: var(--second); text-underline-offset: 5px } .langues svg { width: 20px; height: 20px; margin: 0 4px 0 5px; color: var(--gris) } .langues p { padding-left: 48px; color: var(--gris) }
+.config { width: 100%; border-collapse: collapse; line-height: 1.4 } .config :is(th, td) { padding: 12px 18px 12px 0; text-align: left; vertical-align: top } .config thead th { padding-top: 0; font-weight: 700 } .config tbody tr { border-top: 1px solid var(--creux) } .config tbody th { width: 128px; font-weight: 500; color: var(--gris) } .config tr > :last-child { padding-right: 0 }
+@media (max-width: 900px) { .fiche-technique { grid-template-columns: minmax(0, 1fr) } }
+@media (max-width: 560px) { .config thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) } .config tbody tr { display: grid; gap: 4px; padding: 14px 0 } .config tbody :is(th, td) { width: auto; padding: 0 } .config tbody th { font-weight: 700; color: var(--encre) } .config td { display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: 10px } .config td::before { content: attr(data-nom); color: var(--gris) } }
 .acheter-frais { margin-top: 10px; font-size: 15px; color: var(--gris) } .acheter-frais b { color: var(--encre); white-space: nowrap }
 .acheter-boutons { display: grid; gap: 8px } .acheter-boutons .btn { min-height: 52px }
 .acheter-faits { display: grid; gap: 9px; padding-top: 15px; border-top: 1px solid var(--trait); font-size: 15px } .acheter-faits li { display: flex; align-items: center; gap: 10px } .acheter-faits svg { flex: none; width: 19px; height: 19px; color: var(--jaune) }
@@ -63,7 +92,7 @@
 .partage { height: 10px; margin: 18px 0 10px; overflow: hidden; border-radius: 3px; background: var(--second) } .partage i { display: block; height: 100%; background: var(--jaune); box-shadow: 3px 0 0 var(--blanc); transform: scaleX(var(--part)); transform-origin: 0 50% }
 .note-steam p { display: flex; justify-content: space-between; font-weight: 650 } .note-steam p + p { margin-top: 12px; font-weight: 400; font-size: 15px } .note-steam p span { display: inline-flex; align-items: center; gap: 7px } .note-steam p svg { width: 18px; height: 18px }
 .vendeurs li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 20px; padding: 14px 18px; border-radius: var(--r); background: var(--blanc) } .vendeurs { display: grid; gap: 8px }
-@media (max-width: 1000px) { .fiche-haut { grid-template-columns: minmax(0, 1fr); gap: 18px } .galerie { margin-inline: calc(clamp(16px, 2.2vw, 32px) * -1) } .galerie-grande { border-radius: 0 } .galerie-vignettes { display: flex; overflow-x: auto; scrollbar-width: none; padding: 3px 16px } .galerie-vignettes button { flex: none; width: 92px } }
+@media (max-width: 1000px) { .fiche-haut > .galerie { position: static } .fiche-haut { grid-template-columns: minmax(0, 1fr); gap: 18px } .galerie { margin-inline: calc(clamp(16px, 2.2vw, 32px) * -1) } .galerie-grande { border-radius: 0 } .galerie-vignettes { display: flex; overflow-x: auto; scrollbar-width: none; padding: 3px 16px } .galerie-vignettes button { flex: none; width: 92px } }
 @media (max-width: 800px) {
   .acheter-barre { position: fixed; z-index: 29; inset: auto 0 0; display: flex; align-items: center; gap: 8px; padding: 9px 12px max(9px, env(safe-area-inset-bottom)); background: var(--barre); border-top: 1px solid var(--trait) } .acheter-barre .montant { flex: 1; font-size: 23px } .acheter-barre .btn { min-height: 48px } .acheter-barre .btn-icone { width: 48px }
 }
@@ -97,9 +126,10 @@
 .moyens label { position: relative; display: grid; gap: 2px; padding: 14px 16px; border-radius: var(--r); background: var(--fond); line-height: 1.35; cursor: pointer; transition: background-color var(--vif), color var(--vif) }
 .moyens input { position: absolute; inset: 0; opacity: 0; cursor: pointer }
 .moyens b { font-size: 17px; font-weight: 700 }
+.moyens .moyens-logos { display: flex; gap: 6px; margin: 5px 0 6px }
 .moyens span { font-size: 15px; color: var(--gris) }
-.moyens label:has(:checked) { background: var(--choisi); color: var(--sur-choisi) }
-.moyens label:has(:checked) span { color: #3A3A38 }
+.moyens label:has(:checked) { background: var(--choisi); color: var(--sur-choisi); box-shadow: var(--tube) }
+.moyens label:has(:checked) span { color: var(--gris) }
 .moyens label:has(:focus-visible) { outline: 2.5px solid var(--jaune); outline-offset: 3px }
 .code-promo { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end }
 .code-promo .btn { min-height: 50px; border-radius: var(--r-petit) }
@@ -121,7 +151,7 @@
 .connexion > .cadre { display: grid; grid-template-columns: minmax(0, 1fr) 420px; margin-top: 24px; align-items: stretch }
 .connexion > .cadre > .connexion-affiche { position: relative; display: flex; align-items: flex-end; min-height: 560px; padding: 30px; overflow: hidden; border-radius: 4px 0 0 4px; isolation: isolate }
 .connexion-affiche img { z-index: -1; object-fit: cover; }
-.connexion-affiche::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(transparent 40%, rgb(17 17 17 / .95)) }
+.connexion-affiche::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(transparent 40%, rgb(0 0 0 / .95)) }
 .connexion-affiche h1 { font-size: clamp(27px, 3.2vw, 46px) } .connexion-affiche h1 span:not([class]) { color: var(--encre) }
 .connexion-fiche { display: grid; align-content: center; gap: 18px; padding: 32px 30px; border-radius: 0 4px 4px 0; background: var(--blanc) } .connexion-fiche form { display: grid; gap: 16px }
 .connexion .bas { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px }
@@ -133,7 +163,7 @@
 .compte-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: clamp(24px, 2.6vw, 38px) }
 .compte-nav nav { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: min(440px, 100%); padding: 4px; border-radius: 3px; background: var(--fond) }
 .compte-nav nav a { display: grid; place-items: center; min-height: 44px; border-radius: 3px; font-weight: 650; color: var(--gris) }
-.compte-nav nav a[aria-current] { background: var(--choisi); color: var(--sur-choisi) }
+.compte-nav nav a[aria-current] { background: var(--choisi); color: var(--sur-choisi); box-shadow: var(--tube) }
 .table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums }
 .table th { padding: 0 16px 12px 0; font-size: 15px; font-weight: 500; text-align: left; color: var(--gris) }
 .table td { padding: 20px 16px 20px 0; border-top: 1px solid var(--trait) }

@@ -27,7 +27,7 @@ export default async function ShelfPage({ params }: Props) {
                     <h1>{shelf.title} <span>{shelf.rest}</span></h1>
                     {products.length
                         ? <CatalogView products={products} />
-                        : <div className="vide"><p>Rien dans ce rayon aujourd&apos;hui.</p><Link className="btn" href="/catalogue">Voir le catalogue</Link></div>}
+                        : <div className="vide"><p>Rien dans ce rayon aujourd’hui.</p><Link className="btn" href="/catalogue">Voir le catalogue</Link></div>}
                 </div>
             </section>
         </>
