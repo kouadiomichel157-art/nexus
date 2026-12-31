@@ -8,6 +8,7 @@ import { money } from '@/lib/catalogue';
 import { METHODS, feeOf, promoDiscount, promoExists, readMethod, saveMethod, saveOrder, type MethodId } from '@/lib/payment';
 import Rolling from '@/components/ui/Rolling';
 import PayMark from '@/components/ui/PayMark';
+import SoldBy from './SoldBy';
 import SlideButton from '@/components/ui/SlideButton';
 
 const percent = (n: number) => `${String(n).replace('.', ',')}\u00A0%`;
@@ -47,7 +48,7 @@ export default function CheckoutView() {
         await new Promise(resolve => setTimeout(resolve, 1600));
         saveOrder({
             id: `GM-${Math.floor(10000 + Math.random() * 90000)}`, email: email.trim(), total, method: chosen.by,
-            items: cart.map(({ id, title, detail, platform, quantity }) => ({ id, title, detail, platform, quantity })),
+            items: cart.map(({ id, title, detail, platform, quantity, seller }) => ({ id, title, detail, platform, quantity, seller })),
         });
         router.push('/checkout/success');
         setTimeout(clearCart, 600);
@@ -104,7 +105,7 @@ export default function CheckoutView() {
                     <aside className="resume" aria-label="Récapitulatif">
                         <h2>À payer</h2>
                         <dl className="faits">
-                            {cart.map(i => <div key={i.id}><dt>{i.quantity > 1 && `${i.quantity} × `}{i.title}</dt><dd className="prix">{show(i.price * i.quantity)}</dd></div>)}
+                            {cart.map(i => <div key={i.id}><dt>{i.quantity > 1 && `${i.quantity} × `}{i.title}<SoldBy seller={i.seller} /></dt><dd className="prix">{show(i.price * i.quantity)}</dd></div>)}
                             {discount > 0 && <div><dt>Code {promo}</dt><dd className="prix">−{show(discount)}</dd></div>}
                             <div><dt>Frais {chosen.name}, {percent(chosen.fee)}</dt><dd className="prix">{show(fee)}</dd></div>
                         </dl>

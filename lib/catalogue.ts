@@ -64,6 +64,14 @@ export interface Product {
     sample?: boolean;
     /** Coché dans l’administration : passe en premier sur l’accueil. */
     weekly?: boolean;
+    /** Remise de la vente flash, en pour cent. */
+    flashCut?: number;
+    /** Vendeur indépendant. Absent : stock certifié GhostMarket. */
+    seller?: string;
+    /** Exemplaires restants chez ce vendeur, quand on le sait. */
+    stock?: number;
+    /** Nombre de vendeurs sur la fiche, boutique comprise. */
+    sellers?: number;
 }
 
 const STEAM = 'https://shared.steamstatic.com/store_item_assets/steam/apps';

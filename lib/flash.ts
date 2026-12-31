@@ -16,5 +16,5 @@ export function withFlash<T extends Product>(product: T, now = Date.now()): T {
     const rank = flashSlugs(now).indexOf(product.slug);
     if (rank < 0) return product;
     const price = Math.round((product.price * (1 - CUT[rank] / 100)) / 100) * 100;
-    return { ...product, price, oldPrice: product.oldPrice ?? product.price, flashEnd: (Math.floor(now / DAY) + 1) * DAY };
+    return { ...product, price, flashCut: CUT[rank], oldPrice: product.oldPrice ?? product.price, flashEnd: (Math.floor(now / DAY) + 1) * DAY };
 }

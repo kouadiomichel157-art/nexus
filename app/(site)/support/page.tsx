@@ -9,6 +9,7 @@ const QUESTIONS = [
     ['Où est ma clé ?', <>Dans l’e-mail envoyé après le paiement, et dans <Link href="/keys" className="underline underline-offset-4">vos clés</Link> si vous avez un compte. Regardez aussi les courriers indésirables.</>],
     ['Ma clé est refusée.', <>Vérifiez la plateforme et la région écrites sur la fiche du produit, puis recopiez la clé avec ses tirets. Si elle est toujours refusée, envoyez-nous le numéro de commande et une capture du message.</>],
     ['Puis-je être remboursé ?', <>Oui, tant que la clé n’a pas été affichée. Le détail est sur la page <Link href="/remboursements" className="underline underline-offset-4">Remboursements</Link>.</>],
+    ['Stock certifié ou vendeur ?', <>Le stock certifié est celui de GhostMarket : la boutique contrôle les clés avant de les vendre. Les autres offres viennent de vendeurs indépendants, avec leur prix et leur note. Le vendeur choisi est écrit dans le panier et sur le reçu.</>],
     ['Pourquoi des frais ?', <>Ils paient l’opérateur : 6,5 % en Mobile Money, 4 % par carte ou en crypto. Ils s’affichent avant chaque paiement.</>],
     ['Faut-il un compte ?', <>Non. Une adresse e-mail suffit pour acheter. Le compte sert à retrouver vos commandes.</>],
 ] as const;

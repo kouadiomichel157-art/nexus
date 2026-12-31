@@ -44,14 +44,14 @@ export default function OfferForm({ back, official = false }: { back: string; of
                     <label className="champ">Stock<input type="number" inputMode="numeric" min={0} step={1} required value={form.stock} onChange={e => setForm({ ...form, stock: e.target.value })} /></label>
                 </div>
                 <label className="champ">Région où la clé s’active<input value={form.region} onChange={e => setForm({ ...form, region: e.target.value })} /></label>
-                {official && <label className="bascule"><input type="checkbox" checked={form.nexus} onChange={e => setForm({ ...form, nexus: e.target.checked })} /><i aria-hidden="true" />Vendu par GhostMarket</label>}
+                {official && <label className="bascule"><input type="checkbox" checked={form.nexus} onChange={e => setForm({ ...form, nexus: e.target.checked })} /><i aria-hidden="true" />Stock certifié GhostMarket</label>}
                 {state.error && <p className="avis erreur" role="alert">{state.error}</p>}
                 <button type="submit" className="btn justify-self-start" disabled={state.status !== 'idle'}><span aria-live="polite">{{ loading: 'Mettre en vente', idle: 'Mettre en vente', saving: 'Enregistrement en cours', saved: 'Offre en vente' }[state.status]}</span></button>
             </form>
             <aside className="resume" aria-label="Aperçu de l’offre">
                 <h2>{chosen?.title ?? 'Votre offre'}</h2>
                 <span className="montant">{price > 0 ? money(price) : '0'}<small>FCFA</small></span>
-                <p className="gris">Le client paie en plus les frais de son moyen de paiement. La boutique affiche l’offre la moins chère.</p>
+                <p className="gris">Le client paie en plus les frais de son moyen de paiement. La fiche montre d’abord le stock certifié GhostMarket, puis les vendeurs du moins cher au plus cher.</p>
             </aside>
         </div>
     );

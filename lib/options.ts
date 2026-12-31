@@ -1,5 +1,6 @@
 import { PRODUCTS, type Product } from './catalogue';
 import { withFlash } from './flash';
+import { offersOf, soldBy } from './vendeurs';
 
 /**
  * Ce qu’on peut choisir sur une fiche : l’édition d’un jeu, le montant d’une carte ou la durée d’un abonnement.
@@ -67,8 +68,12 @@ export function optionsOf(p: Product, all: Product[] = PRODUCTS): Options | null
     return null;
 }
 
-/** Retrouve une ligne de panier, édition comprise, au prix du jour. */
+/** Retrouve une ligne de panier, édition et vendeur compris, au prix du jour. */
 export function findById(id: unknown): Product | undefined {
+    if (typeof id === 'string' && id.includes('@')) {
+        const base = findById(id.split('@')[0]), offer = base && offersOf(base).find(o => o.id === id);
+        return offer && soldBy(base, offer);
+    }
     for (const raw of PRODUCTS) {
         const p = withFlash(raw), hit = p.id === id ? p : optionsOf(p, PRODUCTS.map(x => withFlash(x)))?.items.find(i => i.product.id === id)?.product;
         if (hit) return hit;

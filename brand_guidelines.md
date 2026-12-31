@@ -51,3 +51,8 @@ Un seul accent. Les autres couleurs viennent des jaquettes.
 - Vente flash : ruban d'alerte hachuré jaune et noir (`.hachures`), qui glisse vers la droite. Réservé à la vente flash, immobile si l'appareil demande moins d'animations.
 - Fortnite : logo du jeu en blanc, jaquettes carrées, pièce et nombre de V-Bucks sur l'image (`VBucks`). Les V-Bucks des packs de quêtes portent « à gagner ».
 - Cartes cadeaux : illustration de la marque sans montant (`visual`), notre montant écrit par-dessus. Jamais une image avec un autre montant ou une autre devise.
+
+## Vendeurs et stock certifié
+- La fiche vend d’abord le stock certifié GhostMarket (fantôme, écusson et cadre néon). Les vendeurs indépendants suivent en lignes sobres : deux lettres, avis positifs, ventes, prix, achat.
+- Le cadre néon et le bouton jaune sont réservés à la boutique. Une offre moins chère que la boutique porte « Le moins cher » : on ne la cache jamais.
+- Le vendeur choisi s’écrit dans le panier, au paiement et sur le reçu.

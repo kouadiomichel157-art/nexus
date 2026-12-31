@@ -31,6 +31,7 @@ main > section:first-of-type > .cadre > h1 { padding: clamp(20px, 2.4vw, 34px) 0
 .carte-prix > span { display: flex; align-items: center; gap: 8px } .carte-prix s { font-size: 14px; color: var(--gris) }
 .carte-prix b { font-family: var(--titre); font-size: 22px; font-weight: 700; font-stretch: var(--serre); letter-spacing: -.005em }
 .carte-prix small { font-family: var(--police); font-size: 14px; font-weight: 500; font-stretch: 100%; letter-spacing: 0; color: var(--gris) }
+.carte-vendeurs { font-size: 14px; color: var(--gris) } .carte-prix > .carte-vendeurs { gap: 5px } .carte-vendeurs svg { flex: none; width: 15px; height: 15px; color: var(--jaune) }
 .ajout { --b: var(--creux); position: relative; z-index: 2; flex: none; display: grid; place-items: center; width: 44px; height: 44px; background: linear-gradient(-45deg, transparent 8px, var(--b) 8.6px); color: var(--encre); transition: transform var(--vif) var(--ease) }
 .ajout svg { width: 19px; height: 19px }
 .ajout[data-pris=true] { --b: var(--jaune); color: var(--sur-action) }

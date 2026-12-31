@@ -17,7 +17,7 @@ export const readMethod = (): MethodId => {
     try { const v = sessionStorage.getItem(METHOD_KEY); return METHODS.some(m => m.id === v) ? (v as MethodId) : 'momo'; } catch { return 'momo'; }
 };
 
-export interface PlacedOrder { id: string; email: string; total: number; method: string; items: { id: string; title: string; detail: string; platform: string; quantity: number }[] }
+export interface PlacedOrder { id: string; email: string; total: number; method: string; items: { id: string; title: string; detail: string; platform: string; quantity: number; seller?: string }[] }
 export const saveOrder = (o: PlacedOrder) => { try { sessionStorage.setItem(ORDER_KEY, JSON.stringify(o)); } catch { /* stockage refusé */ } };
 export const readOrder = (): PlacedOrder | null => { try { return JSON.parse(sessionStorage.getItem(ORDER_KEY) ?? 'null'); } catch { return null; } };
 

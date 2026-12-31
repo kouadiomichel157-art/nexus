@@ -1,7 +1,7 @@
 import { Gamepad2, KeyRound, Smartphone } from 'lucide-react';
 
 const STEPS = [
-    [Gamepad2, 'Choisissez la plateforme', "La fiche dit où la clé s’active et dans quelle région."],
+    [Gamepad2, 'Choisissez l’offre', "Le stock certifié de la boutique ou un autre vendeur. La fiche dit où la clé s’active."],
     [Smartphone, 'Payez avec votre téléphone', "Les frais de l’opérateur s’affichent avant de valider."],
     [KeyRound, 'Copiez la clé', 'Elle arrive par e-mail et reste dans votre compte.'],
 ] as const;

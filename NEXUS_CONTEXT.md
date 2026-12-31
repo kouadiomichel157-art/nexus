@@ -78,3 +78,7 @@ We are building the MVP. Focus on the core user flow: Homepage -> Product Detail
 - `lib/options.ts` : éditions, montants, durées et compléments. Les prix des options sont des exemples.
 - `lib/jeux.ts` : langues, modes, PEGI et configuration, relevés sur Steam. Fichier généré.
 - `public/paiement` et `public/jeux` : logos des opérateurs et des jeux.
+
+## Vendeurs
+- `lib/vendeurs.ts` : les offres d’un produit. La ligne de panier d’un vendeur a l’identifiant `<produit>@<vendeur>`, relu par `findById` (`lib/options.ts`).
+- Les vendeurs d’exemple sont dans `lib/demo.ts` (`SELLERS`) et disparaissent avec `DEMO = false`. Les vrais viennent de la table `offers` ; `is_nexus_official` marque le stock certifié.

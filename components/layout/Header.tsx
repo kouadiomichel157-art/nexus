@@ -44,7 +44,7 @@ export default function Header({ products }: { products: Product[] }) {
     const cartLabel = `Panier, ${totalItems} article${totalItems > 1 ? 's' : ''}`;
     return (
         <>
-            <div className="bandeau"><div className="cadre">{DEMO && <p><span className="seul-ordi">Boutique en démonstration : ventes, avis et stock d’exemple. Aucun paiement réel.</span><span className="seul-tel">Démo, aucun paiement réel</span></p>}<CurrencyPicker /></div></div>
+            <div className="bandeau"><div className="cadre">{DEMO && <p><span className="seul-ordi">Boutique en démonstration : vendeurs, ventes, avis et stock d’exemple. Aucun paiement réel.</span><span className="seul-tel">Démo, aucun paiement réel</span></p>}<CurrencyPicker /></div></div>
             <header className="entete">
                 <div className="cadre entete-haut">
                     <Link href="/" className="marque" aria-label="GhostMarket, accueil"><Wordmark /></Link>

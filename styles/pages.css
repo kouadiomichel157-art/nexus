@@ -1,5 +1,5 @@
 /* Sur un noir total, les blocs ne tiennent que par un filet. */
-.filtres, .acheter, .avec, .details > div, .vendeurs li, .resume, .lignes li, .formulaire section, .connexion-fiche, .etapes-larges li, .livraison, .galerie-grande { box-shadow: var(--filet) }
+.filtres, .acheter, .avec, .details > div, .resume, .lignes li, .formulaire section, .connexion-fiche, .etapes-larges li, .livraison, .galerie-grande { box-shadow: var(--filet) }
 .panneau { box-shadow: 0 -1.5px 0 var(--jaune), 0 0 20px -4px rgb(255 220 0 / .3) }
 /* Catalogue : filtres à gauche, produits à droite */
 .pastilles { display: flex; flex-wrap: wrap; gap: 4px }
@@ -92,7 +92,23 @@
 .note-steam .avis-note { display: flex; align-items: center; gap: 14px } .note-steam .avis-note .montant { font-size: 50px }
 .partage { height: 10px; margin: 18px 0 10px; overflow: hidden; border-radius: 3px; background: var(--second) } .partage i { display: block; height: 100%; background: var(--jaune); box-shadow: 3px 0 0 var(--blanc); transform: scaleX(var(--part)); transform-origin: 0 50% }
 .note-steam p { display: flex; justify-content: space-between; font-weight: 650 } .note-steam p + p { margin-top: 12px; font-weight: 400; font-size: 15px } .note-steam p span { display: inline-flex; align-items: center; gap: 7px } .note-steam p svg { width: 18px; height: 18px }
-.vendeurs li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 20px; padding: 14px 18px; border-radius: var(--r); background: var(--blanc) } .vendeurs { display: grid; gap: 8px }
+/* Les vendeurs : la boutique dans son cadre néon, les indépendants en lignes sobres */
+.certifie { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--jaune) } .certifie svg { flex: none; width: 18px; height: 18px }
+.vendeur-marque, .offre-nom .embleme, .acheter-vendeur .embleme { flex: none; width: 44px; height: 44px } .vendeur-marque { display: grid; place-items: center; background: linear-gradient(-45deg, transparent 7px, var(--creux) 7.6px); font: 700 18px/1 var(--titre); font-stretch: var(--serre); color: var(--gris) }
+.acheter-vendeur { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; gap: 0 12px; padding-top: 15px; border-top: 1px solid var(--trait) } .acheter-vendeur p { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px } .acheter-vendeur b { font-weight: 700 } .acheter-vendeur .lien { grid-column: 2; justify-self: start } .acheter-vendeur .lien svg { width: 17px; height: 17px }
+.offres { display: grid; gap: 16px } .offres[data-boutique=true] { grid-template-columns: 372px minmax(0, 1fr); align-items: start }
+.offres-tete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; margin-bottom: 10px } .offres-tete p { font-weight: 700 } .offres-tete .onglet { width: 270px }
+.offre-nom { display: flex; align-items: center; gap: 14px; min-width: 0 } .offre-nom p { display: flex; flex-wrap: wrap; gap: 0 14px; font-size: 15px; color: var(--gris) } .offre-nom p b { font-weight: 600; color: var(--encre) } .offre-reste { color: var(--jaune) }
+.offre-prix { display: grid; justify-items: end; gap: 2px; line-height: 1.2 } .offre-prix > b { font: 700 24px/1.15 var(--titre); font-stretch: var(--serre) } .offre-prix small { font: 500 14px var(--police); font-stretch: 100%; color: var(--gris) } .offre-prix > span { display: flex; align-items: center; gap: 8px; font-size: 14px } .offre-prix s { color: var(--gris) } .offre-moins { color: var(--gris) }
+.offre-actions { display: flex; gap: 8px } .offre-actions .ajout { width: 46px; height: 46px }
+.offre-boutique { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 22px; border-radius: var(--r-grand); background: var(--choisi); box-shadow: var(--tube) } .offre-boutique .embleme { width: 56px; height: 56px } .offre-boutique h3 { font: 700 24px/1.15 var(--titre); font-stretch: var(--serre) }
+.offre-boutique ul { display: grid; gap: 9px; font-size: 15px; line-height: 1.35 } .offre-boutique li { display: flex; gap: 10px } .offre-boutique li svg { flex: none; width: 18px; height: 18px; margin-top: 1px; color: var(--jaune) }
+.offre-boutique .offre-prix { justify-items: start } .offre-boutique .offre-prix > b { font-size: 34px } .offre-boutique .btn { flex: 1; min-height: 50px } .offre-boutique .ajout { width: 50px; height: 50px }
+.offres-liste { border-radius: var(--r-grand); box-shadow: var(--filet) } .offres-liste li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 12px 24px; min-height: 77px; padding: 14px 18px } .offres-liste li + li { border-top: 1px solid var(--trait) }
+.offres-plus { width: 100%; margin-top: 10px } .offres .petit { margin-top: 12px }
+.vendu { display: flex; margin-top: 2px; font-size: 15px; font-weight: 500; line-height: 1.35 } .vendu:not(.certifie) { color: var(--gris) }
+@media (max-width: 1100px) { .offres[data-boutique=true] { grid-template-columns: minmax(0, 1fr) } }
+@media (max-width: 660px) { .offres-tete .onglet { width: 100% } .acheter-vendeur .lien { grid-column: 1 / -1; margin-top: 4px } .offres-liste li { grid-template-columns: minmax(0, 1fr) auto; padding: 14px } .offres-liste .offre-nom { grid-column: 1 / -1 } .offres-liste .offre-prix { justify-items: start } }
 @media (max-width: 1000px) { .fiche-haut > .galerie { position: static } .fiche-haut { grid-template-columns: minmax(0, 1fr); gap: 18px } .galerie { margin-inline: calc(clamp(16px, 2.2vw, 32px) * -1) } .galerie-grande { border-radius: 0 } .galerie-vignettes { display: flex; overflow-x: auto; scrollbar-width: none; padding: 3px 16px } .galerie-vignettes button { flex: none; width: 92px } }
 @media (max-width: 800px) {
   .acheter-barre { position: fixed; z-index: 29; inset: auto 0 0; display: flex; align-items: center; gap: 8px; padding: 9px 12px max(9px, env(safe-area-inset-bottom)); background: var(--barre); border-top: 1px solid var(--trait) } .acheter-barre .montant { flex: 1; font-size: 23px } .acheter-barre .btn { min-height: 48px } .acheter-barre .btn-icone { width: 48px }

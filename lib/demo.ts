@@ -41,3 +41,14 @@ export const REVIEWS: Review[] = DEMO ? [
 
 /** Exemplaires réservés à une vente flash et déjà partis. */
 export const flashStock = (slug: string) => { const total = 40, gone = 9 + ([...slug].reduce((s, c) => s + c.charCodeAt(0), 0) % 28); return DEMO ? { total, gone } : null; };
+
+/** Vendeurs inventés, avec leur part d’avis positifs et leurs ventes. Les vrais viennent de la table `offers`. */
+export const SELLERS: { id: string; name: string; positive: number; sales: number }[] = DEMO ? [
+    { id: 'lagune', name: 'Lagune Play', positive: 99, sales: 8420 },
+    { id: 'pixel', name: 'Kiosque Pixel', positive: 98, sales: 12350 },
+    { id: 'baobab', name: 'Baobab Clés', positive: 97, sales: 3180 },
+    { id: 'zone', name: 'Zone Manette', positive: 95, sales: 1940 },
+    { id: 'nova', name: 'Nova Codes', positive: 99, sales: 26710 },
+    { id: 'savane', name: 'Savane Gaming', positive: 93, sales: 640 },
+    { id: 'harmattan', name: 'Harmattan Jeux', positive: 96, sales: 5230 },
+] : [];

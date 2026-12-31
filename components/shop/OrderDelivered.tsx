@@ -2,7 +2,8 @@
 import { useCurrency } from '@/context/CurrencyContext';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { PRODUCTS, type Product } from '@/lib/catalogue';
+import type { Product } from '@/lib/catalogue';
+import { findById } from '@/lib/options';
 import { readOrder, type PlacedOrder } from '@/lib/payment';
 import KeyTicket from './KeyTicket';
 
@@ -25,15 +26,15 @@ export default function OrderDelivered() {
         </div></section>
     );
     const tickets = order.items.flatMap(item => Array.from({ length: item.quantity }, (_, n) => ({
-        product: PRODUCTS.find(p => p.id === item.id) ?? ({ ...item, face: item.platform } as unknown as Product),
-        code: sampleKey(`${order.id}${item.id}${n}`), key: `${item.id}-${n}`,
+        product: findById(item.id) ?? ({ ...item, face: item.platform } as unknown as Product),
+        code: sampleKey(`${order.id}${item.id}${n}`), key: `${item.id}-${n}`, seller: item.seller,
     })));
     return (
         <section><div className="cadre">
             <h1>C’est payé <span>{tickets.length > 1 ? `Vos ${tickets.length} clés sont prêtes.` : 'Votre clé est prête.'}</span></h1>
             <div className="livraison">
                 <div className="tickets">
-                    {tickets.map(t => <KeyTicket key={t.key} product={t.product} code={t.code} lines={[['Commande', order.id], ['Activation', t.product.platform]]} note="Une clé vue n’est plus remboursable. Ceci est une clé d’exemple." />)}
+                    {tickets.map(t => <KeyTicket key={t.key} product={t.product} code={t.code} lines={[['Commande', order.id], ['Activation', t.product.platform], ['Vendu par', t.seller ?? 'GhostMarket, stock certifié']]} note="Une clé vue n’est plus remboursable. Ceci est une clé d’exemple." />)}
                 </div>
             </div>
             <div className="achat bloc">

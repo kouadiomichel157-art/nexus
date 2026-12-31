@@ -2,7 +2,7 @@
 import { useCurrency } from '@/context/CurrencyContext';
 import { CSSProperties, PointerEvent, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { Check, ShoppingCart } from 'lucide-react';
+import { BadgeCheck, Check, ShoppingCart } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { discount, stars, type Product } from '@/lib/catalogue';
 import { flashStock } from '@/lib/demo';
@@ -50,7 +50,7 @@ export default function ProductCard({ product, priority, flash, square }: { prod
                     <Stars value={stars(product)} sold={product.sold} source={product.rating ? 'avis des joueurs Steam' : undefined} />
                     {stock && <span className="carte-stock" style={{ '--part': stock.gone / stock.total } as CSSProperties}><i /><span>Plus que {stock.total - stock.gone} sur {stock.total}</span></span>}
                     <div className="carte-bas">
-                        <span className="carte-prix">{off > 0 && <span><s className="prix"><span className="cache">Au lieu de </span>{show(product.oldPrice!)}</s><span className="remise">-{off}&nbsp;%</span></span>}<b className="prix">{show(product.price)} <small>{unit}</small></b></span>
+                        <span className="carte-prix">{off > 0 && <span><s className="prix"><span className="cache">Au lieu de </span>{show(product.oldPrice!)}</s><span className="remise">-{off}&nbsp;%</span></span>}<b className="prix">{show(product.price)} <small>{unit}</small></b>{(product.sellers ?? 0) > 1 && <span className="carte-vendeurs">{!product.seller && <><BadgeCheck aria-hidden="true" /><span className="cache">Stock certifié, </span></>}{product.sellers} vendeurs</span>}</span>
                         <button type="button" className="ajout" data-pris={added > 0} aria-label={`Ajouter ${product.title} au panier`} onClick={() => { addToCart(product); setAdded(n => n + 1); }}>
                             {added ? <Check aria-hidden="true" /> : <ShoppingCart aria-hidden="true" />}
                         </button>

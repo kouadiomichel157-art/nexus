@@ -3,7 +3,7 @@ import { useCurrency } from '@/context/CurrencyContext';
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Check, Mail, MapPin, Minus, Plus, ShoppingCart } from 'lucide-react';
+import { ArrowDown, Check, Mail, MapPin, Minus, Plus, ShoppingCart } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { discount, type Product } from '@/lib/catalogue';
 import type { Options } from '@/lib/options';
@@ -13,20 +13,23 @@ import BrandLogo from '@/components/ui/BrandLogo';
 import Heart from '@/components/ui/Heart';
 import Rolling from '@/components/ui/Rolling';
 import Tabs from '@/components/ui/Tabs';
+import type { Offer } from '@/lib/vendeurs';
 import { Thumb } from './Cover';
+import { Certified, SellerMark } from './SoldBy';
 
 const CHOICES = METHODS.filter(m => m.id !== 'binance');
 const MOST = 10;
 
-interface Props { product: Product; options: Options | null; onOption: (id: string) => void; extras: Product[] }
+interface Props { product: Product; options: Options | null; onOption: (id: string) => void; extras: Product[]; offers: Offer[] }
 
-export default function BuyPanel({ product, options, onOption, extras }: Props) {
+export default function BuyPanel({ product, options, onOption, extras, offers }: Props) {
     const router = useRouter();
     const { show, full, unit } = useCurrency();
     const { cart, addToCart, ensureInCart, removeFromCart } = useCart();
     const [method, setMethod] = useState<MethodId>('momo');
     const [quantity, setQuantity] = useState(1);
     const total = product.price * quantity, fee = feeOf(total, method), chosen = METHODS.find(m => m.id === method)!, off = discount(product);
+    const others = offers.filter(o => o.id !== product.id), least = Math.min(...others.map(o => o.price)), limit = Math.min(MOST, product.stock ?? MOST);
     const count = cart.find(i => i.id === product.id)?.quantity ?? 0;
     const buy = () => { ensureInCart(product, quantity); saveMethod(method); router.push('/checkout'); };
 
@@ -54,8 +57,13 @@ export default function BuyPanel({ product, options, onOption, extras }: Props) 
                     <div className="quantite" role="group" aria-label="Quantité">
                         <button type="button" aria-label="Un de moins" disabled={quantity < 2} onClick={() => setQuantity(q => q - 1)}><Minus aria-hidden="true" /></button>
                         <output aria-live="polite">{quantity}</output>
-                        <button type="button" aria-label="Un de plus" disabled={quantity >= MOST} onClick={() => setQuantity(q => q + 1)}><Plus aria-hidden="true" /></button>
+                        <button type="button" aria-label="Un de plus" disabled={quantity >= limit} onClick={() => setQuantity(q => q + 1)}><Plus aria-hidden="true" /></button>
                     </div>
+                </div>
+                <div className="acheter-vendeur">
+                    <SellerMark seller={product.seller} />
+                    <p><span className="cache">Vendu par </span><b>{product.seller ?? 'GhostMarket'}</b>{!product.seller && <Certified />}</p>
+                    {others.length > 0 && <a href="#vendeurs" className="lien">{others.length} autre{others.length > 1 && 's'} vendeur{others.length > 1 && 's'}, dès {full(least)}<ArrowDown aria-hidden="true" /></a>}
                 </div>
                 <div>
                     <Tabs label="Moyen de paiement" options={CHOICES} value={method} onChange={setMethod} />

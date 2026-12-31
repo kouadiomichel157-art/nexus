@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Price from '@/components/ui/Price';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowRight, ChevronRight, ThumbsDown, ThumbsUp } from 'lucide-react';
@@ -49,7 +48,7 @@ export default async function ProductPage({ params }: Props) {
             <section className="fiche">
                 <div className="cadre">
                     <nav className="fil" aria-label="Fil d’Ariane"><Link href="/">Accueil</Link><ChevronRight aria-hidden="true" /><Link href={`/${product.section}`}>{SHELVES[product.section].title}</Link><ChevronRight aria-hidden="true" /><span aria-current="page">{product.title}</span></nav>
-                    <ProductTop key={product.id} product={product} options={product.price ? optionsOf(product, all) : null} extras={pairsOf(product, all)} />
+                    <ProductTop key={product.id} product={product} options={product.price ? optionsOf(product, all) : null} extras={pairsOf(product, all)} offers={offers} />
                 </div>
             </section>
 
@@ -78,13 +77,6 @@ export default async function ProductPage({ params }: Props) {
             </section>
 
             {game && <section className="bloc cadre"><GameFacts game={game} steam={product.platform === 'Steam'} /></section>}
-
-            {offers.length > 1 && (
-                <section className="bloc cadre">
-                    <div className="bloc-tete"><h2>Les vendeurs <span>Le prix affiché est le plus bas.</span></h2></div>
-                    <ul className="vendeurs">{offers.map(o => <li key={o.id}><b>{o.vendor}</b><b className="prix"><Price value={o.price} /></b><span className="gris">Région : {o.region}</span></li>)}</ul>
-                </section>
-            )}
 
             {others.length > 0 && (
                 <section className="bloc cadre">
